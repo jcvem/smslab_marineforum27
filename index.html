@@ -231,6 +231,75 @@
       color: var(--hot);
     }
 
+    .cite-sup {
+      font-family: var(--font-mono);
+      font-size: 0.58em;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-left: 3px;
+      vertical-align: super;
+      opacity: 0.85;
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 8px;
+      background: var(--jade-soft);
+      border: 1px solid var(--hairline);
+      color: var(--accent);
+    }
+
+    .ref-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .ref-link:hover {
+      color: var(--ink-white);
+      border-bottom-color: var(--ink-white);
+    }
+
+    /* SLIDE 16: REFERENCES (Clean 2-Column Academic Source Ledger) */
+    .references-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 42px;
+      overflow-y: auto;
+      padding-right: 6px;
+      max-height: 640px;
+      align-content: start;
+    }
+
+    .ref-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: var(--ink-body);
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(232, 241, 236, 0.08);
+    }
+
+    .ref-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .ref-item strong {
+      color: var(--ink-white);
+      font-weight: 700;
+    }
+
+    .ref-item em {
+      font-style: italic;
+    }
+
     .hero-visual-zone {
       flex: 1;
       display: flex;
@@ -1965,13 +2034,13 @@ globe: 120.7, 23.65, 4.25, 0.72, 0.50, 0.94, normal
 eyebrow: 2027 第二屆臺灣海事工程影響力論壇 ｜ 2027.01.06
 speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系｜船舶與海洋結構實驗室（SMSLab）
-qr: <https://smslab.esoe.ntu.edu.tw>
+qr: https://smslab.esoe.ntu.edu.tw
 
 # 新興海洋能源開發 | ==關鍵工程挑戰與海事契機==
 ## Emerging Ocean Energy Development: Key Engineering Challenges & Maritime Opportunities
 
 - 獨立電網與 5× 離岸擴張
-- 海纜 9% 成本 vs 80% 理賠
+- 海纜 9% 成本 vs 75–80% 理賠
 - 臺灣颱風・強震・動態海床
 - 全生命週期亞太海事服務
 
@@ -1988,17 +2057,17 @@ eyebrow: 01 · ISLAND GRID & 5X EXPANSION
 
 # 向海要電：2039 離岸風電目標==成長五倍==
 
-- [kpi: 13.1% | 臺灣再生能源佔比 | 現況明顯低於全球平均]
-- [kpi: >30% | 全球平均再生能源佔比 | 亟需高容量海洋電力追趕]
-- [callout: 5× | 2026 → 2039 裝置容量倍增（4.9 GW → 27.9 GW）]
-- [bar: 4.9 | 4.9 | 2026 年中已建置 | 4.9 GW | 累計 508 支風機]
-- [bar: 18.3 | 19.9 | 2035 階段目標 | 18.3–19.9 GW | 邁向深水與浮式示範]
-- [bar: 24.7 | 27.9 | 2039 政策目標 | 24.7–27.9 GW | 獨立海島電網主力]
+- [kpi: 13.1% | 臺灣再生能源發電佔比（2025）[1,2] | 現況明顯低於全球平均]
+- [kpi: >30% | 全球再生能源發電佔比 [3,4] | 亟需高容量海洋電力追趕]
+- [callout: 5× | 2026 → 2039 裝置容量倍增（4.9 GW → 24.7–27.9 GW）[5,6]]
+- [bar: 4.9 | 4.9 | 2026 年中已建置 [5] | 4.9 GW | 累計 508 支風機]
+- [bar: 18.3 | 19.9 | 2035 階段目標 [6] | 18.3–19.9 GW | 邁向深水與浮式示範]
+- [bar: 24.7 | 27.9 | 2039 政策目標 [6] | 24.7–27.9 GW | 獨立海島電網主力]
 
 > 獨立海島電網缺乏跨國調度且陸域空間趨於飽和，深水海洋能源是臺灣淨零轉型的必然路徑。
 
 Notes:
-臺灣是獨立海島電網，缺乏跨國電網調度彈性，在陸域開發空間趨於飽和下，向深水要電是必然路徑。2026 年中已安裝 4.9 GW（508 支風機），2039 年政策目標達 24.7–27.9 GW，未來十多年仍有超過五倍的成長空間。
+臺灣是獨立海島電網，缺乏跨國電網調度彈性，2025 年再生能源發電佔比為 13.1%，明顯低於全球平均（>30%）。截至 2026 年中已安裝 4.9 GW（508 支風機），2039 年政策目標達 24.7–27.9 GW，未來十多年仍有超過五倍的成長空間。
 
 ---
 
@@ -2010,15 +2079,15 @@ eyebrow: 02 · TAIWAN OCEAN ENERGY PORTFOLIO
 
 # 多元海洋能佈局：從離岸風電到==黑潮與波浪==
 
-- [card: ~23 GW | 離岸風電 Offshore Wind | 2050 目標 40–55 GW；深水潛力更高，浮式風電示範推進中 | 88 | 商業化擴張 · TRL 8–9]
-- [card: ≥4.0 GW | 黑潮洋流 Kuroshio | 穩定基載電力潛力；完成 20–50 kW 實測，100 kW 推進中 | 68 | 實海測試 · TRL 6–7]
-- [card: 2.4 GW | 波浪能 Wave Energy | 工研院點吸收式完成 1,600+ hr 實測抗 5m 浪；成大 WaveArm | 66 | 實海測試 · TRL 6–7]
-- [card: 2.8 GW | 溫差 OTEC 與離岸光電 | OTEC 早期評估；浮式光電先期試驗（2025 佳冬受損，臺荷研發中） | 45 | 先期評估 · TRL 4–5]
+- [card: ~23 GW | 離岸風電（淺水潛力）[7,8] | 淺水（20–50 m）潛力 ~23 GW；深水潛力更高，2050 目標 40–55 GW | 88 | 商業化擴張 · TRL 8–9]
+- [card: ≥4.0 GW | 黑潮洋流 Kuroshio [9,10] | 穩定基載電力潛力；完成 20–50 kW 實測，100 kW 推進中 | 68 | 實海測試 · TRL 6–7]
+- [card: 2.4 GW | 波浪能 Wave Energy [9,11] | 工研院點吸收式實測、成大 WaveArm 岸基擺臂機組研發 | 66 | 實海測試 · TRL 6–7]
+- [card: 2.8 GW | 溫差發電 OTEC [9] | 花東外海可開發潛力 2.8 GW（另離岸光電仍屬先期試驗，尚無官方 GW 潛力） | 45 | 先期評估 · TRL 4–5]
 
 > 四大海洋再生能源路徑分階段推進，而將深海電力送回陸地的共同命脈皆為「海底電纜」。
 
 Notes:
-除離岸風電邁向深水浮式外，臺灣東岸黑潮具備 ≥4.0 GW 基載潛力（正推進 100 kW 測試），波浪能（工研院 1,600+ 小時抗 5m 浪高、成大 WaveArm）與 OTEC 溫差發電亦持續推進。
+除離岸風電邁向深水浮式（淺水 20–50 m 潛力約 23 GW，2050 目標 40–55 GW）外，臺灣東岸黑潮具備 4.0 GW 可開發潛力（正推進 100 kW 測試），波浪能（2.4 GW 潛力）與花東 OTEC 溫差發電（2.8 GW 潛力）亦持續推進；離岸浮式光電則仍處先期試驗階段。
 
 ---
 
@@ -2028,19 +2097,18 @@ veil: none
 globe: 120.2, 23.95, 5.20, 0.50, 0.52, 0.24, normal
 eyebrow: 03 · SUBSEA CABLE RISK ASYMMETRY
 
+# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠!!
 
-# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠
-
-- [stack-left: 9 | 風場總建置成本 CAPEX | 9% | 海底電纜成本佔比]
-- [stack-right: 78 | 離岸風場保險理賠總額 | 75–80% | 海纜事故理賠黑洞]
-- [pill: ~62 天 | 輸出海纜單次平均停機（陣列約 38 天）]
-- [pill: €0.7–1.5M | 單段定位與更換直接修繕費]
+- [stack-left: 9 | 風場總建置成本 CAPEX [12] | 9% | 海底電纜成本佔比]
+- [stack-right: 78 | 離岸風場保險理賠總額（歐美統計）[12] | 75–80% | 海纜事故理賠黑洞]
+- [pill: ~62 天 | 英國輸出海纜單次平均停機（陣列約 38 天）[13]]
+- [pill: €0.7–1.5M | 單段定位與更換直接修繕費（不含發電損失）[14]]
 - [pill: 4 大要件 | 專用船・接續技師・備品・氣候窗口]
 
 > 每次海纜搶修皆須同時湊齊船機、認證技師、備品與穩定氣候窗口，缺一即陷入漫長停機。
 
 Notes:
-海底電纜僅佔風場建置成本約 9%，卻佔全球離岸風電保險理賠總額高達 75–80%！英國輸出海纜單次故障平均停機 62 天（陣列電纜約 38 天），單一區段直接修繕需 70–150 萬歐元，且須同時湊齊專用船、接續技師、備品與氣候窗口。
+依據歐美離岸風電歷史統計，海底電纜僅佔風場建置成本約 9%，卻佔保險理賠總額高達 75–80%。英國輸出海纜單次故障平均停機 62 天（陣列電纜約 38 天），單一區段直接修繕需 70–150 萬歐元（不含停機售電損失），且須同時湊齊專用船、接續技師、備品與氣候窗口。
 
 ---
 
@@ -2050,17 +2118,16 @@ veil: horizon
 globe: 120.3, 23.65, 5.10, 0.54, 0.45, 0.36, monsoon
 eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
 
+# 不是歐洲故事：2025 臺灣海域的!!真實代價!!
 
-# 不是歐洲故事：2025 臺灣海域的!!真實代價
-
-- [col1: DKK 300M | 大彰化 2b 輸出海纜受損（2025/08） | 併網延宕至 2026 Q3，造成沃旭 FY2025 約 3 億丹麥克朗（~4,000 萬歐元）獲利衝擊。]
-- [col2: 85.7% | 近岸通訊海纜障礙（MODA, 2026） | 2025 年 24 海浬內共 7 起海纜故障，高達 6 起源自船錨勾損與漁撈人為破壞。 | 6/7]
-- [col3: 0 災損 vs 解體 | 丹娜絲颱風實戰對比（2025） | 屏東佳冬浮式光電試驗台解體 vs. 離岸風電零災損並創 229 萬瓩發電高峰。]
+- [col1: DKK 300M | 大彰化 2b 輸出海纜受損（2025/08）[15,16] | 併網延宕至 2026 Q3，造成沃旭 FY2025 約 3 億丹麥克朗（~4,000 萬歐元）獲利衝擊。]
+- [col2: 7 起故障 | 臺灣通訊海纜障礙（MODA, 2026）[17,18] | 2025 年共 7 起海纜障礙，近岸以船錨勾損與漁撈人為破壞為主（含 3 起明確錨損，2 起涉權宜輪）。]
+- [col3: 0 災損 vs 解體 | 丹娜絲颱風實戰對比（2025/07）[19,20] | 屏東佳冬浮式光電試驗浮台解體 vs. 離岸風電零災損並創 229 萬瓩瞬時發電高峰。]
 
 > 大自然極端颱風與高密度近岸人為活動雙重驗收，證明臺灣海域工程容錯率極低。
 
 Notes:
-2025 年臺灣海域接連敲響警鐘：大彰化 2b 輸出海纜受損造成沃旭約 3 億丹麥克朗獲利衝擊；數發部統計 24 海浬內 7 起海纜故障有 6 起（85.7%）為船錨與漁撈人為破壞；丹娜絲颱風中佳冬浮式光電解體，而通過嚴格驗證的離岸風電零災損並創 229 萬瓩發電高峰。
+2025 年臺灣海域接連敲響警鐘：大彰化 2b 輸出海纜受損造成沃旭約 3 億丹麥克朗獲利衝擊；數發部 2026 年報告指出 2025 年共發生 7 起通訊海纜故障，近岸以船錨與漁撈人為破壞為主；丹娜絲颱風中佳冬浮式光電試驗浮台（尚未鋪設光電板）解體，而通過嚴格驗證的離岸風電零災損並創 229 萬瓩發電高峰。
 
 ---
 
@@ -2068,7 +2135,7 @@ layout: dnv-lifecycle
 theme: sea
 veil: topshade
 globe: 120.5, 23.80, 3.85, 0.50, 0.52, 0.24, normal
-eyebrow: 05 · DNVGL-ST-0359 LIFECYCLE FRAMEWORK
+eyebrow: 05 · DNV-ST-0359 LIFECYCLE FRAMEWORK
 
 # 海纜全生命週期管理與==資料回饋循環==
 
@@ -2078,10 +2145,10 @@ eyebrow: 05 · DNVGL-ST-0359 LIFECYCLE FRAMEWORK
 - [step: 04 | 運維與監測 | O&M | 光纖即時監測、海床埋深調查、緊急搶修規劃]
 - [step: 05 | 除役管理 | Decommissioning | 安全移除或原地管理、海床生態與高價金屬回收]
 
-> 關鍵回饋循環：將 04 運維與監測累積的在地海床與失效資料，持續回饋修正 01 前端設計標準。
+> 依據 `DNV-ST-0359 (Ed. 2025-12)` [21]：關鍵在於將 04 運維監測的在地海床與失效資料，持續回饋修正 01 前端設計標準。
 
 Notes:
-依據 DNVGL-ST-0359 全生命週期五階段框架（設計路由、製造測試、安裝試運轉、運維監測、除役），臺灣最迫切需要建立從第 4 階段 O&M 實測與失效資料回饋至第 1 階段 Design 的循環機制。
+依據現行 DNV-ST-0359（2025 年 12 月版）全生命週期五階段框架，臺灣最迫切需要建立從第 4 階段 O&M 實測與失效資料回饋至第 1 階段 Design 的循環機制。
 
 ---
 
@@ -2091,19 +2158,18 @@ veil: rightshade
 globe: 121.6, 23.35, 5.10, 0.72, 0.50, 0.22, slow
 eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
 
-
-# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點
+# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點!!
 
 - [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受浮台運動最大曲率與應力集中]
 - [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — Lazy-wave 緩衝拱段夾具邊緣磨損與滑移]
 - [spot: 03 | 海床觸底點 | Touchdown Point (TDP) — 反覆拍擊摩擦海床引發彎曲疲勞與護套磨耗]
 - [spot: 04 | 終端與轉換接頭 | Subsea Termination — 動靜態交界接頭對水密與機械拉伸極度敏感]
-- [drift: ~50 m | 颱風下若繫泊線連續斷裂，平台瞬時漂移可達約 50 公尺，直接扯斷動態海纜！]
+- [drift: ~50 m | 極端颱風下若繫泊線連續斷裂，特定浮台模擬瞬時漂移可達約 50 公尺，直接扯斷動態海纜！]
 
 > 懸浮於水體中的動態海纜需承受 20–30 年循環彎曲、拉張與扭轉，須採繫泊與海纜耦合設計。
 
 Notes:
-邁向深水浮式風電與黑潮洋流能時，海纜由海床靜態埋設轉為水體懸浮的 Lazy-wave 動態構型，承受 20–30 年循環彎曲與扭轉。除四大疲勞熱點外，颱風下若繫泊線連續斷裂導致浮台瞬時漂移 ~50 m，將直接扯斷動態海纜。
+邁向深水浮式風電與黑潮洋流能時，海纜由海床靜態埋設轉為水體懸浮的 Lazy-wave 動態構型，承受 20–30 年循環彎曲與扭轉。除四大疲勞熱點外，極端颱風下若繫泊線連續斷裂導致浮台瞬時漂移達數十公尺（視水深與浮台構型可達約 50 m），將直接扯斷動態海纜。
 
 ---
 
@@ -2113,16 +2179,16 @@ veil: horizon
 globe: 120.2, 23.85, 4.90, 0.50, 0.50, 0.24, normal
 eyebrow: 07 · MONITORING BLIND SPOT
 
-# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅
+# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅!!
 
-- [split: 30 | 內部劣化機制 | 70 | 外部／環境物理損傷（主要監測缺口）]
+- [split: 30 | 內部劣化機制 [14,22,23] | 70 | 外部／環境物理損傷（主要監測缺口）[14,22,23]]
 - [left: 內部機制（~30%） | 電氣或熱老化、施工暗傷｜現行對策：施工風險評估、完工測試（DAC/PD）、光纖測溫（DTS）。]
 - [right: 外部與環境機制（~70%） | 海床淘刷磨損、腐蝕、船錨與漁具撞擊｜現行盲區：覆蓋率極低，往往斷電才發現。]
 
 > 解方方向：整合 ==光纖分散式聲學感測（DAS）＋ 船舶 AIS 追蹤 ＋ 定期海床調查== 主動預警攔截。
 
 Notes:
-統計顯示僅約 30% 海纜故障源於內部電氣或熱老化（可由 DAC/PD 與 DTS 掌握）；高達 70% 源自磨損、腐蝕、船錨與漁具撞擊等外部威脅。結合光纖 DAS 聲學感測、船舶 AIS 追蹤與海床調查才能補齊缺口。
+英國與歐洲離岸海纜失效統計顯示，僅約 30% 故障源於內部電氣或熱老化（可由 DAC/PD 與 DTS 掌握）；高達 70% 源自極端環境淘刷、腐蝕、船錨與漁具撞擊等外部威脅。結合光纖 DAS 聲學感測、船舶 AIS 追蹤與海床調查才能補齊缺口。
 
 ---
 
@@ -2136,16 +2202,16 @@ eyebrow: 08 · TAIWAN STRAIT VS. NORTH SEA
 
 | 環境評估維度 | 歐洲北海 North Sea | 臺灣海峽 Taiwan Strait | 風險差異 |
 | :--- | :--- | :--- | :--- |
-| **平均風速與浪高** | 年均風浪水準相近 | 西岸風速 9.3–11.2 m/s、冬浪 1.5–2.6 m | [ok] 水準相近 |
+| **平均風速與浪高** | 年均風浪水準相近 | 西岸 100 m 風速 9.3–11.2 m/s、冬浪 1.5–2.6 m [24] | [ok] 水準相近 |
 | **極端天氣事件** | 冬季溫帶風暴 | !!強烈颱風 ＋ 強東北季風狹管效應!! | [risk] 複合氣象極限 |
-| **地震與液化** | 板塊內地震風險極低 | !!強震 Mw > 7.5 且 >10 m 可液化土層!! | [risk] 海床失穩高風險 |
+| **地震與液化** | 板塊內地震風險極低 | !!強震 Mw > 7.5 且 >10 m 可液化土層!! [26,27] | [risk] 海床失穩高風險 |
 | **強流與動態海床** | 潮汐流為主、相對穩定 | !!雲彰隆起表層流速 1.5 m/s ＋ 移動砂波!! | [risk] 劇烈淘刷懸空 |
 | **施工與搶修氣候窗口** | 冬夏皆具作業彈性 | !!集中於 4–10 月!! 且受聖嬰現象（ENSO）擾動 | [risk] 冬季搶修停擺 |
 
 > 四大紅燈極端組合並存，證明歐洲北海工程標準絕無法直接照抄套用於臺灣海峽。
 
 Notes:
-臺灣西岸平均風速（9.3–11.2 m/s）與北海相近，容易讓人誤以為可照抄歐洲標準；但颱風、Mw > 7.5 強震與 >10 m 液化層、1.5 m/s 強流及 4–10 月狹窄氣候窗口，構成與歐洲截然不同的極端環境條件。
+臺灣西岸 100 公尺高度平均風速（9.3–11.2 m/s）與北海相近，容易讓人誤以為可照抄歐洲標準；但颱風、Mw > 7.5 強震與 >10 m 液化層、1.5 m/s 強流及 4–10 月狹窄氣候窗口，構成與歐洲截然不同的極端環境條件。
 
 ---
 
@@ -2155,17 +2221,17 @@ veil: none
 globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.24, monsoon
 eyebrow: 09 · NARROW WEATHER WINDOW & VESSEL LIMITS
 
-# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限
+# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限!!
 
 - [calendar: 4-10 | 4–10 月主要可作業季 | 11–3 月東北季風受限]
-- [wave-bar: 1.09 | 1.97 | 西岸年均有效波高 | 1.09 – 1.97 m | jade]
+- [wave-bar: 1.09 | 1.97 | 西岸年均有效波高 [24] | 1.09 – 1.97 m | jade]
 - [wave-bar: 1.50 | 2.50 | Jack-up 自升式船上限 | 1.50 – 2.50 m | white]
-- [wave-bar: 1.47 | 2.61 | 西岸冬季平均浪高 | 1.47 – 2.61 m（重疊並超限） | coral]
+- [wave-bar: 1.47 | 2.61 | 西岸冬季平均浪高 [24] | 1.47 – 2.61 m（重疊並超限） | coral]
 
-> 職安署（OSHA）停工紅線：海上颱風警報全面停工；10 分鐘平均風速 !!>15 m/s!! 或能見度 !!<100 m!! 停止人員轉乘。
+> 職安署（OSHA）停工紅線 [25]：海上颱風警報全面停工；10 分鐘平均風速 !!>15 m/s!! 或能見度 !!<100 m!! 停止人員轉乘。
 
 Notes:
-臺灣主要海上氣候窗口僅每年 4–10 月。西岸冬季平均有效波高（1.47–2.61 m）直接重疊甚至突破自升式平台船 Jack-up 的作業極限（1.5–2.5 m），加上職安署風速 >15 m/s 停工紅線，冬季一旦斷纜往往枯等數月。
+臺灣主要海上氣候窗口僅每年 4–10 月。依據 2020–2024 浮標觀測統計，西岸冬季平均有效波高（1.47–2.61 m）直接重疊甚至突破自升式平台船 Jack-up 的作業極限（1.5–2.5 m），加上職安署風速 >15 m/s 停工紅線，冬季一旦斷纜往往枯等數月。
 
 ---
 
@@ -2175,16 +2241,16 @@ veil: horizon
 globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.20, slow
 eyebrow: 10 · DYNAMIC SEABED HAZARDS
 
-# 埋深不是一勞永逸：!!三大海床動態威脅
+# 埋深不是一勞永逸：!!三大海床動態威脅!!
 
-- [seabed: liquefaction | >10 m | 地震土壤液化 | 彰化外海局部可液化土層 >10 m，強震時土壤瞬間喪失支撐力導致海纜錯位。]
-- [seabed: scour | 1.3 m / 6月 | 基礎劇烈淘刷 | 強流沖刷海床；彰濱氣象塔即便有拋石防護，短短 6 個月高程仍變動 1.3 m。]
+- [seabed: liquefaction | >10 m | 地震土壤液化 [26,27] | 彰化外海局部可液化土層 >10 m，強震時土壤瞬間喪失支撐力導致海纜錯位。]
+- [seabed: scour | 1.0–1.5D | 基礎劇烈淘刷 | 強流沖刷海床；彰濱氣象塔即便有拋石防護，半年內高程仍持續變動（設計須預留 1.0–1.5D 淘刷深度）。]
 - [seabed: freespan | Free Span | 砂波移動懸空 | 移動沙丘使原埋設海纜於波谷裸露形成無支撐自由跨距，引發渦激振動疲勞。]
 
 > 海床並非靜態岩盤，必須以全生命週期動態海床監測與防護取代「一次性埋深」思維。
 
 Notes:
-海纜埋設達標不代表未來 25 年安全：彰化外海 >10 m 可液化土層、彰濱氣象塔半年高達 1.3 m 的淘刷落差，以及移動砂波造成的 Free Span 裸露懸空，皆會使海纜在營運期再度暴露受損。
+海纜埋設達標不代表未來 25 年安全：彰化外海 >10 m 可液化土層、彰濱氣象塔即使有拋石防護仍在半年內出現顯著海床高程變動，以及移動砂波造成的 Free Span 裸露懸空，皆會使海纜在營運期再度暴露受損。
 
 ---
 
@@ -2196,19 +2262,19 @@ eyebrow: 11 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
 
-- [kpi: 187 艘 | CR 入級風電船隊 | 環海翡翠・東方海威・大三商領航]
-- [kpi: 2027 | 本土高壓海纜量產 | 華新-NKT 高雄港廠 2025/12 開幕]
-- [kpi: 3 工作日 | 災後現場檢測能量 | 完成 MV/HV 耐壓與局部放電 PD]
-- [kpi: 900 m | 黑潮深海繫泊實測 | 臺大 TaidaFloat・船舶中心 DeltaFloat]
-- [chain: 學研前瞻開發 | 臺大 TaidaFloat（縮減 29% 錨碇半徑）、船舶中心 DeltaFloat（ABS AIP）、900m 黑潮繫泊]
-- [chain: 海纜製造與 EPC | 華新-NKT 高雄港廠合一量產；東方風能（DFO）承攬臺澎金馬四號本土海纜統包]
+- [kpi: 31+ 艘 | CR 入級風電工作船與主力船隊 [28] | 環海翡翠・東方海威・大三商領航]
+- [kpi: 2027 | 本土高壓海纜量產 [29] | 華新-NKT 高雄港廠 2025/12 開幕]
+- [kpi: 900 m | 黑潮深海繫泊實測（中山/成大）[10] | 臺大 TaidaFloat・船舶中心 DeltaFloat [30]]
+- [kpi: MV/HV | 災後現場快速診斷能量 | 具備現場耐壓與局部放電（PD）檢測能力]
+- [chain: 學研前瞻開發 | 臺大 TaidaFloat（縮減 29% 錨碇半徑）[30]、船舶中心 DeltaFloat（ABS AIP）、中山/成大 900 m 黑潮繫泊 [10]]
+- [chain: 海纜製造與 EPC | 華新-NKT 高雄港廠合一（2027 量產）[29]；東方風能（DFO）承攬臺澎金馬四號海纜統包 [31]]
 - [chain: 主力海事船隊 | 環海翡翠輪 HLV、奧黛麗絲號探勘船、大三商領航 SOV、東方海威輪 CLV]
-- [chain: 快速診斷運維 | 颱風後 3 工作日內自主完成 MV/HV 現場耐壓與局部放電（PD）診斷]
+- [chain: 檢測與運維 | 逐步建置颱風災後現場 MV/HV 耐壓與局部放電（PD）快速診斷能量]
 
 > 十年離岸風電練兵已建立亞太少見的本土船隊、港埠製造與深水學研實測能量。
 
 Notes:
-截至 2026 年中臺灣已累積 187 艘 CR 入級風電船、華新-NKT 高雄港廠於 2025/12 開幕邁向量產、東方風能承攬臺澎金馬四號 EPC、災後 3 天內可完成 MV/HV 耐壓與 PD 測試，臺大 TaidaFloat 更縮減 29% 錨碇半徑。
+臺灣已累積超過 31 艘 CR 入級風電工作船與多艘大型主力工作船、華新-NKT 高雄港廠於 2025 年 12 月開幕預計 2027 量產、東方風能承攬臺澎金馬四號海纜 EPC；學研端則有中山與成大完成的 900 m 黑潮深海繫泊實測，以及臺大 TaidaFloat（縮減 29% 錨碇半徑）與船舶中心 DeltaFloat。
 
 ---
 
@@ -2221,15 +2287,15 @@ eyebrow: 12 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
 # 誠實面對缺口：!!深水緊急搶修!!與單一硬體依賴
 
 - [tier: jade | 已成熟 Established | 近岸與靜態海纜佈放施工 ・ HDD 水平導向鑽掘上岸]
-- [tier: amber | 建構中 Emerging | 本土高壓海纜量產（2026–27） ・ 國內海纜 EPC 統包 ・ ROV / DTS 常規監測]
+- [tier: amber | 建構中 Emerging | 本土高壓海纜量產（2027） ・ 國內海纜 EPC 統包 ・ ROV / DTS 常規監測]
 - [tier: coral | 關鍵缺口 Remaining Gaps | 動態海纜耦合設計 ・ 深水佈放 ・ 專用搶修船與認證離岸接續（Jointing）團隊]
-- [alert1: 2028 年底搶修船空窗 | 本土佈纜船「東方海威輪」海外租約至 2028 年底；國內專用搶修船與認證接續團隊快速調度能力仍不明朗。]
+- [alert1: 2027 年底搶修船空窗 [31,32] | 本土佈纜船「東方海威輪」海外固定租約至 2027 年底（含選擇權最長 6 年）；國內專用搶修船與認證接續團隊快速調度能力仍不明朗。]
 - [alert2: 單一硬體代工財務警訊 | 部分過度依賴單一專案硬體訂單之本土製造商，因外商抽單或延宕即面臨停產與裁員風險。]
 
 > 僅靠單一硬體製造難以抵禦景氣波動，補齊「最後一哩搶修與全週期服務」刻不容緩。
 
 Notes:
-我們必須誠實面對紅燈缺口：動態海纜設計、深水佈放與緊急搶修仍仰賴外商，且東方海威輪海外租約至 2028 年底，國內認證接續（Jointing）團隊調度未明；同時單一硬體代工廠近期因訂單延宕面臨停產裁員，凸顯轉型急迫性。
+我們必須誠實面對紅燈缺口：動態海纜設計、深水佈放與緊急搶修仍仰賴外商，且東方海威輪海外固定租約至 2027 年底（含選擇權最長 6 年），國內認證接續（Jointing）團隊調度未明；同時單一硬體代工廠近期因訂單延宕面臨停產裁員，凸顯轉型急迫性。
 
 ---
 
@@ -2248,7 +2314,7 @@ eyebrow: 13 · NEXT-DECADE MARITIME OPPORTUNITIES
 > ==能解決臺灣海峽極端環境難題的團隊，就能定義標準、輸出整個亞太海洋能源市場。==
 
 Notes:
-三大缺口正是下一個十年的三大高毛利藍海：結合 ICT 發展 DAS+AIS+AI 智慧監測與混濁水體 ROV；建立常駐搶修能量、備品池與 MTIC 高階接續技師培育；並以抗颱耐震與 900m 深水實測資料建立亞太輸出標準。
+三大缺口正是下一個十年的三大高毛利藍海：結合 ICT 發展 DAS+AIS+AI 智慧監測與混濁水體 ROV；建立常駐搶修能量、備品池與 MTIC 高階接續技師培育；並以抗颱耐震與 900 m 深水實測資料建立亞太輸出標準。
 
 ---
 
@@ -2259,21 +2325,64 @@ globe: 120.8, 23.65, 4.10, 0.72, 0.50, 0.56, normal
 eyebrow: 14 · TAKE-HOME MESSAGES
 speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
-contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
+contact: hedyshyang@ntu.edu.tw ｜ smslab.esoe.ntu.edu.tw
 
 # 國際標準來到臺灣，須經==在地極端環境驗證==
 
-- [anchor: coral | 75–80% | 海纜保險理賠佔比 | 僅佔 9% 建置成本]
-- [anchor: jade | Apr–Oct | 狹窄可作業氣候窗口 | 冬浪直逼船機上限]
-- [anchor: coral | >10 m | 強震可液化土層 | 伴隨淘刷與移動砂波]
-- [anchor: coral | ≈70% | 外部物理損傷佔比 | 亟需 DAS＋AIS 預警]
+- [anchor: coral | 75–80% | 海纜保險理賠佔比 | 僅佔 9% 建置成本 [12]]
+- [anchor: jade | Apr–Oct | 狹窄可作業氣候窗口 | 冬浪直逼船機上限 [24]]
+- [anchor: coral | >10 m | 強震可液化土層 | 伴隨淘刷與移動砂波 [26,27]]
+- [anchor: coral | ≈70% | 外部物理損傷佔比 | 亟需 DAS＋AIS 預警 [14,22,23]]
 - [line: 01 高風險資產 | 海纜以 9% 成本引發 75–80% 理賠，浮式與深水系統更引入動態疲勞與 50 m 漂移耦合風險。]
 - [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月狹窄氣候窗口並存，絕無法照抄歐洲北海標準。]
-- [line: 03 最後一哩整備 | 187 艘本土船隊與港廠合一已成形，常駐深水搶修與認證接續團隊是關鍵拼圖。]
+- [line: 03 最後一哩整備 | 本土主力船隊與港廠合一已成形，常駐深水搶修與認證接續團隊是關鍵拼圖。]
 - [line: 04 產學研行動 | 鎖定動態海纜驗證、海床防護、機會性運維與 70% 外部威脅智慧監測，打造亞太海事中樞。]
 
 Notes:
 最後以四個記憶錨點作結：75–80% 理賠佔比、Apr–Oct 氣候窗口、>10 m 液化層、≈70% 外部損傷盲區。國際標準來到臺灣必須經過在地極端環境驗證，臺大 SMSLab 期待與各界攜手合作，謝謝大家！
+
+---
+
+layout: references
+theme: deep
+veil: none
+globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.12, slow
+eyebrow: 15 · REFERENCES & PRIMARY SOURCES
+
+# 參考文獻與資料來源
+
+1. **CommonWealth Magazine (Dec 2026)** — Taipower 2025 Electricity Mix (13.1% RE): [Can Taiwan Bring Back Nuclear Power?](https://english.cw.com.tw/article/article.action?id=5164)
+2. **SEMI (Oct 2026)** — Executive Yuan 2025 RE Share (13.1%): [Making Renewable Energy Available](https://www.semi.org/en/blogs/making-renewable-energy-available-and-making-better-use-of-it-the-next-step-for-surplus-re-in-taiwan)
+3. **REN21 (2025)** — Global Renewable Electricity Share (>30%): [GSR 2025 Figure 17](https://www.ren21.net/gsr-2025/figures/figure_17/)
+4. **IRENA (Mar 2026)** — Global Renewable Capacity Statistics: [Renewable Capacity Highlights 2026 (PDF)](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_capacity_highlights_2026.pdf)
+5. **Riviera Maritime Media (Jul 2026)** — Taiwan 4.9 GW / 508 Turbines: [Taiwan sets out ambitious goals for more offshore wind](https://www.rivieramm.com/news-content-hub/taiwan-sets-out-ambitious-goals-for-more-offshore-wind-89484)
+6. **MOEA (Sep 2026)** — 2035 (18.3–19.9 GW) & 2039 (24.7–27.9 GW) Roadmap: [Taiwan Unveils Medium- and Long-Term Offshore Wind Power Promotion Plan](https://www.moea.gov.tw/MNS/english/news/News.aspx?kind=6&menu_id=176&news_id=123961)
+7. **CTCI Foundation (2022)** — Taiwan ~23 GW Shallow-Water Potential: [能源轉型強化穩定供電之策略研析 (PDF)](https://www.ctci.org.tw/media/9536/2022-14-%E8%83%BD%E6%BA%90%E8%BD%89%E5%9E%8B%E5%BC%B7%E5%8C%96%E7%A9%A9%E5%AE%9A%E4%BE%9B%E9%9B%BB%E4%B9%8B%E7%AD%96%E7%95%A5%E7%A0%94%E6%9E%90.pdf)
+8. **NDC / MOEA (2022)** — 2050 Net-Zero 40–55 GW Target: [12 Key Strategies – Wind/Solar PV (PDF)](https://ncsd.ndc.gov.tw/_ofu/Download/01_Wind+Solar+PV+(draft).pdf)
+9. **NTU RSPRC** — ITRI/MOEA Ocean Energy Potentials (4.0 GW Kuroshio, 2.4 GW Wave, 2.8 GW OTEC): [前瞻能源的後起之秀](https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1729062655570)
+10. **NSYSU (2016)** — 900 m Kuroshio Deep-Sea Mooring & 50 kW Sea Trial: [黑潮發電測試成功獨步全球](https://news.nsysu.edu.tw/p/404-1120-155711.php?Lang=zh-tw)
+11. **NCKU (Dec 2024)** — WaveArm Breakwater Wave Energy Converter: [成功大學研發首座國產岸基式擺臂波浪發電機組](https://web.ncku.edu.tw/p/406-1000-276240,r3636.php?Lang=zh-tw)
+12. **ORE Catapult (2019)** — Subsea Cables 9% CAPEX vs. 75–80% Insurance Claims: [Subsea Power Cable Trends](https://www.researchgate.net/publication/332344488_Subsea_Power_Cable_Trends)
+13. **Strang-Moran, C. (2020)** — 62-Day Export / 38-Day Array Cable Outage: [WES Preprint (PDF)](https://wes.copernicus.org/preprints/wes-2020-56/wes-2020-56.pdf)
+14. **Heriot-Watt University (2019)** — €0.7–1.5M Direct Repair Cost & 70% Unmonitored Failures: [Integrity Analysis of Subsea Power Cables (PDF)](https://pure.hw.ac.uk/ws/files/24150424/Integrity_Analysis_Inspection_and_Lifecycle_Prediction_of_Subsea_Power_Cables.pdf)
+15. **OffshoreWIND.biz (Sep 2025)** — Greater Changhua 2b Cable Damage & Q3 2026 Delay: [Damaged Cable Delays Greater Changhua 2b](https://www.offshorewind.biz/2025/09/08/damaged-cable-delays-greater-changhua-2b-commissioning-until-third-quarter-2026)
+16. **Ørsted (Feb 2026)** — DKK 300M FY2025 Impact: [Q4 2025 Earnings Call Transcript (PDF)](https://cdn.orsted.com/-/media/annual-2025/q4-2025-earnings-call-transcript.pdf?rev=5cd8856e29174a3888b3a24db8b95002&hash=08E7B822E557EA17A0D5F7083118BE28)
+17. **CNA (Apr 2026)** — MODA 2025 Submarine Telecom Cable Damage Report: [台灣海纜損害分析報告](https://www.cna.com.tw/news/afe/202604070214.aspx)
+18. **Economic Daily News (Apr 2026)** — MODA 114-Year Cable Fault Analysis: [數發部公布海纜損害報告](https://money.udn.com/money/story/5612/9427069)
+19. **Environmental Information Center (Jul 2025)** — Typhoon Danas 2.29 GW Wind Peak & Jiadong FPV Breakup: [丹娜絲颱風襲中南部](https://www.e-info.org.tw/node/241633)
+20. **MOEA (Aug 2025)** — Official Typhoon Danas Offshore Wind Release: [MOEA News Release No. 120300](https://www.moea.gov.tw/mns/English/news/News.aspx?kind=6&menu_id=176&news_id=120300)
+21. **DNV (Ed. Dec 2025)** — Current Subsea Cable Standard: [DNV-ST-0359](https://www.dnv.com/energy/standards-guidelines/dnv-st-0359-subsea-power-cables-for-wind-power-plants/)
+22. **Dinmohammadi et al. (2019)** — 30% Internal vs. 70% External Failure Modes: [Predicting Damage and Life Expectancy](https://www.researchgate.net/publication/332864867_Predicting_Damage_and_Life_Expectancy_of_Subsea_Power_Cables_in_Offshore_Renewable_Energy_Applications)
+23. **EMEC** — PFOW Subsea Cable Monitoring Coverage (30%): [PFOW Sub-sea Cable Lifecycle Study (PDF)](https://www.emec.org.uk/?wpfb_dl=232)
+24. **MDPI *JMSE* (May 2025)** — Taiwan Waters Annual (1.09–1.97 m) & Winter (1.47–2.61 m) Hₛ: [Analysis of Wind–Wave Relationship in Taiwan Waters](https://www.mdpi.com/2077-1312/13/6/1047)
+25. **OSHA, Ministry of Labor (2019)** — Offshore Wind Safety Guidelines (>15 m/s, <100 m): [離岸風電海域作業安全指引 (PDF)](https://www.osha.gov.tw/media/rvtje3ep/108-01-09_%E9%9B%A2%E5%B2%B8%E9%A2%A8%E9%9B%BB%E6%B5%B7%E5%9F%9F%E4%BD%9C%E6%A5%AD%E5%AE%89%E5%85%A8%E6%8C%87%E5%BC%95.pdf?mediaDL=true)
+26. **JMST (2019)** — Changbin >10 m Liquefiable Soil Layer: [Seabed Soil Liquefaction Potential of Changbin OWF (PDF)](https://jmstt.ntou.edu.tw/cgi/viewcontent.cgi?article=1111&context=journal)
+27. **MDPI *Energies* (2021)** — Changhua Offshore Soil Liquefaction Evaluation: [Hybrid Method to Evaluate Soil Liquefaction](https://www.mdpi.com/1996-1073/14/7/1853)
+28. **MOTC Institute of Transportation (2024)** — AIS Tracking of CR-Classed Wind Workboats (31 vessels): [智慧航安與海氣象資訊應用探討 (PDF)](https://www.iot.gov.tw/uploads/asset/data/6650311c0857774b9c3b76cf/B1130160.pdf)
+29. **Economic Daily News (Dec 2025)** — Walsin-NKT Kaohsiung Port Subsea Cable Factory: [華新攜手丹麥 NKT 打造海底電纜廠](https://money.udn.com/money/story/10871/9186827)
+30. **NTU Institutional Repository (Jun 2025)** — TaidaFloat 29% Mooring Radius Reduction: [偏軸型半潛浮式風機繫泊系統設計與最佳化](https://tdr.lib.ntu.edu.tw/handle/123456789/97415)
+31. **Wealth Magazine (Jun 2026)** — DFO Penghu-4 EPC & DeepOcean 6-Year Charter: [東方風能跨足海纜、油氣開發](https://www.wealth.com.tw/articles/8a8870b8-4581-4366-b494-455997cea78b)
+32. **UAnalyze (Nov 2026)** — *Orient Adventurer* Firm Charter Through End-2027 + 4-Year Options: [東方風能(7786) 赴歐接案](https://uanalyze.com.tw/articles/8911259755)
   </script>
 
   <script>
@@ -2887,7 +2996,13 @@ Notes:
     function el(tag, cls = '', txt = '') {
       const node = document.createElement(tag);
       if (cls) node.className = cls;
-      if (txt) node.textContent = txt;
+      if (txt) {
+        if (tag !== 'textarea' && tag !== 'code' && tag !== 'button' && /(\[\d+(?:,\s*\d+)*\]|`[^`]+`)/.test(txt)) {
+          appendRichText(node, txt);
+        } else {
+          node.textContent = txt;
+        }
+      }
       return node;
     }
 
@@ -2909,17 +3024,54 @@ Notes:
       return svg;
     }
 
-    // Safe inline formatter supporting ==Jade Highlight==, !!Coral Alert!!, and **Bold**
+    // Safe inline formatter supporting ==Jade==, !!Coral!!, **Bold**, *Italic*, `code`, [link](url), and [1,2] citations
     function appendRichText(parent, raw = '') {
-      const regex = /(==[^=]+==|!![^!]+!!|\*\*[^*]+\*\*)/g;
+      const regex = /(==[^=]+==|!![^!]+!!|\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\)|\[\d+(?:,\s*\d+)*\]|\*[^*]+\*)/g;
       let last = 0;
       let m;
       while ((m = regex.exec(raw)) !== null) {
         if (m.index > last) parent.appendChild(document.createTextNode(raw.slice(last, m.index)));
         const tok = m[0];
-        if (tok.startsWith('==')) parent.appendChild(el('span', 'hl-jade', tok.slice(2, -2)));
-        else if (tok.startsWith('!!')) parent.appendChild(el('span', 'hl-coral', tok.slice(2, -2)));
-        else if (tok.startsWith('**')) parent.appendChild(el('strong', '', tok.slice(2, -2)));
+        if (tok.startsWith('==')) {
+          const s = el('span', 'hl-jade');
+          appendRichText(s, tok.slice(2, -2));
+          parent.appendChild(s);
+        } else if (tok.startsWith('!!')) {
+          const s = el('span', 'hl-coral');
+          appendRichText(s, tok.slice(2, -2));
+          parent.appendChild(s);
+        } else if (tok.startsWith('**')) {
+          const st = el('strong');
+          appendRichText(st, tok.slice(2, -2));
+          parent.appendChild(st);
+        } else if (tok.startsWith('`')) {
+          const c = document.createElement('code');
+          c.className = 'inline-code';
+          c.textContent = tok.slice(1, -1);
+          parent.appendChild(c);
+        } else if (tok.startsWith('[') && tok.includes('](')) {
+          const lm = tok.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+          if (lm) {
+            const a = document.createElement('a');
+            a.className = 'ref-link';
+            a.href = lm[2];
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = lm[1];
+            parent.appendChild(a);
+          } else {
+            parent.appendChild(document.createTextNode(tok));
+          }
+        } else if (/^\[\d+(?:,\s*\d+)*\]$/.test(tok)) {
+          const sup = document.createElement('sup');
+          sup.className = 'cite-sup';
+          sup.textContent = tok;
+          parent.appendChild(sup);
+        } else if (tok.startsWith('*')) {
+          const em = document.createElement('em');
+          em.textContent = tok.slice(1, -1);
+          parent.appendChild(em);
+        }
         last = regex.lastIndex;
       }
       if (last < raw.length) parent.appendChild(document.createTextNode(raw.slice(last)));
@@ -3256,7 +3408,8 @@ Notes:
           } else if (d.type === 'col2') {
             col.appendChild(makeCountableEl('div', 'incident-num', d.parts[0]));
             const dots = el('div', 'dot-matrix-7');
-            for (let i = 0; i < 7; i++) dots.appendChild(el('span', `dot-7${i < 6 ? ' is-coral' : ''}`));
+            const hitCount = d.parts[3] ? parseInt(d.parts[3], 10) : 3;
+            for (let i = 0; i < 7; i++) dots.appendChild(el('span', `dot-7${i < hitCount ? ' is-coral' : ''}`));
             col.append(dots, el('h3', 'trio-title', d.parts[1]), el('p', 'trio-body', d.parts[2]));
           } else if (d.type === 'col3') {
             const tags = el('div', 'contrast-split-tags');
@@ -3870,6 +4023,34 @@ Notes:
         layout.append(cb, lines, foot);
         hero.appendChild(layout);
         stage.append(head, hero);
+        return;
+      }
+
+      if (L === 'references') {
+        const { head, hero } = buildSlideShell(slide);
+        const grid = el('div', 'references-grid');
+        const refLines = slide.body.split('\n').map((l) => l.trim()).filter((l) => /^\d+\.\s+/.test(l));
+        const half = Math.ceil(refLines.length / 2);
+        // Interleave left/right columns so 01..16 read down col 1 and 17..32 down col 2
+        for (let r = 0; r < half; r++) {
+          for (const idx of [r, r + half]) {
+            if (idx >= refLines.length) {
+              grid.appendChild(el('div'));
+              continue;
+            }
+            const rawLine = refLines[idx];
+            const m = rawLine.match(/^(\d+)\.\s+(.*)$/);
+            const row = el('div', 'ref-item');
+            const num = el('span', 'ref-num', String(m ? m[1] : idx + 1).padStart(2, '0'));
+            const content = el('span');
+            appendRichText(content, m ? m[2] : rawLine);
+            row.append(num, content);
+            grid.appendChild(row);
+          }
+        }
+        hero.style.justifyContent = 'flex-start';
+        hero.appendChild(grid);
+        stage.append(head, hero);
       }
     }
 
@@ -3889,7 +4070,7 @@ Notes:
         svg.appendChild(svgNode('path', { d: 'M 0,60 L 110,60 Q 190,136 270,60 L 380,60', fill: 'none', stroke: '#f97316', 'stroke-width': '2.5' }));
         svg.appendChild(svgNode('rect', { x: 173, y: 14, width: 34, height: 132, fill: '#f4f7f6' }));
         const t = svgNode('text', { x: 222, y: 106, fill: '#f97316', 'font-size': '18', 'font-weight': '700' });
-        t.textContent = '淘刷 1.3 m';
+        t.textContent = '淘刷 1.0–1.5D';
         svg.appendChild(t);
       } else {
         svg.appendChild(svgNode('path', { d: 'M 0,66 Q 60,34 115,76 Q 190,136 265,76 Q 320,34 380,66 L 380,155 L 0,155 Z', fill: 'rgba(45,212,191,0.13)' }));
@@ -4004,6 +4185,7 @@ Notes:
       }
 
       openGrid() {
+        document.getElementById('grid-dlg-title').textContent = `SLIDE OVERVIEW (${this.slides.length} SLIDES)`;
         this.gridTiles.replaceChildren();
         this.slides.forEach((s, i) => {
           const btn = el('button', `grid-tile${i === this.idx ? ' is-active' : ''}`);

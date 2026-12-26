@@ -5,7 +5,7 @@ globe: 120.7, 23.65, 4.25, 0.72, 0.50, 0.94, normal
 eyebrow: 2027 第二屆臺灣海事工程影響力論壇 ｜ 2027.01.06
 speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系｜船舶與海洋結構實驗室（SMSLab）
-qr: <https://smslab.esoe.ntu.edu.tw>
+qr: https://smslab.esoe.ntu.edu.tw
 
 # 新興海洋能源開發 | ==關鍵工程挑戰與海事契機==
 ## Emerging Ocean Energy Development: Key Engineering Challenges & Maritime Opportunities
@@ -68,7 +68,7 @@ veil: none
 globe: 120.2, 23.95, 5.20, 0.50, 0.52, 0.24, normal
 eyebrow: 03 · SUBSEA CABLE RISK ASYMMETRY
 
-# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠
+# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠!!
 
 - [stack-left: 9 | 風場總建置成本 CAPEX [12] | 9% | 海底電纜成本佔比]
 - [stack-right: 78 | 離岸風場保險理賠總額（歐美統計）[12] | 75–80% | 海纜事故理賠黑洞]
@@ -89,7 +89,7 @@ veil: horizon
 globe: 120.3, 23.65, 5.10, 0.54, 0.45, 0.36, monsoon
 eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
 
-# 不是歐洲故事：2025 臺灣海域的!!真實代價
+# 不是歐洲故事：2025 臺灣海域的!!真實代價!!
 
 - [col1: DKK 300M | 大彰化 2b 輸出海纜受損（2025/08）[15,16] | 併網延宕至 2026 Q3，造成沃旭 FY2025 約 3 億丹麥克朗（~4,000 萬歐元）獲利衝擊。]
 - [col2: 7 起故障 | 臺灣通訊海纜障礙（MODA, 2026）[17,18] | 2025 年共 7 起海纜障礙，近岸以船錨勾損與漁撈人為破壞為主（含 3 起明確錨損，2 起涉權宜輪）。]
@@ -129,7 +129,7 @@ veil: rightshade
 globe: 121.6, 23.35, 5.10, 0.72, 0.50, 0.22, slow
 eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
 
-# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點
+# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點!!
 
 - [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受浮台運動最大曲率與應力集中]
 - [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — Lazy-wave 緩衝拱段夾具邊緣磨損與滑移]
@@ -150,7 +150,7 @@ veil: horizon
 globe: 120.2, 23.85, 4.90, 0.50, 0.50, 0.24, normal
 eyebrow: 07 · MONITORING BLIND SPOT
 
-# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅
+# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅!!
 
 - [split: 30 | 內部劣化機制 [14,22,23] | 70 | 外部／環境物理損傷（主要監測缺口）[14,22,23]]
 - [left: 內部機制（~30%） | 電氣或熱老化、施工暗傷｜現行對策：施工風險評估、完工測試（DAC/PD）、光纖測溫（DTS）。]
@@ -192,7 +192,7 @@ veil: none
 globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.24, monsoon
 eyebrow: 09 · NARROW WEATHER WINDOW & VESSEL LIMITS
 
-# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限
+# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限!!
 
 - [calendar: 4-10 | 4–10 月主要可作業季 | 11–3 月東北季風受限]
 - [wave-bar: 1.09 | 1.97 | 西岸年均有效波高 [24] | 1.09 – 1.97 m | jade]
@@ -212,7 +212,7 @@ veil: horizon
 globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.20, slow
 eyebrow: 10 · DYNAMIC SEABED HAZARDS
 
-# 埋深不是一勞永逸：!!三大海床動態威脅
+# 埋深不是一勞永逸：!!三大海床動態威脅!!
 
 - [seabed: liquefaction | >10 m | 地震土壤液化 [26,27] | 彰化外海局部可液化土層 >10 m，強震時土壤瞬間喪失支撐力導致海纜錯位。]
 - [seabed: scour | 1.0–1.5D | 基礎劇烈淘刷 | 強流沖刷海床；彰濱氣象塔即便有拋石防護，半年內高程仍持續變動（設計須預留 1.0–1.5D 淘刷深度）。]
@@ -296,7 +296,7 @@ globe: 120.8, 23.65, 4.10, 0.72, 0.50, 0.56, normal
 eyebrow: 14 · TAKE-HOME MESSAGES
 speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
-contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
+contact: hedyshyang@ntu.edu.tw ｜ smslab.esoe.ntu.edu.tw
 
 # 國際標準來到臺灣，須經==在地極端環境驗證==
 
@@ -317,9 +317,10 @@ Notes:
 layout: references
 theme: deep
 veil: none
+globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.12, slow
 eyebrow: 15 · REFERENCES & PRIMARY SOURCES
 
-# 參考文獻與數據來源
+# 參考文獻與資料來源
 
 1. **CommonWealth Magazine (Dec 2026)** — Taipower 2025 Electricity Mix (13.1% RE): [Can Taiwan Bring Back Nuclear Power?](https://english.cw.com.tw/article/article.action?id=5164)
 2. **SEMI (Oct 2026)** — Executive Yuan 2025 RE Share (13.1%): [Making Renewable Energy Available](https://www.semi.org/en/blogs/making-renewable-energy-available-and-making-better-use-of-it-the-next-step-for-surplus-re-in-taiwan)
@@ -344,7 +345,7 @@ eyebrow: 15 · REFERENCES & PRIMARY SOURCES
 21. **DNV (Ed. Dec 2025)** — Current Subsea Cable Standard: [DNV-ST-0359](https://www.dnv.com/energy/standards-guidelines/dnv-st-0359-subsea-power-cables-for-wind-power-plants/)
 22. **Dinmohammadi et al. (2019)** — 30% Internal vs. 70% External Failure Modes: [Predicting Damage and Life Expectancy](https://www.researchgate.net/publication/332864867_Predicting_Damage_and_Life_Expectancy_of_Subsea_Power_Cables_in_Offshore_Renewable_Energy_Applications)
 23. **EMEC** — PFOW Subsea Cable Monitoring Coverage (30%): [PFOW Sub-sea Cable Lifecycle Study (PDF)](https://www.emec.org.uk/?wpfb_dl=232)
-24. **MDPI *JMSE* (May 2025)** — Taiwan Waters Annual (1.09–1.97 m) & Winter (1.47–2.61 m) $H_s$: [Analysis of Wind–Wave Relationship in Taiwan Waters](https://www.mdpi.com/2077-1312/13/6/1047)
+24. **MDPI *JMSE* (May 2025)** — Taiwan Waters Annual (1.09–1.97 m) & Winter (1.47–2.61 m) Hₛ: [Analysis of Wind–Wave Relationship in Taiwan Waters](https://www.mdpi.com/2077-1312/13/6/1047)
 25. **OSHA, Ministry of Labor (2019)** — Offshore Wind Safety Guidelines (>15 m/s, <100 m): [離岸風電海域作業安全指引 (PDF)](https://www.osha.gov.tw/media/rvtje3ep/108-01-09_%E9%9B%A2%E5%B2%B8%E9%A2%A8%E9%9B%BB%E6%B5%B7%E5%9F%9F%E4%BD%9C%E6%A5%AD%E5%AE%89%E5%85%A8%E6%8C%87%E5%BC%95.pdf?mediaDL=true)
 26. **JMST (2019)** — Changbin >10 m Liquefiable Soil Layer: [Seabed Soil Liquefaction Potential of Changbin OWF (PDF)](https://jmstt.ntou.edu.tw/cgi/viewcontent.cgi?article=1111&context=journal)
 27. **MDPI *Energies* (2021)** — Changhua Offshore Soil Liquefaction Evaluation: [Hybrid Method to Evaluate Soil Liquefaction](https://www.mdpi.com/1996-1073/14/7/1853)
