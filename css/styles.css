@@ -1,0 +1,1941 @@
+/* ==========================================================================
+   NTU SMSL 2027 臺灣海事工程影響力論壇 — Swiss Architectural Keynote System
+   Auditorium-scale bilingual typography (Noto Sans TC + Plus Jakarta Sans)
+   + High-contrast Swiss editorial infographics. Zero small unreadable fonts.
+   ========================================================================== */
+
+:root {
+  --chalk: #eae8e1;
+  --chalk-pure: #f7f6f2;
+  --ink-dark: #0e1116;
+  --obsidian: #0b0e13;
+  --obsidian-panel: rgba(17, 22, 30, 0.78);
+  --obsidian-elevated: rgba(24, 31, 42, 0.84);
+
+  --pewter: #9aa3b0;
+  --body-ink: #d5dce6;
+  --rule-hairline: rgba(234, 232, 225, 0.17);
+  --rule-strong: rgba(234, 232, 225, 0.38);
+
+  /* Editorial & Engineering Signal Palette */
+  --accent-cobalt: #7c89f2;
+  --accent-cyan-steel: #5da9e9;
+  --signal-vermilion: #e05342;
+  --signal-vermilion-bg: rgba(224, 83, 66, 0.15);
+  --signal-amber: #e2a04a;
+  --signal-amber-bg: rgba(226, 160, 74, 0.15);
+  --signal-emerald: #44b082;
+  --signal-emerald-bg: rgba(68, 176, 130, 0.16);
+
+  --font-sans: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Plus Jakarta Sans", "Noto Sans TC", monospace;
+
+  /* Auditorium Minimum Typography Scale (No small fonts!) */
+  --fs-h1: clamp(2.05rem, 3.05vw, 3.2rem);
+  --fs-sub: clamp(1.1rem, 1.38vw, 1.42rem);
+  --fs-card-title: clamp(1.22rem, 1.52vw, 1.56rem);
+  --fs-body: clamp(1.06rem, 1.24vw, 1.26rem);
+  --fs-label: clamp(0.92rem, 1.05vw, 1.08rem);
+  --fs-kpi-giant: clamp(2.6rem, 4.5vw, 4.7rem);
+  --fs-kpi-lg: clamp(2.05rem, 3.1vw, 3.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--obsidian);
+  color: var(--chalk-pure);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+html {
+  view-transition-name: none;
+}
+
+#ocean-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.deck-viewport {
+  position: relative;
+  z-index: 2;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.slide-stage {
+  view-transition-name: slide-stage;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Standard Editorial Slide Frame */
+.editorial-slide {
+  width: min(1560px, 100%);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(1.8rem, 3.8vh, 3.1rem) clamp(2rem, 4.4vw, 4.6rem) 3.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.15rem, 2.2vh, 1.85rem);
+}
+
+.slide-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.slide-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-cobalt);
+}
+
+.slide-main-title {
+  margin: 0;
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--chalk-pure);
+}
+
+.slide-main-sub {
+  margin: 0;
+  font-size: var(--fs-sub);
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--body-ink);
+  max-width: 78ch;
+}
+
+strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Whisper-Quiet Editorial Navigation Chrome
+   ========================================================================== */
+
+.editorial-chrome-bottom {
+  position: fixed;
+  bottom: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(234, 232, 225, 0.72);
+  background: rgba(11, 14, 19, 0.68);
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--rule-hairline);
+  backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+body[data-layout="cover-tw"] .editorial-chrome-bottom {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chrome-nav-arrow {
+  background: none;
+  border: none;
+  color: var(--chalk);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+}
+
+.chrome-nav-arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.ruler-line {
+  position: relative;
+  width: 110px;
+  height: 2px;
+  background: rgba(234, 232, 225, 0.2);
+}
+
+.ruler-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent-cobalt);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-triggers {
+  position: fixed;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  opacity: 0.48;
+  transition: opacity 0.22s ease;
+}
+
+.studio-triggers:hover,
+.studio-triggers:focus-within {
+  opacity: 1;
+}
+
+.studio-btn {
+  background: rgba(11, 14, 19, 0.72);
+  border: 1px solid rgba(234, 232, 225, 0.24);
+  color: var(--chalk-pure);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  padding: 0.38rem 0.72rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.studio-btn:hover {
+  background: var(--chalk-pure);
+  color: var(--ink-dark);
+}
+
+body[data-layout="cover-tw"] .studio-btn {
+  background: rgba(11, 14, 19, 0.78);
+  color: var(--chalk-pure);
+}
+
+/* ==========================================================================
+   Directional View Transitions
+   ========================================================================== */
+
+@keyframes editorial-out-left {
+  to { transform: translateX(-3.2%); opacity: 0; }
+}
+@keyframes editorial-in-right {
+  from { transform: translateX(3.2%); opacity: 0; }
+}
+@keyframes editorial-out-right {
+  to { transform: translateX(3.2%); opacity: 0; }
+}
+@keyframes editorial-in-left {
+  from { transform: translateX(-3.2%); opacity: 0; }
+}
+
+::view-transition-group(slide-stage) {
+  animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html:active-view-transition-type(forward)::view-transition-old(slide-stage) {
+  animation: 0.28s cubic-bezier(0.4, 0, 0.2, 1) both editorial-out-left;
+}
+html:active-view-transition-type(forward)::view-transition-new(slide-stage) {
+  animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) both editorial-in-right;
+}
+html:active-view-transition-type(backward)::view-transition-old(slide-stage) {
+  animation: 0.28s cubic-bezier(0.4, 0, 0.2, 1) both editorial-out-right;
+}
+html:active-view-transition-type(backward)::view-transition-new(slide-stage) {
+  animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) both editorial-in-left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(slide-stage),
+  ::view-transition-old(slide-stage),
+  ::view-transition-new(slide-stage) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   SLIDE 1: COVER-TW (Full-Bleed Deep Ocean + Lazy-Wave Curve + NTU SMSL + QR)
+   ========================================================================== */
+
+.cover-tw-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.cover-tw-topband {
+  position: relative;
+  z-index: 3;
+  background: var(--chalk);
+  color: var(--ink-dark);
+  padding: 0.9rem clamp(2rem, 4.8vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.cover-tw-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cover-tw-art img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 62vw;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+  -webkit-mask-image: linear-gradient(to right, transparent 2%, rgba(0, 0, 0, 0.6) 35%, black 75%);
+  mask-image: linear-gradient(to right, transparent 2%, rgba(0, 0, 0, 0.6) 35%, black 75%);
+}
+
+.cover-lazywave-svg {
+  position: absolute;
+  right: 0;
+  top: 2rem;
+  width: min(56vw, 880px);
+  height: calc(100% - 5rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cover-tw-body {
+  position: relative;
+  z-index: 3;
+  padding: clamp(1.8rem, 4vh, 3.5rem) clamp(2rem, 4.8vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.4rem;
+  max-width: 1060px;
+}
+
+.cover-tw-h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 4.6vw, 4.65rem);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--chalk-pure);
+}
+
+.cover-tw-h1 span {
+  display: block;
+  font-size: clamp(1.75rem, 2.85vw, 2.9rem);
+  font-weight: 700;
+  color: var(--accent-cobalt);
+  margin-top: 0.35rem;
+}
+
+.cover-tw-eng {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.45vw, 1.48rem);
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--body-ink);
+  max-width: 58ch;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent-cobalt);
+}
+
+.cover-tw-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cover-tw-pillar {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--rule-strong);
+  background: rgba(11, 16, 24, 0.72);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--chalk-pure);
+}
+
+.cover-tw-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.15rem clamp(2rem, 4.8vw, 5rem);
+  border-top: 1px solid var(--rule-strong);
+  background: rgba(9, 13, 19, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+.speaker-block {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.smsl-crest {
+  width: 54px;
+  height: 54px;
+  border: 1.5px solid var(--chalk);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  background: rgba(124, 137, 242, 0.14);
+  color: var(--chalk-pure);
+  flex-shrink: 0;
+}
+
+.speaker-name {
+  font-size: clamp(1.15rem, 1.4vw, 1.42rem);
+  font-weight: 800;
+  color: var(--chalk-pure);
+  margin-bottom: 0.2rem;
+}
+
+.speaker-affil {
+  font-size: var(--fs-label);
+  color: var(--body-ink);
+}
+
+.qr-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.qr-box {
+  width: 68px;
+  height: 68px;
+  padding: 5px;
+  background: var(--chalk-pure);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-caption {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--body-ink);
+  text-align: right;
+}
+
+/* ==========================================================================
+   SLIDE 2: GW-GROWTH (Giant KPI Contrast + 3-Step Bar Chart with Hatch Range)
+   ========================================================================== */
+
+.gw-growth-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: clamp(1.5rem, 3.2vw, 3.2rem);
+  align-items: stretch;
+}
+
+.gw-left-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.gw-kpi-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+}
+
+.gw-kpi-cell {
+  padding: 1.4rem 1.5rem;
+  border-right: 1px solid var(--rule-hairline);
+}
+
+.gw-kpi-cell:last-child {
+  border-right: none;
+}
+
+.gw-kpi-num {
+  font-family: var(--font-sans);
+  font-size: var(--fs-kpi-giant);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.55rem;
+}
+
+.gw-kpi-cell:first-child .gw-kpi-num {
+  color: var(--signal-amber);
+}
+
+.gw-kpi-cell:last-child .gw-kpi-num {
+  color: var(--chalk-pure);
+}
+
+.gw-kpi-title {
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--chalk-pure);
+  margin-bottom: 0.28rem;
+}
+
+.gw-kpi-sub {
+  font-size: var(--fs-label);
+  color: var(--pewter);
+  line-height: 1.4;
+}
+
+.gw-5x-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  padding: 1.35rem 1.6rem;
+  background: rgba(124, 137, 242, 0.14);
+  border-left: 5px solid var(--accent-cobalt);
+  border-top: 1px solid rgba(124, 137, 242, 0.35);
+  border-right: 1px solid rgba(124, 137, 242, 0.35);
+  border-bottom: 1px solid rgba(124, 137, 242, 0.35);
+}
+
+.gw-5x-num {
+  font-size: clamp(3rem, 4.8vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent-cobalt);
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+}
+
+.gw-5x-text {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--chalk-pure);
+}
+
+/* Step Bar Chart */
+.gw-chart-panel {
+  padding: 1.5rem 1.8rem 1.3rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gw-bars-stage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  align-items: end;
+  height: min(39vh, 330px);
+  padding-top: 2.2rem;
+  border-bottom: 2px solid var(--chalk);
+}
+
+.gw-bar-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.gw-bar-val {
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 1.85vw, 1.85rem);
+  font-weight: 800;
+  color: var(--chalk-pure);
+  margin-bottom: 0.55rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gw-bar-stack {
+  width: 74%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gw-bar-hatch {
+  width: 100%;
+  border: 1.5px solid var(--accent-cyan-steel);
+  border-bottom: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(93, 169, 233, 0.22),
+    rgba(93, 169, 233, 0.22) 5px,
+    rgba(93, 169, 233, 0.05) 5px,
+    rgba(93, 169, 233, 0.05) 10px
+  );
+}
+
+.gw-bar-solid {
+  width: 100%;
+  background: linear-gradient(180deg, var(--accent-cobalt) 0%, rgba(72, 86, 186, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.gw-bar-col:first-child .gw-bar-solid {
+  background: rgba(154, 163, 176, 0.45);
+}
+
+.gw-axis-labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  padding-top: 0.9rem;
+  text-align: center;
+}
+
+.gw-axis-title {
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--chalk-pure);
+  margin-bottom: 0.2rem;
+}
+
+.gw-axis-note {
+  font-size: var(--fs-label);
+  color: var(--pewter);
+}
+
+/* ==========================================================================
+   SLIDE 3: BENTO-OCEAN (2x2 Swiss Bento Grid + Giant GW + TRL Maturity Bar)
+   ========================================================================== */
+
+.bento-4-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.bento-cell {
+  padding: 1.35rem 1.6rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.bento-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.bento-gw {
+  font-size: var(--fs-kpi-lg);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--accent-cobalt);
+  line-height: 1;
+}
+
+.bento-title {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: 800;
+  color: var(--chalk-pure);
+}
+
+.bento-desc {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.56;
+  color: var(--body-ink);
+}
+
+.bento-trl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule-hairline);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--chalk);
+}
+
+.trl-segments {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.trl-seg {
+  width: 10px;
+  height: 14px;
+  background: rgba(234, 232, 225, 0.14);
+}
+
+.trl-seg.is-on {
+  background: var(--accent-cobalt);
+}
+
+/* ==========================================================================
+   SLIDE 4: RISK-ASYMMETRY (Dual 100% Stacked Bars: 9% Cost vs 75-80% Claims)
+   ========================================================================== */
+
+.asymmetry-stage {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: stretch;
+}
+
+.stacked-pair-panel {
+  padding: 1.4rem 1.8rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.stacked-col-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.stacked-col-label {
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--chalk-pure);
+  text-align: center;
+}
+
+.stacked-100-bar {
+  width: min(190px, 100%);
+  height: min(35vh, 290px);
+  border: 1.5px solid var(--rule-strong);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.stack-other {
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-label);
+  color: var(--pewter);
+  border-bottom: 1px dashed var(--rule-strong);
+}
+
+.stack-cable-cost {
+  background: var(--accent-cobalt);
+  color: var(--ink-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.5rem;
+  min-height: 40px;
+}
+
+.stack-cable-claims {
+  background: var(--signal-vermilion);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.claims-giant-num {
+  font-size: clamp(2.2rem, 3.3vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.claims-sub-tag {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  margin-top: 0.35rem;
+}
+
+.stacked-col-foot {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--body-ink);
+  text-align: center;
+}
+
+.asymmetry-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--signal-vermilion);
+}
+
+.asymmetry-pills-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.asymmetry-pill-card {
+  padding: 1.15rem 1.45rem;
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--chalk);
+  background: var(--obsidian-panel);
+}
+
+.asymmetry-pill-card:first-child {
+  border-left-color: var(--signal-vermilion);
+}
+
+.pill-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.pill-card-num {
+  font-size: clamp(1.75rem, 2.4vw, 2.45rem);
+  font-weight: 900;
+  color: var(--chalk-pure);
+  line-height: 1.05;
+}
+
+.pill-card-title {
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--accent-cobalt);
+}
+
+.pill-card-desc {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.48;
+  color: var(--body-ink);
+}
+
+/* ==========================================================================
+   SLIDE 5: IMPACT-TRIO (2025 Taiwan Real-World Wake-Up Call Cards)
+   ========================================================================== */
+
+.trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.impact-card {
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.impact-card-alert {
+  border-top: 4px solid var(--signal-vermilion);
+}
+
+.impact-giant-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.impact-kpi {
+  font-size: clamp(2.1rem, 3.1vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--signal-vermilion);
+}
+
+/* 7-Dot Human Fault Matrix (6 red, 1 grey) */
+.dots-7-matrix {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fault-dot {
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.fault-dot.is-human {
+  background: var(--signal-vermilion);
+  border-color: #ff8b7d;
+}
+
+/* Stark Green vs Red Contrast Split Badges */
+.contrast-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-emerald {
+  padding: 0.32rem 0.7rem;
+  background: var(--signal-emerald-bg);
+  border: 1px solid var(--signal-emerald);
+  color: #8bf0c3;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.tag-vermilion {
+  padding: 0.32rem 0.7rem;
+  background: var(--signal-vermilion-bg);
+  border: 1px solid var(--signal-vermilion);
+  color: #ff9c90;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.impact-title {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--chalk-pure);
+}
+
+.impact-body {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--body-ink);
+}
+
+.impact-foot {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule-hairline);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--chalk);
+}
+
+/* ==========================================================================
+   SLIDE 6: LIFECYCLE-DNV (5-Stage Horizontal Stepper + Feedback Loop SVG)
+   ========================================================================== */
+
+.dnv-stepper-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.dnv-step-card {
+  position: relative;
+  padding: 1.35rem 1.25rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dnv-step-card.is-loop-node {
+  border-color: var(--accent-cobalt);
+  box-shadow: inset 0 3px 0 var(--accent-cobalt);
+}
+
+.dnv-step-num {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--accent-cobalt);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dnv-step-title {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--chalk-pure);
+}
+
+.dnv-step-desc {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--body-ink);
+}
+
+.dnv-feedback-loop {
+  position: relative;
+  padding: 0.4rem 0 0;
+}
+
+.dnv-loop-svg {
+  width: 100%;
+  height: 68px;
+  display: block;
+}
+
+/* ==========================================================================
+   SLIDE 7: LAZY-WAVE (Subsea Cross-Section SVG with 4 Pulsing Hotspots + 50m)
+   ========================================================================== */
+
+.lazywave-layout {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 1.8rem;
+  align-items: stretch;
+}
+
+.lazywave-diagram-box {
+  border: 1px solid var(--rule-strong);
+  background: rgba(8, 15, 24, 0.85);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lazywave-diagram-box svg {
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hotspot-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse-ring 2.2s ease-out infinite;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.95; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.lazywave-right-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hotspot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.hotspot-item {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule-hairline);
+  background: var(--obsidian-panel);
+}
+
+.hotspot-badge {
+  width: 34px;
+  height: 34px;
+  background: var(--signal-vermilion);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotspot-item-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--chalk-pure);
+  margin-bottom: 0.18rem;
+}
+
+.hotspot-item-desc {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.46;
+  color: var(--body-ink);
+}
+
+.excursion-alert-box {
+  padding: 1rem 1.35rem;
+  background: var(--signal-vermilion-bg);
+  border: 1.5px solid var(--signal-vermilion);
+  font-size: var(--fs-body);
+  line-height: 1.52;
+  color: var(--chalk-pure);
+}
+
+/* ==========================================================================
+   SLIDE 8: BLINDSPOT-7030 (Giant 30% / 70% Split Bar + Dual Comparison)
+   ========================================================================== */
+
+.split-7030-bar {
+  display: grid;
+  grid-template-columns: 30fr 70fr;
+  min-height: 78px;
+  border: 1.5px solid var(--chalk);
+  overflow: hidden;
+}
+
+.split-seg-30 {
+  background: rgba(93, 169, 233, 0.26);
+  padding: 0.9rem 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border-right: 2px solid var(--chalk);
+}
+
+.split-seg-70 {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(224, 83, 66, 0.88),
+    rgba(224, 83, 66, 0.88) 12px,
+    rgba(196, 63, 47, 0.88) 12px,
+    rgba(196, 63, 47, 0.88) 24px
+  );
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  color: #ffffff;
+}
+
+.split-big-pct {
+  font-size: clamp(1.9rem, 2.8vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.split-seg-label {
+  font-size: clamp(1.08rem, 1.35vw, 1.38rem);
+  font-weight: 800;
+}
+
+.blindspot-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+}
+
+.blindspot-card {
+  padding: 1.35rem 1.6rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.blindspot-card.is-gap {
+  border-top: 4px solid var(--signal-vermilion);
+}
+
+.blindspot-card h3 {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: 800;
+  color: var(--chalk-pure);
+}
+
+.blindspot-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: var(--fs-body);
+  line-height: 1.56;
+  color: var(--body-ink);
+}
+
+.solution-banner {
+  padding: 1.05rem 1.45rem;
+  border: 1px solid var(--accent-cobalt);
+  border-left: 5px solid var(--accent-cobalt);
+  background: rgba(124, 137, 242, 0.14);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--chalk-pure);
+}
+
+/* ==========================================================================
+   SLIDE 9: ENV-MATRIX (Taiwan vs North Sea High-Contrast Comparison Table)
+   ========================================================================== */
+
+.env-swiss-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--obsidian-panel);
+  border: 1px solid var(--rule-strong);
+}
+
+.env-swiss-table th {
+  padding: 0.95rem 1.2rem;
+  text-align: left;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--chalk-pure);
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 2px solid var(--chalk);
+}
+
+.env-swiss-table td {
+  padding: 0.95rem 1.2rem;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  color: var(--body-ink);
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.env-alert-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--signal-vermilion);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.env-neutral-pill {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--rule-strong);
+  color: var(--pewter);
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   SLIDE 10: WEATHER-WINDOW (12-Month Gantt + Wave Height Overlap Range Chart)
+   ========================================================================== */
+
+.months-gantt-wrap {
+  padding: 1.15rem 1.4rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.months-legend-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
+.months-12-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+}
+
+.month-cell {
+  padding: 0.7rem 0.3rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  border: 1px solid var(--rule-hairline);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.04) 5px,
+    rgba(224, 83, 66, 0.14) 5px,
+    rgba(224, 83, 66, 0.14) 10px
+  );
+  color: var(--pewter);
+}
+
+.month-cell.is-workable {
+  background: var(--accent-cobalt);
+  color: var(--ink-dark);
+  border-color: var(--chalk-pure);
+  font-weight: 800;
+}
+
+.range-chart-box {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.range-row {
+  display: grid;
+  grid-template-columns: 240px 1fr 270px;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.range-row-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--chalk-pure);
+}
+
+.range-track {
+  position: relative;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--rule-hairline);
+}
+
+.range-danger-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 83.33%; /* 2.5m / 3.0m */
+  right: 0;
+  background: rgba(224, 83, 66, 0.22);
+  border-left: 2px dashed var(--signal-vermilion);
+}
+
+.range-bar-fill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  background: var(--accent-cyan-steel);
+}
+
+.range-bar-fill.is-limit {
+  background: rgba(226, 160, 74, 0.78);
+  border: 1px solid #ffd089;
+}
+
+.range-bar-fill.is-danger {
+  background: var(--signal-vermilion);
+  border: 1px solid #ffa89e;
+}
+
+.range-row-val {
+  font-family: var(--font-mono);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--body-ink);
+}
+
+.range-scale-ticks {
+  display: grid;
+  grid-template-columns: 240px 1fr 270px;
+  gap: 1.2rem;
+}
+
+.ticks-bar {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--pewter);
+  padding-top: 0.2rem;
+}
+
+/* ==========================================================================
+   SLIDE 11: SEABED-THREATS (3 Diagram Cards with Custom Seabed Profile SVGs)
+   ========================================================================== */
+
+.seabed-card {
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.seabed-kpi {
+  font-size: clamp(1.95rem, 2.7vw, 2.8rem);
+  font-weight: 900;
+  color: var(--signal-amber);
+  line-height: 1.05;
+}
+
+.seabed-svg-frame {
+  width: 100%;
+  height: 150px;
+  border: 1px solid var(--rule-hairline);
+  background: rgba(6, 11, 18, 0.85);
+}
+
+.seabed-svg-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   SLIDE 12: READINESS-CHAIN (4 Giant KPIs + 4-Node Domestic Value Chain)
+   ========================================================================== */
+
+.kpi-4-banner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+}
+
+.kpi-banner-cell {
+  padding: 1.15rem 1.35rem;
+  border-right: 1px solid var(--rule-hairline);
+}
+
+.kpi-banner-cell:last-child {
+  border-right: none;
+}
+
+.kpi-banner-num {
+  font-size: clamp(2rem, 3vw, 3.1rem);
+  font-weight: 900;
+  color: var(--accent-cobalt);
+  line-height: 1.05;
+  margin-bottom: 0.3rem;
+}
+
+.kpi-banner-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--chalk-pure);
+  margin-bottom: 0.15rem;
+}
+
+.kpi-banner-sub {
+  font-size: var(--fs-label);
+  color: var(--pewter);
+}
+
+.chain-4-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.chain-node {
+  padding: 1.3rem 1.35rem;
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--accent-cobalt);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.chain-node h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--chalk-pure);
+}
+
+.chain-node p {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.56;
+  color: var(--body-ink);
+}
+
+/* ==========================================================================
+   SLIDE 13: CAPABILITY-GAPS (Traffic-Light Maturity Matrix + High-Alert Cards)
+   ========================================================================== */
+
+.gaps-split-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.traffic-matrix {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.95rem;
+}
+
+.traffic-row {
+  padding: 1.15rem 1.4rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.traffic-row.is-green {
+  border-left: 6px solid var(--signal-emerald);
+}
+.traffic-row.is-yellow {
+  border-left: 6px solid var(--signal-amber);
+}
+.traffic-row.is-red {
+  border-left: 6px solid var(--signal-vermilion);
+  background: rgba(224, 83, 66, 0.12);
+  border-color: var(--signal-vermilion);
+}
+
+.traffic-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.18rem;
+  font-weight: 800;
+}
+
+.traffic-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.is-green .traffic-dot { background: var(--signal-emerald); }
+.is-yellow .traffic-dot { background: var(--signal-amber); }
+.is-red .traffic-dot { background: var(--signal-vermilion); }
+
+.traffic-items {
+  font-size: var(--fs-body);
+  line-height: 1.52;
+  color: var(--chalk-pure);
+}
+
+.gaps-alert-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.gap-warning-card {
+  flex: 1;
+  padding: 1.35rem 1.55rem;
+  border: 1.5px solid var(--signal-vermilion);
+  background: rgba(24, 14, 16, 0.84);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.gap-warning-card h3 {
+  margin: 0;
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #ff9488;
+}
+
+.gap-warning-card p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.58;
+  color: var(--chalk-pure);
+}
+
+/* ==========================================================================
+   SLIDE 14: BLUE-OCEAN-TRIO (3 Service Pillars + APAC Manifesto Strip)
+   ========================================================================== */
+
+.blue-ocean-card {
+  padding: 1.45rem 1.6rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.bo-icon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bo-icon-box {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--rule-strong);
+  background: rgba(124, 137, 242, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chalk-pure);
+}
+
+.bo-icon-box svg {
+  width: 24px;
+  height: 24px;
+}
+
+.bo-en-tag {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-cobalt);
+}
+
+.manifesto-bar {
+  padding: 1.1rem 1.6rem;
+  background: var(--chalk);
+  color: var(--ink-dark);
+  font-size: clamp(1.14rem, 1.42vw, 1.45rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   SLIDE 15: TAKE-HOME (4 Callback KPIs + 4 Takeaways + Contact & QR Footer)
+   ========================================================================== */
+
+.takehome-points-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.takehome-point {
+  padding: 1.1rem 1.35rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--obsidian-panel);
+}
+
+.takehome-point-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-cobalt);
+  margin-bottom: 0.3rem;
+}
+
+.takehome-point-desc {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.52;
+  color: var(--chalk-pure);
+}
+
+.takehome-contact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--rule-strong);
+  background: rgba(10, 14, 21, 0.9);
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.contact-links {
+  font-family: var(--font-mono);
+  font-size: 1.04rem;
+  color: var(--accent-cobalt);
+}
+
+/* ==========================================================================
+   Responsive Fallbacks & Native Modal Dialogs
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .gw-growth-grid,
+  .asymmetry-stage,
+  .trio-grid,
+  .dnv-stepper-grid,
+  .lazywave-layout,
+  .blindspot-cards,
+  .gaps-split-grid,
+  .kpi-4-banner,
+  .chain-4-grid,
+  .takehome-points-grid,
+  .bento-4-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .range-row,
+  .range-scale-ticks {
+    grid-template-columns: 1fr;
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(8, 10, 14, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.editorial-dialog {
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: #10141b;
+  color: var(--chalk-pure);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+  width: min(1140px, 92vw);
+  max-height: 86vh;
+}
+.editorial-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--rule-hairline);
+  background: #0b0e13;
+}
+.dialog-header h1 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--chalk-pure);
+}
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.dialog-body {
+  padding: 1.25rem 1.4rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.editor-workspace {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 1.2rem;
+  min-height: 54vh;
+}
+.markdown-textarea {
+  width: 100%;
+  min-height: 52vh;
+  resize: vertical;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--rule-strong);
+  background: #080b0f;
+  color: var(--chalk-pure);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.editor-cheatsheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: #0b0e13;
+  border: 1px solid var(--rule-hairline);
+  font-size: 0.9rem;
+  color: var(--body-ink);
+}
+.editor-cheatsheet h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--accent-cobalt);
+}
+.cheat-code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.5rem;
+  background: #06080b;
+  border: 1px solid var(--rule-hairline);
+  color: var(--chalk);
+  white-space: pre-wrap;
+  margin-top: 0.25rem;
+}
+.dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.4rem;
+  border-top: 1px solid var(--rule-hairline);
+  background: #0b0e13;
+  font-size: 0.9rem;
+  color: var(--pewter);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1px;
+  background: var(--rule-hairline);
+  border: 1px solid var(--rule-hairline);
+}
+.overview-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 1.15rem;
+  border: none;
+  background: #10141b;
+  color: var(--chalk-pure);
+  text-align: left;
+  cursor: pointer;
+}
+.overview-tile:hover { background: #181f2a; }
+.overview-tile.is-current {
+  background: #1b2332;
+  box-shadow: inset 4px 0 0 var(--accent-cobalt);
+}
+.overview-tile-meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-cobalt);
+}
+.overview-tile-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.overview-tile-sub {
+  font-size: 0.88rem;
+  color: var(--pewter);
+  line-height: 1.4;
+}
+
+.notes-dialog { width: min(720px, 92vw); }
+.notes-content {
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: var(--chalk-pure);
+  margin: 0 0 1.25rem 0;
+}
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.shortcuts-table td {
+  padding: 0.55rem 0.45rem;
+  border-bottom: 1px solid var(--rule-hairline);
+  color: var(--body-ink);
+}
+
+.drop-banner {
+  position: fixed;
+  inset: 1.5rem;
+  z-index: 60;
+  border: 2px dashed var(--chalk);
+  background: rgba(10, 12, 16, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--chalk-pure);
+  pointer-events: none;
+}
+.drop-banner.is-active { display: flex; }
