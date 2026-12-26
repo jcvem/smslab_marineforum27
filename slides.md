@@ -3,7 +3,7 @@ theme: deep
 veil: band
 globe: 120.7, 23.65, 4.25, 0.72, 0.50, 0.94, normal
 eyebrow: 2027 第二屆臺灣海事工程影響力論壇 ｜ 2027.01.06
-speaker: 楊順涵 Hedy Shun-Han Yang 副教授
+speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系｜船舶與海洋結構實驗室（SMSLab）
 qr: <https://smslab.esoe.ntu.edu.tw>
 
@@ -16,7 +16,7 @@ qr: <https://smslab.esoe.ntu.edu.tw>
 - 全生命週期亞太海事服務
 
 Notes:
-各位海事工程界的前輩與先進大家好，我是臺大工科海洋系船舶與海洋結構實驗室（SMSLab）楊順涵。今天很高興在第二屆臺灣海事工程影響力論壇，分享臺灣邁向深水海洋能源開發面臨的關鍵工程挑戰，以及本土海事產業從硬體代工轉向全生命週期服務的新契機。
+各位海事工程界的前輩與先進大家好，我是臺大工科海洋系船舶與海洋結構實驗室（SMSLab）楊舜涵。今天很高興在第二屆臺灣海事工程影響力論壇，分享臺灣邁向深水海洋能源開發面臨的關鍵工程挑戰，以及本土海事產業從硬體代工轉向全生命週期服務的新契機。
 
 ---
 
@@ -297,7 +297,7 @@ theme: deep
 veil: band
 globe: 120.8, 23.65, 4.10, 0.72, 0.50, 0.56, normal
 eyebrow: 14 · TAKE-HOME MESSAGES
-speaker: 楊順涵 Hedy Shun-Han Yang 副教授
+speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
 contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
 
