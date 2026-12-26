@@ -9,30 +9,70 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
     rel="stylesheet">
   <style>
     /* ==========================================================================
-       1. Core Visual System & Palette ("Wind Globe" Deep-Green Orbital System)
+       1. Core Visual System ("deck-wind-globe" 3-Theme Editorial Surface Engine)
        ========================================================================== */
     :root {
-      --bg-deep: #061618;
-      --bg-mid: #0b2226;
-      --ink-white: #f4f7f6;
-      --ink-body: #cce0dd;
-      --ink-muted: #94aba8;
-      --jade: #2dd4bf;
-      --jade-bright: #34d399;
-      --jade-soft: rgba(45, 212, 191, 0.14);
-      --coral: #f97316;
-      --coral-red: #ef4444;
-      --coral-soft: rgba(249, 115, 22, 0.15);
-      --amber: #f59e0b;
-      --hairline: rgba(244, 247, 246, 0.15);
-      --hairline-strong: rgba(244, 247, 246, 0.34);
+      --deep: #071311;
+      --sea: #0b2421;
+      --paper: #d5ebe1;
+      --ice: #e8f1ec;
+      --jade: #7fd1b9;
+      --jade-bright: #58ac99;
+      --coral: #ff7a59;
+      --pine: #0a6054;
+      --slate: #385e57;
+      --rust: #ae3a21;
+      --mist: #a6c9bd;
 
-      --font-display: "Space Grotesk", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      --font-mono: "JetBrains Mono", "Space Grotesk", "Noto Sans TC", monospace;
+      /* Active Theme Tokens (default: deep) */
+      --bg-deep: var(--deep);
+      --bg-mid: #0b221e;
+      --ink-white: var(--ice);
+      --ink-body: #c9ddd5;
+      --ink-muted: var(--mist);
+      --accent: var(--jade);
+      --hot: var(--coral);
+      --jade-soft: rgba(127, 209, 185, 0.14);
+      --coral-soft: rgba(255, 122, 89, 0.15);
+      --amber: #e2a04a;
+      --hairline: rgba(232, 241, 236, 0.15);
+      --hairline-strong: rgba(232, 241, 236, 0.34);
+      --surface-subtle: rgba(232, 241, 236, 0.05);
+      --invert-ink: #071311;
+
+      --font-display: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-num: "Inter Tight", "Noto Sans TC", sans-serif;
+      --font-mono: "IBM Plex Mono", "Noto Sans TC", monospace;
+    }
+
+    body[data-theme="sea"] {
+      --bg-deep: var(--sea);
+      --bg-mid: #0f2f2b;
+      --ink-muted: #abc7bf;
+    }
+
+    /* Sunlit Nautical Chart Paper Light Theme (#D5EBE1) */
+    body[data-theme="chart"] {
+      --bg-deep: var(--paper);
+      --bg-mid: #dff1e9;
+      --ink-white: var(--deep);
+      --ink-body: #1d3b35;
+      --ink-muted: var(--slate);
+      --accent: var(--pine);
+      --hot: var(--rust);
+      --jade: var(--pine);
+      --jade-bright: var(--pine);
+      --coral: var(--rust);
+      --jade-soft: rgba(10, 96, 84, 0.11);
+      --coral-soft: rgba(174, 58, 33, 0.11);
+      --hairline: rgba(7, 19, 17, 0.16);
+      --hairline-strong: rgba(7, 19, 17, 0.42);
+      --surface-subtle: rgba(10, 96, 84, 0.06);
+      --invert-ink: #f4f8f6;
     }
 
     *,
@@ -48,11 +88,13 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(ellipse 86% 82% at 58% 48%, var(--bg-mid) 0%, #071a1d 56%, var(--bg-deep) 100%);
+      background-color: var(--bg-deep);
       color: var(--ink-white);
       font-family: var(--font-display);
+      word-break: keep-all;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.35s ease;
     }
 
     /* Persistent Full-Bleed Orthographic Wind-Globe Canvas */
@@ -66,13 +108,37 @@
       pointer-events: none;
     }
 
-    /* Soft instrument vignette keeping foreground typography crystal clear */
+    /* Directional Atmospheric Veils (matching deck-wind-globe: clean ink under typography) */
     .orbital-vignette {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, transparent 38%, rgba(4, 14, 16, 0.55) 100%);
+      transition: opacity 0.45s ease;
+    }
+
+    body[data-veil="band"] .orbital-vignette {
+      background: linear-gradient(90deg, var(--bg-deep) 0%, color-mix(in srgb, var(--bg-deep) 88%, transparent) 34%, transparent 64%);
+    }
+
+    body[data-veil="left"] .orbital-vignette {
+      background: linear-gradient(90deg, var(--bg-deep) 4%, transparent 62%);
+    }
+
+    body[data-veil="rightshade"] .orbital-vignette {
+      background: linear-gradient(270deg, var(--bg-deep) 2%, transparent 60%);
+    }
+
+    body[data-veil="horizon"] .orbital-vignette {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--bg-deep) 58%, transparent) 0%, transparent 32%, color-mix(in srgb, var(--bg-deep) 82%, transparent) 84%);
+    }
+
+    body[data-veil="topshade"] .orbital-vignette {
+      background: linear-gradient(180deg, var(--bg-deep) 0%, transparent 34%, transparent 68%, var(--bg-deep) 100%);
+    }
+
+    body[data-veil="none"] .orbital-vignette {
+      background: none;
     }
 
     /* ==========================================================================
@@ -149,20 +215,20 @@
 
     .slide-h2 {
       margin: 0;
-      font-size: 46px;
-      font-weight: 900;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
       color: var(--ink-white);
       text-wrap: balance;
     }
 
     .hl-jade {
-      color: var(--jade);
+      color: var(--accent);
     }
 
     .hl-coral {
-      color: var(--coral);
+      color: var(--hot);
     }
 
     .hero-visual-zone {
@@ -381,12 +447,12 @@
     }
 
     .giant-metric {
-      font-family: var(--font-mono);
+      font-family: var(--font-num);
       font-variant-numeric: tabular-nums;
-      font-size: 76px;
-      font-weight: 800;
+      font-size: 84px;
+      font-weight: 700;
       line-height: 1;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
       margin-bottom: 12px;
     }
 
@@ -676,14 +742,44 @@
     }
 
     .tower-coral-78 {
-      background: linear-gradient(180deg, var(--coral) 0%, #c2410c 100%);
-      color: var(--ink-white);
+      background: var(--hot);
+      color: var(--invert-ink);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transform-origin: bottom center;
-      animation: bar-grow-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      clip-path: inset(100% 0 0 0);
+      animation: clip-reveal-up 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    }
+
+    @keyframes clip-reveal-up {
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    body[data-theme="chart"] .tower-coral-78 {
+      color: #f4f8f6;
+    }
+
+    body[data-theme="chart"] .badge-risk {
+      color: var(--rust);
+      border-color: var(--rust);
+    }
+
+    body[data-theme="chart"] .cal-m.is-jade {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #f4f8f6;
+    }
+
+    body[data-theme="chart"] .wave-span-bar.mode-white {
+      background: rgba(7, 19, 17, 0.28);
+      border: 1.5px solid var(--deep);
+    }
+
+    body[data-theme="chart"] .coral-callout p {
+      color: var(--deep);
     }
 
     .tower-coral-num {
@@ -1519,36 +1615,38 @@
     }
 
     /* ==========================================================================
-       5. Minimal HUD, Speaker Notes Drawer (N), Grid (G) & Markdown Editor (E)
+       5. Invisible Chrome (deck-wind-globe), Notes Drawer (N) & Live Thumbnail Grid (G)
        ========================================================================== */
     .minimal-progress-edge {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 2px;
-      background: rgba(244, 247, 246, 0.1);
+      height: 4px;
+      background: transparent;
       z-index: 30;
     }
 
     .minimal-progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--jade);
-      box-shadow: 0 0 10px var(--jade);
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--accent);
+      opacity: 0.65;
+      transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.35s ease;
     }
 
     .hud-counter-corner {
       position: fixed;
-      right: 28px;
-      bottom: 16px;
+      right: 40px;
+      bottom: 24px;
       z-index: 30;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       font-family: var(--font-mono);
-      font-size: 17px;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       color: var(--ink-muted);
       user-select: none;
     }
@@ -1558,29 +1656,33 @@
       border: none;
       color: var(--ink-muted);
       font-family: var(--font-mono);
-      font-size: 19px;
+      font-size: 18px;
       cursor: pointer;
       padding: 2px 6px;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, color 0.2s ease;
     }
 
     .hud-nav-btn:hover:not(:disabled) {
+      opacity: 1;
       color: var(--ink-white);
     }
 
     .hud-nav-btn:disabled {
-      opacity: 0.25;
+      opacity: 0.15;
       cursor: default;
     }
 
+    /* Whisper-quiet bottom-left dock (invisible until hovered/focused — zero top clutter!) */
     .hud-top-tools {
       position: fixed;
-      top: 16px;
-      right: 24px;
+      left: 40px;
+      bottom: 22px;
       z-index: 30;
       display: flex;
-      gap: 6px;
-      opacity: 0.38;
-      transition: opacity 0.2s ease;
+      gap: 8px;
+      opacity: 0.12;
+      transition: opacity 0.25s ease;
     }
 
     .hud-top-tools:hover,
@@ -1589,19 +1691,19 @@
     }
 
     .tool-pill {
-      background: rgba(6, 22, 24, 0.72);
+      background: color-mix(in srgb, var(--bg-deep) 82%, transparent);
       border: 1px solid var(--hairline);
       color: var(--ink-white);
       font-family: var(--font-mono);
-      font-size: 15px;
-      padding: 6px 11px;
+      font-size: 14px;
+      padding: 5px 11px;
       cursor: pointer;
       backdrop-filter: blur(8px);
     }
 
     .tool-pill:hover {
-      border-color: var(--jade);
-      color: var(--jade);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* Toggleable Speaker Notes Drawer (N key) */
@@ -1694,26 +1796,84 @@
 
     .grid-tiles {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(296px, 1fr));
+      gap: 18px;
     }
 
     .grid-tile {
-      background: rgba(11, 34, 38, 0.7);
+      position: relative;
+      background: #071311;
       border: 1px solid var(--hairline);
       color: var(--ink-white);
-      padding: 16px;
+      padding: 0;
       text-align: left;
       cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .grid-tile:hover {
-      border-color: var(--jade);
+      border-color: var(--coral);
     }
 
     .grid-tile.is-active {
-      border-color: var(--jade);
-      box-shadow: inset 3px 0 0 var(--jade);
+      outline: 2.5px solid var(--coral);
+      outline-offset: 2px;
+    }
+
+    .thumb-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .thumb-viewport[data-theme="deep"] { background: #071311; color: #e8f1ec; }
+    .thumb-viewport[data-theme="sea"] { background: #0b2421; color: #e8f1ec; }
+    .thumb-viewport[data-theme="chart"] {
+      background: #d5ebe1;
+      color: #071311;
+      --ink-white: #071311;
+      --ink-body: #1d3b35;
+      --ink-muted: #385e57;
+      --accent: #0a6054;
+      --hot: #ae3a21;
+      --jade: #0a6054;
+      --coral: #ae3a21;
+      --hairline: rgba(7, 19, 17, 0.16);
+      --hairline-strong: rgba(7, 19, 17, 0.42);
+    }
+
+    .thumb-stage-mini {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1600px;
+      height: 900px;
+      padding: 58px 88px 66px;
+      display: flex;
+      flex-direction: column;
+      transform-origin: top left;
+    }
+
+    .thumb-stage-mini .stagger-item {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .thumb-caption {
+      padding: 9px 12px;
+      background: #051214;
+      border-top: 1px solid rgba(232, 241, 236, 0.12);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #a6c9bd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .md-editor-area {
@@ -1799,15 +1959,15 @@
   <!-- Self-Contained 15-Slide Markdown Blueprint -->
   <script type="text/markdown" id="deck-markdown">
 layout: cover-globe
-globe: 120.7, 23.65, 4.15, 0.72, 0.50, 0.92, normal
+theme: deep
+veil: band
+globe: 120.7, 23.65, 4.25, 0.72, 0.50, 0.94, normal
 eyebrow: 2027 第二屆臺灣海事工程影響力論壇 ｜ 2027.01.06
-speaker: 楊舜涵 Hedy Shun-Han Yang 副教授
+speaker: 楊順涵 Hedy Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系｜船舶與海洋結構實驗室（SMSLab）
-qr: <https://smslab.esoe.ntu.edu.tw>
-
+qr: https://smslab.esoe.ntu.edu.tw
 
 # 新興海洋能源開發 | ==關鍵工程挑戰與海事契機==
-
 ## Emerging Ocean Energy Development: Key Engineering Challenges & Maritime Opportunities
 
 - 獨立電網與 5× 離岸擴張
@@ -1821,27 +1981,31 @@ Notes:
 ---
 
 layout: gw-growth
-globe: 120.6, 23.70, 4.60, 0.56, 0.50, 0.34, normal
+theme: sea
+veil: left
+globe: 120.6, 23.70, 4.60, 0.64, 0.50, 0.42, normal
 eyebrow: 01 · ISLAND GRID & 5X EXPANSION
 
 # 向海要電：2039 離岸風電目標==成長五倍==
 
-- [kpi: 13.1% | 臺灣再生能源佔比 | 現況顯著低於全球均值]
+- [kpi: 13.1% | 臺灣再生能源佔比 | 現況明顯低於全球平均]
 - [kpi: >30% | 全球平均再生能源佔比 | 亟需高容量海洋電力追趕]
 - [callout: 5× | 2026 → 2039 裝置容量倍增（4.9 GW → 27.9 GW）]
 - [bar: 4.9 | 4.9 | 2026 年中已建置 | 4.9 GW | 累計 508 支風機]
 - [bar: 18.3 | 19.9 | 2035 階段目標 | 18.3–19.9 GW | 邁向深水與浮式示範]
 - [bar: 24.7 | 27.9 | 2039 政策目標 | 24.7–27.9 GW | 獨立海島電網主力]
 
-> 獨立海島電網缺乏跨國調度且陸域空間趨於飽和，深水海洋能源是臺灣淨零轉型必然路徑。
+> 獨立海島電網缺乏跨國調度且陸域空間趨於飽和，深水海洋能源是臺灣淨零轉型的必然路徑。
 
 Notes:
-臺灣是獨立海島電網，缺乏跨國電網調度彈性，在陸域開發空間飽和下，向深水要電是必然路徑。2026 年中已安裝 4.9 GW（508 支風機），2039 年政策目標達 24.7–27.9 GW，未來十多年仍有超過 5 倍成長空間。
+臺灣是獨立海島電網，缺乏跨國電網調度彈性，在陸域開發空間趨於飽和下，向深水要電是必然路徑。2026 年中已安裝 4.9 GW（508 支風機），2039 年政策目標達 24.7–27.9 GW，未來十多年仍有超過五倍的成長空間。
 
 ---
 
 layout: portfolio-4
-globe: 121.1, 23.60, 4.85, 0.52, 0.50, 0.30, kuroshio
+theme: deep
+veil: horizon
+globe: 121.1, 23.60, 4.85, 0.52, 0.44, 0.36, kuroshio
 eyebrow: 02 · TAIWAN OCEAN ENERGY PORTFOLIO
 
 # 多元海洋能佈局：從離岸風電到==黑潮與波浪==
@@ -1859,10 +2023,12 @@ Notes:
 ---
 
 layout: asymmetry
-globe: 120.2, 23.95, 5.20, 0.50, 0.52, 0.18, normal
+theme: chart
+veil: none
+globe: 120.2, 23.95, 5.20, 0.50, 0.52, 0.24, normal
 eyebrow: 03 · SUBSEA CABLE RISK ASYMMETRY
 
-# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠
+# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠!!
 
 - [stack-left: 9 | 風場總建置成本 CAPEX | 9% | 海底電纜成本佔比]
 - [stack-right: 78 | 離岸風場保險理賠總額 | 75–80% | 海纜事故理賠黑洞]
@@ -1870,7 +2036,7 @@ eyebrow: 03 · SUBSEA CABLE RISK ASYMMETRY
 - [pill: €0.7–1.5M | 單段定位與更換直接修繕費]
 - [pill: 4 大要件 | 專用船・接續技師・備品・氣候窗口]
 
-> 每次海纜搶修皆須同時湊齊船機、認證技師、備品與穩定海況，缺一即陷入漫長停機。
+> 每次海纜搶修皆須同時湊齊船機、認證技師、備品與穩定氣候窗口，缺一即陷入漫長停機。
 
 Notes:
 海底電纜僅佔風場建置成本約 9%，卻佔全球離岸風電保險理賠總額高達 75–80%！英國輸出海纜單次故障平均停機 62 天（陣列電纜約 38 天），單一區段直接修繕需 70–150 萬歐元，且須同時湊齊專用船、接續技師、備品與氣候窗口。
@@ -1878,10 +2044,12 @@ Notes:
 ---
 
 layout: incidents-2025
-globe: 120.3, 23.65, 5.10, 0.54, 0.50, 0.32, monsoon
+theme: deep
+veil: horizon
+globe: 120.3, 23.65, 5.10, 0.54, 0.45, 0.36, monsoon
 eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
 
-# 不是歐洲故事：2025 臺灣海域的!!真實代價
+# 不是歐洲故事：2025 臺灣海域的!!真實代價!!
 
 - [col1: DKK 300M | 大彰化 2b 輸出海纜受損（2025/08） | 併網延宕至 2026 Q3，造成沃旭 FY2025 約 3 億丹麥克朗（~4,000 萬歐元）獲利衝擊。]
 - [col2: 85.7% | 近岸通訊海纜障礙（MODA, 2026） | 2025 年 24 海浬內共 7 起海纜故障，高達 6 起源自船錨勾損與漁撈人為破壞。 | 6/7]
@@ -1890,12 +2058,14 @@ eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
 > 大自然極端颱風與高密度近岸人為活動雙重驗收，證明臺灣海域工程容錯率極低。
 
 Notes:
-2025 年臺灣海域接連敲響警鐘：大彰化 2b 輸出海纜受損造成沃旭約 3 億丹麥克朗獲利衝擊；MODA 統計 24 海浬內 7 起海纜故障有 6 起（85.7%）為船錨與漁撈人為破壞；丹娜絲颱風中佳冬浮式光電解體，而通過嚴格驗證的離岸風電零災損並創 229 萬瓩出力高峰。
+2025 年臺灣海域接連敲響警鐘：大彰化 2b 輸出海纜受損造成沃旭約 3 億丹麥克朗獲利衝擊；數發部統計 24 海浬內 7 起海纜故障有 6 起（85.7%）為船錨與漁撈人為破壞；丹娜絲颱風中佳冬浮式光電解體，而通過嚴格驗證的離岸風電零災損並創 229 萬瓩發電高峰。
 
 ---
 
 layout: dnv-lifecycle
-globe: 120.5, 23.80, 3.85, 0.50, 0.54, 0.20, normal
+theme: sea
+veil: topshade
+globe: 120.5, 23.80, 3.85, 0.50, 0.52, 0.24, normal
 eyebrow: 05 · DNVGL-ST-0359 LIFECYCLE FRAMEWORK
 
 # 海纜全生命週期管理與==資料回饋循環==
@@ -1906,18 +2076,20 @@ eyebrow: 05 · DNVGL-ST-0359 LIFECYCLE FRAMEWORK
 - [step: 04 | 運維與監測 | O&M | 光纖即時監測、海床埋深調查、緊急搶修規劃]
 - [step: 05 | 除役管理 | Decommissioning | 安全移除或原地管理、海床生態與高價金屬回收]
 
-> 關鍵回饋循環：將 04 運維與監測累積之在地海床與失效資料，持續回饋修正 01 前端設計標準。
+> 關鍵回饋循環：將 04 運維與監測累積的在地海床與失效資料，持續回饋修正 01 前端設計標準。
 
 Notes:
-依據 DNVGL-ST-0359 全生命週期五階段框架（設計路由、製造測試、安裝試運轉、運維監測、除役），臺灣最迫切需要建立從第 4 階段 O&M 實測與失效資料回饋至第 1 階段 Design 的回饋循環機制。
+依據 DNVGL-ST-0359 全生命週期五階段框架（設計路由、製造測試、安裝試運轉、運維監測、除役），臺灣最迫切需要建立從第 4 階段 O&M 實測與失效資料回饋至第 1 階段 Design 的循環機制。
 
 ---
 
 layout: dynamic-hotspots
-globe: 121.6, 23.35, 5.10, 0.72, 0.50, 0.18, slow
+theme: deep
+veil: rightshade
+globe: 121.6, 23.35, 5.10, 0.72, 0.50, 0.22, slow
 eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
 
-# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點
+# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點!!
 
 - [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受浮台運動最大曲率與應力集中]
 - [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — Lazy-wave 緩衝拱段夾具邊緣磨損與滑移]
@@ -1933,10 +2105,12 @@ Notes:
 ---
 
 layout: blindspot-bar
-globe: 120.2, 23.85, 4.90, 0.50, 0.50, 0.20, normal
+theme: sea
+veil: horizon
+globe: 120.2, 23.85, 4.90, 0.50, 0.50, 0.24, normal
 eyebrow: 07 · MONITORING BLIND SPOT
 
-# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅
+# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅!!
 
 - [split: 30 | 內部劣化機制 | 70 | 外部／環境物理損傷（主要監測缺口）]
 - [left: 內部機制（~30%） | 電氣或熱老化、施工暗傷｜現行對策：施工風險評估、完工測試（DAC/PD）、光纖測溫（DTS）。]
@@ -1950,7 +2124,9 @@ Notes:
 ---
 
 layout: env-compare
-globe: 120.4, 23.80, 4.55, 0.52, 0.50, 0.28, northsea-pan
+theme: chart
+veil: none
+globe: 120.4, 23.80, 4.55, 0.52, 0.50, 0.22, northsea-pan
 eyebrow: 08 · TAIWAN STRAIT VS. NORTH SEA
 
 # 平均值相近，但!!極端風險組合!!截然不同
@@ -1961,20 +2137,22 @@ eyebrow: 08 · TAIWAN STRAIT VS. NORTH SEA
 | **極端天氣事件** | 冬季溫帶風暴 | !!強烈颱風 ＋ 強東北季風狹管效應!! | [risk] 複合氣象極限 |
 | **地震與液化** | 板塊內地震風險極低 | !!強震 Mw > 7.5 且 >10 m 可液化土層!! | [risk] 海床失穩高風險 |
 | **強流與動態海床** | 潮汐流為主、相對穩定 | !!雲彰隆起表層流速 1.5 m/s ＋ 移動砂波!! | [risk] 劇烈淘刷懸空 |
-| **施工與搶修氣候窗口** | 冬夏皆具作業彈性 | !!集中於 4–10 月!! 且受聖嬰（ENSO）擾動 | [risk] 冬季搶修停擺 |
+| **施工與搶修氣候窗口** | 冬夏皆具作業彈性 | !!集中於 4–10 月!! 且受聖嬰現象（ENSO）擾動 | [risk] 冬季搶修停擺 |
 
 > 四大紅燈極端組合並存，證明歐洲北海工程標準絕無法直接照抄套用於臺灣海峽。
 
 Notes:
-臺灣西岸平均風速（9.3–11.2 m/s）與北海相近，容易讓人誤以為可照抄歐洲標準；但颱風、Mw > 7.5 強震與 >10 m 液化層、1.5 m/s 強流及 4–10 月短氣候窗口構成完全不同的極端風險環境極端條件。
+臺灣西岸平均風速（9.3–11.2 m/s）與北海相近，容易讓人誤以為可照抄歐洲標準；但颱風、Mw > 7.5 強震與 >10 m 液化層、1.5 m/s 強流及 4–10 月狹窄氣候窗口，構成與歐洲截然不同的極端環境條件。
 
 ---
 
 layout: weather-overlap
-globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.32, monsoon
+theme: chart
+veil: none
+globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.24, monsoon
 eyebrow: 09 · NARROW WEATHER WINDOW & VESSEL LIMITS
 
-# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限
+# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限!!
 
 - [calendar: 4-10 | 4–10 月主要可作業季 | 11–3 月東北季風受限]
 - [wave-bar: 1.09 | 1.97 | 西岸年均有效波高 | 1.09 – 1.97 m | jade]
@@ -1984,15 +2162,17 @@ eyebrow: 09 · NARROW WEATHER WINDOW & VESSEL LIMITS
 > 職安署（OSHA）停工紅線：海上颱風警報全面停工；10 分鐘平均風速 !!>15 m/s!! 或能見度 !!<100 m!! 停止人員轉乘。
 
 Notes:
-臺灣主要海上氣候窗口僅每年 4–10 月。西岸冬季平均有效波高（1.47–2.61 m）直接重疊甚至突破自升式平台船 Jack-up 的作業極限（1.5–2.5 m），加上 OSHA 風速 >15 m/s 停工紅線，冬季一旦斷纜往往枯等數月。
+臺灣主要海上氣候窗口僅每年 4–10 月。西岸冬季平均有效波高（1.47–2.61 m）直接重疊甚至突破自升式平台船 Jack-up 的作業極限（1.5–2.5 m），加上職安署風速 >15 m/s 停工紅線，冬季一旦斷纜往往枯等數月。
 
 ---
 
 layout: mobile-seabed
-globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.18, slow
+theme: deep
+veil: horizon
+globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.20, slow
 eyebrow: 10 · DYNAMIC SEABED HAZARDS
 
-# 埋深不是一勞永逸：!!三大海床動態威脅
+# 埋深不是一勞永逸：!!三大海床動態威脅!!
 
 - [seabed: liquefaction | >10 m | 地震土壤液化 | 彰化外海局部可液化土層 >10 m，強震時土壤瞬間喪失支撐力導致海纜錯位。]
 - [seabed: scour | 1.3 m / 6月 | 基礎劇烈淘刷 | 強流沖刷海床；彰濱氣象塔即便有拋石防護，短短 6 個月高程仍變動 1.3 m。]
@@ -2006,7 +2186,9 @@ Notes:
 ---
 
 layout: domestic-readiness
-globe: 120.9, 23.55, 4.75, 0.52, 0.50, 0.28, normal
+theme: sea
+veil: topshade
+globe: 120.9, 23.55, 4.75, 0.52, 0.50, 0.30, normal
 eyebrow: 11 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
@@ -2028,7 +2210,9 @@ Notes:
 ---
 
 layout: readiness-gaps
-globe: 118.8, 24.00, 3.40, 0.62, 0.50, 0.26, normal
+theme: chart
+veil: none
+globe: 118.8, 24.00, 3.40, 0.62, 0.50, 0.22, normal
 eyebrow: 12 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
 
 # 誠實面對缺口：!!深水緊急搶修!!與單一硬體依賴
@@ -2047,7 +2231,9 @@ Notes:
 ---
 
 layout: opportunities-3
-globe: 122.0, 23.10, 3.15, 0.54, 0.50, 0.38, kuroshio
+theme: deep
+veil: horizon
+globe: 122.0, 23.10, 3.15, 0.54, 0.45, 0.42, kuroshio
 eyebrow: 13 · NEXT-DECADE MARITIME OPPORTUNITIES
 
 # 下一個十年商機：轉向==全生命週期海事服務==
@@ -2064,11 +2250,13 @@ Notes:
 ---
 
 layout: take-home
-globe: 120.8, 23.65, 4.10, 0.68, 0.50, 0.46, normal
+theme: deep
+veil: band
+globe: 120.8, 23.65, 4.10, 0.72, 0.50, 0.56, normal
 eyebrow: 14 · TAKE-HOME MESSAGES
-speaker: 楊舜涵 Hedy Shun-Han Yang 副教授
+speaker: 楊順涵 Hedy Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
-contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
+contact: hedyshyang@ntu.edu.tw ｜ smslab.esoe.ntu.edu.tw
 
 # 國際標準來到臺灣，須經==在地極端環境驗證==
 
@@ -2077,7 +2265,7 @@ contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
 - [anchor: coral | >10 m | 強震可液化土層 | 伴隨淘刷與移動砂波]
 - [anchor: coral | ≈70% | 外部物理損傷佔比 | 亟需 DAS＋AIS 預警]
 - [line: 01 高風險資產 | 海纜以 9% 成本引發 75–80% 理賠，浮式與深水系統更引入動態疲勞與 50 m 漂移耦合風險。]
-- [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月短氣候窗口並存，絕無法照抄歐洲北海標準。]
+- [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月狹窄氣候窗口並存，絕無法照抄歐洲北海標準。]
 - [line: 03 最後一哩整備 | 187 艘本土船隊與港廠合一已成形，常駐深水搶修與認證接續團隊是關鍵拼圖。]
 - [line: 04 產學研行動 | 鎖定動態海纜驗證、海床防護、機會性運維與 70% 外部威脅智慧監測，打造亞太海事中樞。]
 
@@ -2199,6 +2387,7 @@ Notes:
         this.h = 0;
 
         this.cam = { lon: 120.7, lat: 23.65, zoom: 4.15, cx: 0.72, cy: 0.50, opacity: 0.92, mode: 'normal' };
+        this.theme = 'deep';
         this.camFrom = { ...this.cam };
         this.camTo = { ...this.cam };
         this.transStart = 0;
@@ -2316,6 +2505,11 @@ Notes:
         const inStrait = lon > 118.2 && lon < 120.65 && lat > 22.1 && lat < 25.4;
         const isHotMonsoon = this.cam.mode === 'monsoon' && inStrait;
         return [u, v, isHotMonsoon];
+      }
+
+      setTheme(themeName) {
+        this.theme = (themeName || 'deep').toLowerCase().trim();
+        if (this.isPaused) this.draw();
       }
 
       setTarget(specStr) {
@@ -2469,17 +2663,24 @@ Notes:
 
         ctx.save();
         ctx.globalAlpha = alpha;
+        const isChart = this.theme === 'chart';
 
-        // 1. Subtle Orbital Ocean Sphere & Jade Limb Glow
+        // 1. Subtle Orbital Ocean Sphere & Limb Glow (adapts to light nautical chart vs deep abyss)
         const sphereGrad = ctx.createRadialGradient(cx - R * 0.16, cy - R * 0.18, R * 0.08, cx, cy, R);
-        sphereGrad.addColorStop(0, 'rgba(18, 56, 62, 0.34)');
-        sphereGrad.addColorStop(0.78, 'rgba(7, 25, 29, 0.24)');
-        sphereGrad.addColorStop(1, 'rgba(45, 212, 191, 0.12)');
+        if (isChart) {
+          sphereGrad.addColorStop(0, 'rgba(10, 96, 84, 0.06)');
+          sphereGrad.addColorStop(0.82, 'rgba(10, 96, 84, 0.02)');
+          sphereGrad.addColorStop(1, 'rgba(10, 96, 84, 0.09)');
+        } else {
+          sphereGrad.addColorStop(0, 'rgba(22, 72, 64, 0.42)');
+          sphereGrad.addColorStop(0.78, 'rgba(7, 25, 22, 0.26)');
+          sphereGrad.addColorStop(1, 'rgba(127, 209, 185, 0.14)');
+        }
         ctx.beginPath();
         ctx.arc(cx, cy, R, 0, Math.PI * 2);
         ctx.fillStyle = sphereGrad;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(45, 212, 191, 0.24)';
+        ctx.strokeStyle = isChart ? 'rgba(10, 96, 84, 0.22)' : 'rgba(127, 209, 185, 0.24)';
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
@@ -2501,7 +2702,9 @@ Notes:
               else ctx.lineTo(pt[0], pt[1]);
             } else started = false;
           }
-          ctx.strokeStyle = isMajor ? 'rgba(244, 247, 246, 0.085)' : 'rgba(244, 247, 246, 0.032)';
+          ctx.strokeStyle = isChart
+            ? (isMajor ? 'rgba(10, 96, 84, 0.16)' : 'rgba(10, 96, 84, 0.065)')
+            : (isMajor ? 'rgba(232, 241, 236, 0.085)' : 'rgba(232, 241, 236, 0.032)');
           ctx.lineWidth = isMajor ? 0.9 : 0.6;
           ctx.stroke();
         }
@@ -2517,7 +2720,9 @@ Notes:
               else ctx.lineTo(pt[0], pt[1]);
             } else started = false;
           }
-          ctx.strokeStyle = isMajor ? 'rgba(244, 247, 246, 0.085)' : 'rgba(244, 247, 246, 0.032)';
+          ctx.strokeStyle = isChart
+            ? (isMajor ? 'rgba(10, 96, 84, 0.16)' : 'rgba(10, 96, 84, 0.065)')
+            : (isMajor ? 'rgba(232, 241, 236, 0.085)' : 'rgba(232, 241, 236, 0.032)');
           ctx.lineWidth = isMajor ? 0.9 : 0.6;
           ctx.stroke();
         }
@@ -2534,7 +2739,7 @@ Notes:
             else ctx.lineTo(pt[0], pt[1]);
           }
         }
-        ctx.strokeStyle = 'rgba(45, 212, 191, 0.22)';
+        ctx.strokeStyle = isChart ? 'rgba(10, 96, 84, 0.30)' : 'rgba(127, 209, 185, 0.24)';
         ctx.lineWidth = 0.9;
         ctx.stroke();
         ctx.restore();
@@ -2542,7 +2747,9 @@ Notes:
         // 3. Bathymetric Depth Isobaths (West Shelf vs Steep East Kuroshio Abyss)
         BATHYMETRY.forEach((curve, idx) => {
           if (this.strokeSmoothGeoPath(ctx, curve, R, cx, cy, lon0, sinLat0, cosLat0, false)) {
-            ctx.strokeStyle = idx < 2 ? 'rgba(148, 171, 168, 0.16)' : 'rgba(45, 212, 191, 0.16)';
+            ctx.strokeStyle = isChart
+              ? (idx < 2 ? 'rgba(56, 94, 87, 0.24)' : 'rgba(10, 96, 84, 0.28)')
+              : (idx < 2 ? 'rgba(166, 201, 189, 0.16)' : 'rgba(127, 209, 185, 0.18)');
             ctx.lineWidth = 1.0;
             ctx.stroke();
           }
@@ -2557,7 +2764,6 @@ Notes:
           const lifeFade = Math.sin((p.age / p.maxAge) * Math.PI);
           if (lifeFade <= 0.02) continue;
 
-          // Project trail once
           const pts = [];
           for (let i = 0; i < len; i++) {
             const pt = this.project(p.trail[i][0], p.trail[i][1], R, cx, cy, lon0, sinLat0, cosLat0);
@@ -2565,7 +2771,6 @@ Notes:
           }
           if (pts.length < 3) continue;
 
-          // Draw 3 progressive taper bands along the ribbon for silky fluid falloff
           const bands = [
             { from: 0, to: Math.floor(pts.length * 0.45), a: 0.16, w: 0.7 },
             { from: Math.floor(pts.length * 0.4), to: Math.floor(pts.length * 0.78), a: 0.36, w: 1.2 },
@@ -2578,9 +2783,15 @@ Notes:
             for (let i = b.from + 1; i <= b.to; i++) {
               ctx.lineTo(pts[i][0], pts[i][1]);
             }
-            ctx.strokeStyle = p.hot
-              ? `rgba(249, 115, 22, ${b.a * lifeFade})`
-              : `rgba(52, 211, 153, ${b.a * lifeFade})`;
+            if (isChart) {
+              ctx.strokeStyle = p.hot
+                ? `rgba(174, 58, 33, ${b.a * 0.72 * lifeFade})`
+                : `rgba(10, 96, 84, ${b.a * 0.55 * lifeFade})`;
+            } else {
+              ctx.strokeStyle = p.hot
+                ? `rgba(255, 122, 89, ${b.a * lifeFade})`
+                : `rgba(127, 209, 185, ${b.a * lifeFade})`;
+            }
             ctx.lineWidth = p.hot ? b.w * 1.15 : b.w;
             ctx.stroke();
           }
@@ -2589,35 +2800,51 @@ Notes:
         // 5. Surrounding Regional Coastlines (Fujian, Ryukyu, Japan, Luzon, North Sea)
         for (const poly of COASTLINES) {
           if (this.strokeSmoothGeoPath(ctx, poly, R, cx, cy, lon0, sinLat0, cosLat0, false)) {
-            ctx.fillStyle = 'rgba(10, 34, 38, 0.32)';
+            ctx.fillStyle = isChart ? 'rgba(10, 96, 84, 0.08)' : 'rgba(16, 42, 37, 0.36)';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(148, 171, 168, 0.34)';
+            ctx.strokeStyle = isChart ? 'rgba(56, 94, 87, 0.38)' : 'rgba(166, 201, 189, 0.34)';
             ctx.lineWidth = 1.1;
             ctx.stroke();
           }
         }
 
-        // 6. Sculpted High-Resolution Taiwan Island + Offshore Islands + Central Mountain Ridge
+        // 6. Sculpted 3D-Lit High-Resolution Taiwan Island + Central Mountain Relief
         if (this.strokeSmoothGeoPath(ctx, TAIWAN_COAST, R, cx, cy, lon0, sinLat0, cosLat0, true)) {
+          const twCenter = this.project(120.95, 23.65, R, cx, cy, lon0, sinLat0, cosLat0);
           ctx.save();
-          ctx.shadowColor = 'rgba(45, 212, 191, 0.32)';
-          ctx.shadowBlur = 18;
-          ctx.fillStyle = 'rgba(12, 46, 50, 0.72)';
+          if (isChart) {
+            ctx.fillStyle = 'rgba(10, 96, 84, 0.16)';
+          } else if (twCenter) {
+            const reliefGrad = ctx.createLinearGradient(
+              twCenter[0] - R * 0.06, twCenter[1] - R * 0.09,
+              twCenter[0] + R * 0.06, twCenter[1] + R * 0.09
+            );
+            reliefGrad.addColorStop(0, 'rgba(68, 148, 132, 0.62)');
+            reliefGrad.addColorStop(0.48, 'rgba(22, 72, 64, 0.78)');
+            reliefGrad.addColorStop(1, 'rgba(7, 24, 21, 0.90)');
+            ctx.shadowColor = 'rgba(127, 209, 185, 0.34)';
+            ctx.shadowBlur = 22;
+            ctx.fillStyle = reliefGrad;
+          } else {
+            ctx.fillStyle = 'rgba(22, 72, 64, 0.78)';
+          }
           ctx.fill();
           ctx.restore();
 
-          ctx.strokeStyle = 'rgba(244, 247, 246, 0.88)';
+          ctx.strokeStyle = isChart ? 'rgba(10, 96, 84, 0.78)' : 'rgba(232, 241, 236, 0.90)';
           ctx.lineWidth = 1.9;
           ctx.stroke();
         }
 
-        // Subtle Central Mountain Range topographic contours inside Taiwan
+        // Central Mountain Range 3D sunlit spine contours inside Taiwan
         TAIWAN_TOPO.forEach((ridge, idx) => {
           if (this.strokeSmoothGeoPath(ctx, ridge, R, cx, cy, lon0, sinLat0, cosLat0, true)) {
-            ctx.fillStyle = idx === 0 ? 'rgba(45, 212, 191, 0.08)' : 'rgba(45, 212, 191, 0.12)';
+            ctx.fillStyle = isChart
+              ? (idx === 0 ? 'rgba(10, 96, 84, 0.09)' : 'rgba(10, 96, 84, 0.14)')
+              : (idx === 0 ? 'rgba(127, 209, 185, 0.11)' : 'rgba(232, 241, 236, 0.14)');
             ctx.fill();
-            ctx.strokeStyle = 'rgba(148, 171, 168, 0.25)';
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = isChart ? 'rgba(10, 96, 84, 0.32)' : 'rgba(232, 241, 236, 0.24)';
+            ctx.lineWidth = 0.85;
             ctx.stroke();
           }
         });
@@ -2625,9 +2852,9 @@ Notes:
         // Penghu, Green Island, Orchid Island, Guishan Island
         for (const isl of TAIWAN_ISLANDS) {
           if (this.strokeSmoothGeoPath(ctx, isl, R, cx, cy, lon0, sinLat0, cosLat0, true)) {
-            ctx.fillStyle = 'rgba(18, 62, 66, 0.75)';
+            ctx.fillStyle = isChart ? 'rgba(10, 96, 84, 0.22)' : 'rgba(30, 86, 76, 0.78)';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(244, 247, 246, 0.72)';
+            ctx.strokeStyle = isChart ? 'rgba(10, 96, 84, 0.72)' : 'rgba(232, 241, 236, 0.75)';
             ctx.lineWidth = 1.2;
             ctx.stroke();
           }
@@ -2740,13 +2967,13 @@ Notes:
           body = raw.slice(0, nm.index).trim();
         }
         const lines = body.split('\n');
-        const meta = { layout: 'portfolio-4', globe: '121.3, 23.5, 2.2, 0.52, 0.50, 0.25, normal', eyebrow: '' };
+        const meta = { layout: 'portfolio-4', theme: 'deep', veil: 'horizon', globe: '121.3, 23.5, 4.4, 0.52, 0.50, 0.28, normal', eyebrow: '' };
         let i = 0;
         while (i < lines.length) {
           const t = lines[i].trim();
           if (!t) { i++; continue; }
           const mm = t.match(/^([a-zA-Z0-9_-]+):\s*(.+)$/);
-          if (mm && ['layout', 'globe', 'eyebrow', 'speaker', 'affiliation', 'qr', 'contact'].includes(mm[1].toLowerCase())) {
+          if (mm && ['layout', 'theme', 'veil', 'globe', 'eyebrow', 'speaker', 'affiliation', 'qr', 'contact'].includes(mm[1].toLowerCase())) {
             meta[mm[1].toLowerCase()] = mm[2].trim();
             i++;
           } else break;
@@ -3749,8 +3976,14 @@ Notes:
         const slide = this.slides[this.idx];
         if (!slide) return;
 
+        const theme = (slide.meta.theme || 'deep').toLowerCase().trim();
+        const veil = (slide.meta.veil || (theme === 'chart' ? 'none' : 'horizon')).toLowerCase().trim();
+        document.body.dataset.theme = theme;
+        document.body.dataset.veil = veil;
+
         renderSlide(slide, this.stage, this.globe);
         animateSlideCounters(this.stage);
+        this.globe.setTheme(theme);
         this.globe.setTarget(slide.meta.globe);
 
         const tot = this.slides.length;
@@ -3772,12 +4005,17 @@ Notes:
         this.slides.forEach((s, i) => {
           const btn = el('button', `grid-tile${i === this.idx ? ' is-active' : ''}`);
           btn.type = 'button';
-          const num = el('div', 'slide-eyebrow', `${String(i + 1).padStart(2, '0')} · ${s.meta.layout}`);
-          const t = el('div', '', s.title.replace(/==|!!/g, ''));
-          t.style.fontSize = '17px';
-          t.style.fontWeight = '700';
-          t.style.marginTop = '6px';
-          btn.append(num, t);
+
+          const theme = (s.meta.theme || 'deep').toLowerCase().trim();
+          const vp = el('div', 'thumb-viewport');
+          vp.dataset.theme = theme;
+
+          const mini = el('div', 'thumb-stage-mini');
+          renderSlide(s, mini, this.globe);
+          vp.appendChild(mini);
+
+          const cap = el('div', 'thumb-caption', `${String(i + 1).padStart(2, '0')} · ${s.title.replace(/==|!!|\|/g, ' ').trim()}`);
+          btn.append(vp, cap);
           btn.addEventListener('click', () => {
             this.gridDialog.close();
             this.goTo(i);
@@ -3785,6 +4023,14 @@ Notes:
           this.gridTiles.appendChild(btn);
         });
         this.gridDialog.showModal();
+        // Scale miniature 1600x900 slides cleanly to actual rendered thumbnail viewport width
+        requestAnimationFrame(() => {
+          this.gridTiles.querySelectorAll('.thumb-viewport').forEach((vp) => {
+            const scale = vp.clientWidth / 1600;
+            const mini = vp.firstElementChild;
+            if (mini && scale > 0) mini.style.transform = `scale(${scale})`;
+          });
+        });
       }
 
       openEditor() {

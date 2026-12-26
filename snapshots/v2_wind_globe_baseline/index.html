@@ -1,0 +1,3876 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新興海洋能源開發：關鍵工程技術挑戰與海事產業新契機 — Wind-Globe Edition</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='32%25' r='72%25'%3E%3Cstop offset='0%25' stop-color='%2311363c'/%3E%3Cstop offset='65%25' stop-color='%23071a1d'/%3E%3Cstop offset='100%25' stop-color='%23041012'/%3E%3C/radialGradient%3E%3ClinearGradient id='w' x1='0%25' y1='50%25' x2='100%25' y2='50%25'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='55%25' stop-color='%232dd4bf'/%3E%3Cstop offset='100%25' stop-color='%23f4f7f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='29' fill='url(%23g)' stroke='%232dd4bf' stroke-width='2.4'/%3E%3Cellipse cx='32' cy='32' rx='14' ry='29' fill='none' stroke='%23f4f7f6' stroke-opacity='0.18' stroke-width='1.4'/%3E%3Cpath d='M 5 32 Q 32 23 59 32' fill='none' stroke='%23f4f7f6' stroke-opacity='0.16' stroke-width='1.3'/%3E%3Cpath d='M 10 38 C 17 24, 24 44, 33 30 C 40 19, 46 39, 54 27' fill='none' stroke='url(%23w)' stroke-width='4.8' stroke-linecap='round'/%3E%3Cpath d='M 14 46 C 23 36, 31 50, 42 40 C 47 36, 51 39, 55 36' fill='none' stroke='%2334d399' stroke-opacity='0.55' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='33' cy='30' r='3.6' fill='%23f97316' stroke='%23f4f7f6' stroke-width='1.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. Core Visual System & Palette ("Wind Globe" Deep-Green Orbital System)
+       ========================================================================== */
+    :root {
+      --bg-deep: #061618;
+      --bg-mid: #0b2226;
+      --ink-white: #f4f7f6;
+      --ink-body: #cce0dd;
+      --ink-muted: #94aba8;
+      --jade: #2dd4bf;
+      --jade-bright: #34d399;
+      --jade-soft: rgba(45, 212, 191, 0.14);
+      --coral: #f97316;
+      --coral-red: #ef4444;
+      --coral-soft: rgba(249, 115, 22, 0.15);
+      --amber: #f59e0b;
+      --hairline: rgba(244, 247, 246, 0.15);
+      --hairline-strong: rgba(244, 247, 246, 0.34);
+
+      --font-display: "Space Grotesk", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: "JetBrains Mono", "Space Grotesk", "Noto Sans TC", monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse 86% 82% at 58% 48%, var(--bg-mid) 0%, #071a1d 56%, var(--bg-deep) 100%);
+      color: var(--ink-white);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Persistent Full-Bleed Orthographic Wind-Globe Canvas */
+    #orbital-globe {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Soft instrument vignette keeping foreground typography crystal clear */
+    .orbital-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 38%, rgba(4, 14, 16, 0.55) 100%);
+    }
+
+    /* ==========================================================================
+       2. Locked 16:9 Scaled Stage (1600 x 900 Logical Pixels -> Zero Clipping)
+       ========================================================================== */
+    .stage-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-canvas-16x9 {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      transform-origin: center center;
+      display: flex;
+      flex-direction: column;
+      padding: 58px 88px 66px;
+    }
+
+    /* Staggered Entry Choreography */
+    .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .stagger-item {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: slide-item-enter 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: calc(var(--stagger, 0) * 115ms);
+      }
+    }
+
+    @keyframes slide-item-enter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       3. Typography & Balanced Hierarchy (Auditorium Large Font Scale!)
+       ========================================================================== */
+    .slide-top-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+      flex-shrink: 0;
+    }
+
+    .slide-eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slide-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .slide-h2 {
+      margin: 0;
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink-white);
+      text-wrap: balance;
+    }
+
+    .hl-jade {
+      color: var(--jade);
+    }
+
+    .hl-coral {
+      color: var(--coral);
+    }
+
+    .hero-visual-zone {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .bottom-narrative {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink-body);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      text-wrap: pretty;
+    }
+
+    .bottom-narrative::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--jade);
+      flex-shrink: 0;
+    }
+
+    .num-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       4. Slide-Specific Big-Typography Infographics (No Heavy Boxes!)
+       ========================================================================== */
+
+    /* SLIDE 1: COVER-GLOBE */
+    .cover-layout {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-forum-tag {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--jade);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cover-forum-tag::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--jade-bright);
+      box-shadow: 0 0 14px var(--jade-bright);
+    }
+
+    .cover-center-block {
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .cover-h1 {
+      margin: 0;
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink-white);
+      text-wrap: balance;
+    }
+
+    .cover-h1 .cover-line2 {
+      display: block;
+      margin-top: 6px;
+    }
+
+    .cover-en-sub {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.42;
+      color: var(--ink-body);
+      max-width: 780px;
+    }
+
+    .cover-route-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .cover-route-item {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cover-route-item span {
+      font-family: var(--font-mono);
+      color: var(--jade);
+      font-size: 19px;
+    }
+
+    .cover-bottom-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .cover-speaker-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .smsl-badge {
+      min-width: 82px;
+      height: 64px;
+      padding: 0 10px;
+      border: 1.5px solid var(--jade);
+      background: rgba(11, 34, 38, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-white);
+    }
+
+    .cover-speaker-name {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-white);
+      margin-bottom: 4px;
+    }
+
+    .cover-speaker-affil {
+      font-size: 21px;
+      color: var(--ink-muted);
+    }
+
+    .qr-unit {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .qr-frame {
+      width: 76px;
+      height: 76px;
+      padding: 6px;
+      background: var(--ink-white);
+    }
+
+    .qr-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* SLIDE 2: 5X GW GROWTH */
+    .growth-split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 64px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .growth-left {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .kpi-versus-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .giant-metric {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 76px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .metric-label {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-white);
+      margin-bottom: 6px;
+    }
+
+    .metric-note {
+      font-size: 20px;
+      color: var(--ink-muted);
+    }
+
+    .callout-5x {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 26px;
+      border-left: 3px solid var(--jade);
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.14), transparent);
+    }
+
+    .callout-5x-num {
+      font-family: var(--font-mono);
+      font-size: 78px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--jade);
+    }
+
+    .callout-5x-desc {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink-white);
+    }
+
+    .step-bars-wrap {
+      height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .step-bars-plot {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 38px;
+      align-items: end;
+      border-bottom: 1.5px solid var(--ink-white);
+      padding: 0 16px;
+    }
+
+    .step-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .step-bar-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink-white);
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+
+    .step-bar-pillar {
+      width: 118px;
+      display: flex;
+      flex-direction: column;
+      transform-origin: bottom center;
+      animation: bar-grow-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes bar-grow-up {
+      from {
+        transform: scaleY(0.05);
+        opacity: 0.2;
+      }
+
+      to {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    .step-cap-hatch {
+      width: 100%;
+      border: 1.5px solid var(--jade);
+      border-bottom: none;
+      background: repeating-linear-gradient(-45deg,
+          rgba(45, 212, 191, 0.30),
+          rgba(45, 212, 191, 0.30) 5px,
+          rgba(45, 212, 191, 0.05) 5px,
+          rgba(45, 212, 191, 0.05) 10px);
+    }
+
+    .step-body-solid {
+      width: 100%;
+      background: linear-gradient(180deg, var(--jade) 0%, rgba(20, 128, 118, 0.72) 100%);
+    }
+
+    .step-bar-col:first-child .step-body-solid {
+      background: rgba(148, 171, 168, 0.42);
+    }
+
+    .step-bars-axis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 38px;
+      padding: 16px 16px 0;
+      text-align: center;
+    }
+
+    .axis-main {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink-white);
+      margin-bottom: 4px;
+    }
+
+    .axis-sub {
+      font-size: 20px;
+      color: var(--ink-muted);
+    }
+
+    /* SLIDE 3: PORTFOLIO-4 (Hairline Architectural 4-Column Grid) */
+    .portfolio-4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      height: 100%;
+    }
+
+    .portfolio-col {
+      padding: 28px 28px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .portfolio-col:first-child {
+      padding-left: 0;
+    }
+
+    .portfolio-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .portfolio-gw {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--jade);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .portfolio-title {
+      margin: 0 0 14px;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--ink-white);
+      text-wrap: balance;
+    }
+
+    .portfolio-desc {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.55;
+      color: var(--ink-body);
+      text-wrap: pretty;
+    }
+
+    .trl-bar-wrap {
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .trl-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(244, 247, 246, 0.12);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .trl-bar-fill {
+      height: 100%;
+      background: var(--jade);
+      transform-origin: left center;
+      animation: sweep-right 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes sweep-right {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .trl-bar-label {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* SLIDE 4: ASYMMETRY (Dual 100% Stacked Bars + 3 Hairline KPI Pills) */
+    .asymmetry-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 64px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .dual-bars-stage {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 32px;
+      align-items: center;
+      height: 440px;
+    }
+
+    .stacked-unit {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stacked-head {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink-white);
+    }
+
+    .stacked-tower {
+      width: 210px;
+      flex: 1;
+      border: 1px solid var(--hairline-strong);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tower-rest {
+      background: rgba(244, 247, 246, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--ink-muted);
+      border-bottom: 1px dashed var(--hairline);
+    }
+
+    .tower-teal-9 {
+      background: rgba(45, 212, 191, 0.28);
+      border-top: 2px solid var(--jade);
+      color: var(--jade);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 800;
+      min-height: 46px;
+    }
+
+    .tower-coral-78 {
+      background: linear-gradient(180deg, var(--coral) 0%, #c2410c 100%);
+      color: var(--ink-white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-origin: bottom center;
+      animation: bar-grow-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .tower-coral-num {
+      font-family: var(--font-mono);
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .tower-coral-sub {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .stacked-foot {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-body);
+    }
+
+    .asymmetry-arrow {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--coral);
+      text-align: center;
+    }
+
+    .hairline-pills-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hairline-pill {
+      padding: 20px 0 20px 24px;
+      border-left: 2px solid var(--hairline-strong);
+    }
+
+    .hairline-pill:first-child {
+      border-left-color: var(--coral);
+    }
+
+    .pill-big {
+      font-family: var(--font-mono);
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--ink-white);
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .pill-text {
+      font-size: 23px;
+      color: var(--ink-body);
+      line-height: 1.4;
+    }
+
+    /* SLIDE 5: 2025 INCIDENTS (3 Minimal Typographic Columns + 7-Dot Matrix) */
+    .trio-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 100%;
+      align-items: stretch;
+    }
+
+    .trio-col {
+      padding: 20px 36px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .trio-col:first-child {
+      padding-left: 0;
+    }
+
+    .trio-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .incident-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--coral);
+    }
+
+    .dot-matrix-7 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .dot-7 {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(244, 247, 246, 0.16);
+    }
+
+    .dot-7.is-coral {
+      background: var(--coral);
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.55);
+    }
+
+    .contrast-split-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contrast-jade {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--jade);
+    }
+
+    .contrast-coral {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--coral);
+    }
+
+    .trio-title {
+      margin: 6px 0 0;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--ink-white);
+      text-wrap: balance;
+    }
+
+    .trio-body {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.58;
+      color: var(--ink-body);
+      text-wrap: pretty;
+    }
+
+    /* SLIDE 6: DNV LIFECYCLE (5 Horizontal Typographic Stages + Feedback Loop SVG) */
+    .dnv-5-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1.5px solid var(--ink-white);
+      padding-top: 24px;
+    }
+
+    .dnv-col {
+      padding: 0 22px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dnv-col:first-child {
+      padding-left: 0;
+    }
+
+    .dnv-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .dnv-idx {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--jade);
+    }
+
+    .dnv-zh {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-white);
+    }
+
+    .dnv-en {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .dnv-desc {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.52;
+      color: var(--ink-body);
+    }
+
+    .dnv-loop-svg {
+      width: 100%;
+      height: 88px;
+      margin-top: 22px;
+    }
+
+    /* SLIDE 7: DYNAMIC CABLE HOTSPOTS (Technical Lazy-Wave SVG + 4 Pulsing Rings) */
+    .hotspots-split {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 48px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .lazywave-svg-stage {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px 0;
+    }
+
+    .lazywave-svg-stage svg {
+      width: 100%;
+      height: 420px;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .coral-pulse-ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: coral-pulse 2.1s ease-out infinite;
+      }
+    }
+
+    @keyframes coral-pulse {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.95;
+      }
+
+      100% {
+        transform: scale(2.2);
+        opacity: 0;
+      }
+    }
+
+    .hotspots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hotspot-row {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 14px;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hotspot-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .hotspot-num {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--coral);
+    }
+
+    .hotspot-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-white);
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+
+    .hotspot-sub {
+      font-size: 19px;
+      color: var(--ink-body);
+      line-height: 1.36;
+    }
+
+    .drift-50m-banner {
+      margin-top: 4px;
+      padding: 12px 20px;
+      border-left: 3px solid var(--coral);
+      background: var(--coral-soft);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .drift-50m-num {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--coral);
+      white-space: nowrap;
+    }
+
+    .drift-50m-txt {
+      font-size: 19px;
+      line-height: 1.38;
+      color: var(--ink-white);
+    }
+
+    /* SLIDE 8: 70% MONITORING BLIND SPOT */
+    .blindspot-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 38px;
+    }
+
+    .sweep-split-bar {
+      display: grid;
+      grid-template-columns: 30fr 70fr;
+      height: 92px;
+      transform-origin: left center;
+      animation: sweep-right 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .bar-30-jade {
+      background: rgba(45, 212, 191, 0.22);
+      border: 1px solid var(--jade);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 26px;
+    }
+
+    .bar-70-coral {
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.88), rgba(239, 68, 68, 0.85));
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 0 32px;
+      color: var(--ink-white);
+    }
+
+    .bar-big-num {
+      font-family: var(--font-mono);
+      font-size: 44px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .bar-big-lbl {
+      font-size: 24px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .blindspot-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+
+    .blindspot-pane {
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline-strong);
+    }
+
+    .blindspot-pane.is-coral {
+      border-top: 2px solid var(--coral);
+    }
+
+    .blindspot-pane h3 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink-white);
+    }
+
+    .blindspot-pane p {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.6;
+      color: var(--ink-body);
+    }
+
+    /* SLIDE 9: TAIWAN VS NORTH SEA */
+    .orbital-pan-btn {
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid var(--jade);
+      color: var(--jade);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+
+    .orbital-pan-btn:hover {
+      background: var(--jade);
+      color: var(--bg-deep);
+    }
+
+    .compare-ledger {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .compare-ledger th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 12px 18px 16px 0;
+      border-bottom: 1.5px solid var(--ink-white);
+    }
+
+    .compare-ledger td {
+      padding: 19px 18px 19px 0;
+      font-size: 23px;
+      color: var(--ink-body);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .badge-risk {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid var(--coral);
+      background: var(--coral-soft);
+      color: #ffb088;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .badge-ok {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-muted);
+      font-size: 20px;
+    }
+
+    /* SLIDE 10: WEATHER WINDOW (12-Month Strip + Range Overlap) */
+    .weather-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .cal-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 8px;
+    }
+
+    .cal-m {
+      padding: 10px 4px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      border: 1px solid var(--hairline);
+      color: var(--ink-muted);
+      background: rgba(244, 247, 246, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      line-height: 1.25;
+    }
+
+    .cal-m-en {
+      font-size: 16px;
+      opacity: 0.78;
+    }
+
+    .cal-m.is-jade {
+      background: rgba(45, 212, 191, 0.22);
+      border-color: var(--jade);
+      color: var(--ink-white);
+    }
+
+    .wave-overlap-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 12px;
+    }
+
+    .wave-row {
+      display: grid;
+      grid-template-columns: 245px 1fr 365px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .wave-lbl {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink-white);
+    }
+
+    .wave-axis-track {
+      position: relative;
+      height: 34px;
+      background: rgba(244, 247, 246, 0.05);
+      border-left: 1px solid var(--hairline-strong);
+      border-right: 1px solid var(--hairline-strong);
+    }
+
+    .wave-limit-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 83.33%;
+      right: 0;
+      background: rgba(239, 68, 68, 0.22);
+      border-left: 2px dashed var(--coral);
+    }
+
+    .wave-span-bar {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      transform-origin: left center;
+      animation: sweep-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .wave-span-bar.mode-jade {
+      background: var(--jade);
+    }
+
+    .wave-span-bar.mode-white {
+      background: rgba(244, 247, 246, 0.55);
+      border: 1.5px solid var(--ink-white);
+    }
+
+    .wave-span-bar.mode-coral {
+      background: var(--coral);
+    }
+
+    .wave-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-body);
+      white-space: nowrap;
+    }
+
+    .wave-ticks {
+      display: grid;
+      grid-template-columns: 245px 1fr 365px;
+      gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 19px;
+      color: var(--ink-muted);
+    }
+
+    .wave-ticks-inner {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* SLIDE 11: MOBILE SEABED (3 Technical Cross-Section SVGs) */
+    .seabed-svg-box {
+      width: 100%;
+      height: 170px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin: 6px 0;
+    }
+
+    .seabed-svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .viv-cable {
+        animation: viv-oscillate 1.8s ease-in-out infinite alternate;
+      }
+    }
+
+    @keyframes viv-oscillate {
+      from {
+        transform: translateY(-2.5px);
+      }
+
+      to {
+        transform: translateY(3px);
+      }
+    }
+
+    /* SLIDE 12: DOMESTIC READINESS (4 Giant KPIs + 4 Hairline Value-Chain Columns) */
+    .readiness-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .kpi-4-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .kpi-4-cell {
+      padding: 0 26px;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .kpi-4-cell:first-child {
+      padding-left: 0;
+    }
+
+    .kpi-4-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-4-big {
+      font-family: var(--font-mono);
+      font-size: 58px;
+      font-weight: 800;
+      color: var(--jade);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .kpi-4-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink-white);
+      margin-bottom: 4px;
+    }
+
+    .kpi-4-sub {
+      font-size: 20px;
+      color: var(--ink-muted);
+    }
+
+    .chain-4-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .chain-col {
+      padding: 0 26px;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .chain-col:first-child {
+      padding-left: 0;
+    }
+
+    .chain-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .chain-col h3 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-white);
+    }
+
+    .chain-col p {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    /* SLIDE 13: READINESS GAPS (Minimal Traffic-Light Dot Matrix + 2028 Callout) */
+    .gaps-2col {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 56px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .tier-item {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tier-item:last-child {
+      border-bottom: none;
+    }
+
+    .tier-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .tier-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+    }
+
+    .dot-jade {
+      background: var(--jade-bright);
+      box-shadow: 0 0 10px var(--jade-bright);
+    }
+
+    .dot-amber {
+      background: var(--amber);
+    }
+
+    .dot-coral {
+      background: var(--coral);
+      box-shadow: 0 0 12px var(--coral);
+    }
+
+    .tier-body {
+      font-size: 23px;
+      line-height: 1.5;
+      color: var(--ink-body);
+      padding-left: 29px;
+    }
+
+    .alerts-right {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .coral-callout {
+      padding: 24px 28px;
+      border-left: 3px solid var(--coral);
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.14), transparent);
+    }
+
+    .coral-callout h3 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--coral);
+    }
+
+    .coral-callout p {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.58;
+      color: var(--ink-white);
+    }
+
+    /* SLIDE 14: OPPORTUNITIES-3 */
+    .opp-en {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--jade);
+    }
+
+    /* SLIDE 15: TAKE-HOME CALLBACK */
+    .takehome-layout {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 24px;
+    }
+
+    .callback-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .callback-num {
+      font-family: var(--font-mono);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .takehome-lines {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 48px;
+    }
+
+    .th-line-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--jade);
+      margin-bottom: 4px;
+    }
+
+    .th-line-desc {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    .takehome-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* ==========================================================================
+       5. Minimal HUD, Speaker Notes Drawer (N), Grid (G) & Markdown Editor (E)
+       ========================================================================== */
+    .minimal-progress-edge {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(244, 247, 246, 0.1);
+      z-index: 30;
+    }
+
+    .minimal-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--jade);
+      box-shadow: 0 0 10px var(--jade);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hud-counter-corner {
+      position: fixed;
+      right: 28px;
+      bottom: 16px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    .hud-nav-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 19px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .hud-nav-btn:hover:not(:disabled) {
+      color: var(--ink-white);
+    }
+
+    .hud-nav-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .hud-top-tools {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      z-index: 30;
+      display: flex;
+      gap: 6px;
+      opacity: 0.38;
+      transition: opacity 0.2s ease;
+    }
+
+    .hud-top-tools:hover,
+    .hud-top-tools:focus-within {
+      opacity: 1;
+    }
+
+    .tool-pill {
+      background: rgba(6, 22, 24, 0.72);
+      border: 1px solid var(--hairline);
+      color: var(--ink-white);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      padding: 6px 11px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .tool-pill:hover {
+      border-color: var(--jade);
+      color: var(--jade);
+    }
+
+    /* Toggleable Speaker Notes Drawer (N key) */
+    .notes-drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      z-index: 35;
+      background: rgba(6, 22, 24, 0.94);
+      border-top: 1px solid var(--jade);
+      backdrop-filter: blur(14px);
+      padding: 20px 48px;
+      transform: translateY(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .notes-drawer.is-open {
+      transform: translateY(0);
+    }
+
+    .notes-drawer-label {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--jade);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .notes-drawer-body {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.6;
+      color: var(--ink-white);
+      max-width: 1280px;
+    }
+
+    /* Native Modals (Grid G & Live Markdown Editor E) */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(4, 14, 16, 0.86);
+      backdrop-filter: blur(10px);
+    }
+
+    .orbital-dialog {
+      padding: 0;
+      border: 1px solid var(--hairline-strong);
+      background: #07191c;
+      color: var(--ink-white);
+      width: min(1140px, 92vw);
+      max-height: 86vh;
+    }
+
+    .orbital-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--hairline);
+      background: #051214;
+    }
+
+    .dlg-head h1 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 19px;
+      color: var(--jade);
+    }
+
+    .dlg-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .grid-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-tile {
+      background: rgba(11, 34, 38, 0.7);
+      border: 1px solid var(--hairline);
+      color: var(--ink-white);
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .grid-tile:hover {
+      border-color: var(--jade);
+    }
+
+    .grid-tile.is-active {
+      border-color: var(--jade);
+      box-shadow: inset 3px 0 0 var(--jade);
+    }
+
+    .md-editor-area {
+      width: 100%;
+      min-height: 54vh;
+      background: #041012;
+      color: var(--ink-white);
+      border: 1px solid var(--hairline-strong);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Persistent Orthographic Wind & Ocean Current Globe -->
+  <canvas id="orbital-globe" aria-hidden="true"></canvas>
+  <div class="orbital-vignette" aria-hidden="true"></div>
+
+  <!-- Discreet Top-Right Controls -->
+  <nav class="hud-top-tools" aria-label="簡報工具">
+    <button id="btn-grid" type="button" class="tool-pill">總覽 [G]</button>
+    <button id="btn-notes" type="button" class="tool-pill">講稿 [N]</button>
+    <button id="btn-edit" type="button" class="tool-pill">Markdown [E]</button>
+    <button id="btn-pause" type="button" class="tool-pill">Pause Globe</button>
+    <button id="btn-full" type="button" class="tool-pill">全螢幕 [F]</button>
+  </nav>
+
+  <!-- Responsive 16:9 Scaled Stage -->
+  <main class="stage-wrapper" aria-live="polite">
+    <section id="slide-stage" class="slide-canvas-16x9"></section>
+  </main>
+
+  <!-- Speaker Notes Drawer (Toggled via N key) -->
+  <aside id="notes-drawer" class="notes-drawer" aria-label="講者備忘稿">
+    <div>
+      <div class="notes-drawer-label">SPEAKER NOTES · 按 N 隱藏</div>
+      <p id="notes-body" class="notes-drawer-body"></p>
+    </div>
+    <button id="btn-close-notes" type="button" class="tool-pill">關閉 [N]</button>
+  </aside>
+
+  <!-- Minimal Bottom Counter & 2px Jade Progress Edge -->
+  <div class="hud-counter-corner">
+    <button id="btn-prev" type="button" class="hud-nav-btn" aria-label="上一頁">←</button>
+    <span id="hud-counter">01 / 15</span>
+    <button id="btn-next" type="button" class="hud-nav-btn" aria-label="下一頁">→</button>
+  </div>
+  <div class="minimal-progress-edge" aria-hidden="true">
+    <div id="progress-fill" class="minimal-progress-fill"></div>
+  </div>
+
+  <!-- Slide Overview Grid Modal (G) -->
+  <dialog id="grid-dialog" class="orbital-dialog" aria-labelledby="grid-dlg-title" closedby="any">
+    <div class="dlg-head">
+      <h1 id="grid-dlg-title">SLIDE OVERVIEW (15 SLIDES)</h1>
+      <form method="dialog"><button value="close" class="tool-pill" autofocus>關閉 [ESC]</button></form>
+    </div>
+    <div class="dlg-body">
+      <div id="grid-tiles" class="grid-tiles"></div>
+    </div>
+  </dialog>
+
+  <!-- Live Markdown Studio Modal (E) -->
+  <dialog id="edit-dialog" class="orbital-dialog" aria-labelledby="edit-dlg-title">
+    <div class="dlg-head">
+      <h1 id="edit-dlg-title">LIVE MARKDOWN STUDIO — slides.md</h1>
+      <div style="display:flex;gap:8px;">
+        <button id="btn-download-md" type="button" class="tool-pill">下載 slides.md</button>
+        <button id="btn-apply-md" type="button" class="tool-pill"
+          style="border-color:var(--jade);color:var(--jade);">套用更新</button>
+        <form method="dialog"><button value="close" class="tool-pill" autofocus>關閉</button></form>
+      </div>
+    </div>
+    <div class="dlg-body">
+      <textarea id="md-textarea" class="md-editor-area" spellcheck="false" aria-label="Markdown source"></textarea>
+    </div>
+  </dialog>
+
+  <!-- Self-Contained 15-Slide Markdown Blueprint -->
+  <script type="text/markdown" id="deck-markdown">
+layout: cover-globe
+globe: 120.7, 23.65, 4.15, 0.72, 0.50, 0.92, normal
+eyebrow: 2027 第二屆臺灣海事工程影響力論壇 ｜ 2027.01.06
+speaker: 楊舜涵 Hedy Shun-Han Yang 副教授
+affiliation: 國立臺灣大學 工程科學及海洋工程學系｜船舶與海洋結構實驗室（SMSLab）
+qr: <https://smslab.esoe.ntu.edu.tw>
+
+
+# 新興海洋能源開發 | ==關鍵工程挑戰與海事契機==
+
+## Emerging Ocean Energy Development: Key Engineering Challenges & Maritime Opportunities
+
+- 獨立電網與 5× 離岸擴張
+- 海纜 9% 成本 vs 80% 理賠
+- 臺灣颱風・強震・動態海床
+- 全生命週期亞太海事服務
+
+Notes:
+各位海事工程界的前輩與先進大家好，我是臺大工科海洋系船舶與海洋結構實驗室（SMSLab）楊順涵。今天很高興在第二屆臺灣海事工程影響力論壇，分享臺灣邁向深水海洋能源開發面臨的關鍵工程挑戰，以及本土海事產業從硬體代工轉向全生命週期服務的新契機。
+
+---
+
+layout: gw-growth
+globe: 120.6, 23.70, 4.60, 0.56, 0.50, 0.34, normal
+eyebrow: 01 · ISLAND GRID & 5X EXPANSION
+
+# 向海要電：2039 離岸風電目標==成長五倍==
+
+- [kpi: 13.1% | 臺灣再生能源佔比 | 現況顯著低於全球均值]
+- [kpi: >30% | 全球平均再生能源佔比 | 亟需高容量海洋電力追趕]
+- [callout: 5× | 2026 → 2039 裝置容量倍增（4.9 GW → 27.9 GW）]
+- [bar: 4.9 | 4.9 | 2026 年中已建置 | 4.9 GW | 累計 508 支風機]
+- [bar: 18.3 | 19.9 | 2035 階段目標 | 18.3–19.9 GW | 邁向深水與浮式示範]
+- [bar: 24.7 | 27.9 | 2039 政策目標 | 24.7–27.9 GW | 獨立海島電網主力]
+
+> 獨立海島電網缺乏跨國調度且陸域空間趨於飽和，深水海洋能源是臺灣淨零轉型必然路徑。
+
+Notes:
+臺灣是獨立海島電網，缺乏跨國電網調度彈性，在陸域開發空間飽和下，向深水要電是必然路徑。2026 年中已安裝 4.9 GW（508 支風機），2039 年政策目標達 24.7–27.9 GW，未來十多年仍有超過 5 倍成長空間。
+
+---
+
+layout: portfolio-4
+globe: 121.1, 23.60, 4.85, 0.52, 0.50, 0.30, kuroshio
+eyebrow: 02 · TAIWAN OCEAN ENERGY PORTFOLIO
+
+# 多元海洋能佈局：從離岸風電到==黑潮與波浪==
+
+- [card: ~23 GW | 離岸風電 Offshore Wind | 2050 目標 40–55 GW；深水潛力更高，浮式風電示範推進中 | 88 | 商業化擴張 · TRL 8–9]
+- [card: ≥4.0 GW | 黑潮洋流 Kuroshio | 穩定基載電力潛力；完成 20–50 kW 實測，100 kW 推進中 | 68 | 實海測試 · TRL 6–7]
+- [card: 2.4 GW | 波浪能 Wave Energy | 工研院點吸收式完成 1,600+ hr 實測抗 5m 浪；成大 WaveArm | 66 | 實海測試 · TRL 6–7]
+- [card: 2.8 GW | 溫差 OTEC 與離岸光電 | OTEC 早期評估；浮式光電先期試驗（2025 佳冬受損，臺荷研發中） | 45 | 先期評估 · TRL 4–5]
+
+> 四大海洋再生能源路徑分階段推進，而將深海電力送回陸地的共同命脈皆為「海底電纜」。
+
+Notes:
+除離岸風電邁向深水浮式外，臺灣東岸黑潮具備 ≥4.0 GW 基載潛力（正推進 100 kW 測試），波浪能（工研院 1,600+ 小時抗 5m 浪高、成大 WaveArm）與 OTEC 溫差發電亦持續推進。
+
+---
+
+layout: asymmetry
+globe: 120.2, 23.95, 5.20, 0.50, 0.52, 0.18, normal
+eyebrow: 03 · SUBSEA CABLE RISK ASYMMETRY
+
+# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠
+
+- [stack-left: 9 | 風場總建置成本 CAPEX | 9% | 海底電纜成本佔比]
+- [stack-right: 78 | 離岸風場保險理賠總額 | 75–80% | 海纜事故理賠黑洞]
+- [pill: ~62 天 | 輸出海纜單次平均停機（陣列約 38 天）]
+- [pill: €0.7–1.5M | 單段定位與更換直接修繕費]
+- [pill: 4 大要件 | 專用船・接續技師・備品・氣候窗口]
+
+> 每次海纜搶修皆須同時湊齊船機、認證技師、備品與穩定海況，缺一即陷入漫長停機。
+
+Notes:
+海底電纜僅佔風場建置成本約 9%，卻佔全球離岸風電保險理賠總額高達 75–80%！英國輸出海纜單次故障平均停機 62 天（陣列電纜約 38 天），單一區段直接修繕需 70–150 萬歐元，且須同時湊齊專用船、接續技師、備品與氣候窗口。
+
+---
+
+layout: incidents-2025
+globe: 120.3, 23.65, 5.10, 0.54, 0.50, 0.32, monsoon
+eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
+
+# 不是歐洲故事：2025 臺灣海域的!!真實代價
+
+- [col1: DKK 300M | 大彰化 2b 輸出海纜受損（2025/08） | 併網延宕至 2026 Q3，造成沃旭 FY2025 約 3 億丹麥克朗（~4,000 萬歐元）獲利衝擊。]
+- [col2: 85.7% | 近岸通訊海纜障礙（MODA, 2026） | 2025 年 24 海浬內共 7 起海纜故障，高達 6 起源自船錨勾損與漁撈人為破壞。 | 6/7]
+- [col3: 0 災損 vs 解體 | 丹娜絲颱風實戰對比（2025） | 屏東佳冬浮式光電試驗台解體 vs. 離岸風電零災損並創 229 萬瓩發電高峰。]
+
+> 大自然極端颱風與高密度近岸人為活動雙重驗收，證明臺灣海域工程容錯率極低。
+
+Notes:
+2025 年臺灣海域接連敲響警鐘：大彰化 2b 輸出海纜受損造成沃旭約 3 億丹麥克朗獲利衝擊；MODA 統計 24 海浬內 7 起海纜故障有 6 起（85.7%）為船錨與漁撈人為破壞；丹娜絲颱風中佳冬浮式光電解體，而通過嚴格驗證的離岸風電零災損並創 229 萬瓩出力高峰。
+
+---
+
+layout: dnv-lifecycle
+globe: 120.5, 23.80, 3.85, 0.50, 0.54, 0.20, normal
+eyebrow: 05 · DNVGL-ST-0359 LIFECYCLE FRAMEWORK
+
+# 海纜全生命週期管理與==資料回饋循環==
+
+- [step: 01 | 設計與路由 | Design | 場址極端條件、電氣/熱/機械設計、埋深與疲勞分析]
+- [step: 02 | 製造與測試 | Manufacture | 型式/例行測試、動態海纜疲勞驗證、運輸裝船]
+- [step: 03 | 安裝與試運轉 | Installation | HDD 上岸、佈放與噴埋、張力控制、完工測試]
+- [step: 04 | 運維與監測 | O&M | 光纖即時監測、海床埋深調查、緊急搶修規劃]
+- [step: 05 | 除役管理 | Decommissioning | 安全移除或原地管理、海床生態與高價金屬回收]
+
+> 關鍵回饋循環：將 04 運維與監測累積之在地海床與失效資料，持續回饋修正 01 前端設計標準。
+
+Notes:
+依據 DNVGL-ST-0359 全生命週期五階段框架（設計路由、製造測試、安裝試運轉、運維監測、除役），臺灣最迫切需要建立從第 4 階段 O&M 實測與失效資料回饋至第 1 階段 Design 的回饋循環機制。
+
+---
+
+layout: dynamic-hotspots
+globe: 121.6, 23.35, 5.10, 0.72, 0.50, 0.18, slow
+eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
+
+# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點
+
+- [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受浮台運動最大曲率與應力集中]
+- [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — Lazy-wave 緩衝拱段夾具邊緣磨損與滑移]
+- [spot: 03 | 海床觸底點 | Touchdown Point (TDP) — 反覆拍擊摩擦海床引發彎曲疲勞與護套磨耗]
+- [spot: 04 | 終端與轉換接頭 | Subsea Termination — 動靜態交界接頭對水密與機械拉伸極度敏感]
+- [drift: ~50 m | 颱風下若繫泊線連續斷裂，平台瞬時漂移可達約 50 公尺，直接扯斷動態海纜！]
+
+> 懸浮於水體中的動態海纜需承受 20–30 年循環彎曲、拉張與扭轉，須採繫泊與海纜耦合設計。
+
+Notes:
+邁向深水浮式風電與黑潮洋流能時，海纜由海床靜態埋設轉為水體懸浮的 Lazy-wave 動態構型，承受 20–30 年循環彎曲與扭轉。除四大疲勞熱點外，颱風下若繫泊線連續斷裂導致浮台瞬時漂移 ~50 m，將直接扯斷動態海纜。
+
+---
+
+layout: blindspot-bar
+globe: 120.2, 23.85, 4.90, 0.50, 0.50, 0.20, normal
+eyebrow: 07 · MONITORING BLIND SPOT
+
+# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅
+
+- [split: 30 | 內部劣化機制 | 70 | 外部／環境物理損傷（主要監測缺口）]
+- [left: 內部機制（~30%） | 電氣或熱老化、施工暗傷｜現行對策：施工風險評估、完工測試（DAC/PD）、光纖測溫（DTS）。]
+- [right: 外部與環境機制（~70%） | 海床淘刷磨損、腐蝕、船錨與漁具撞擊｜現行盲區：覆蓋率極低，往往斷電才發現。]
+
+> 解方方向：整合 ==光纖分散式聲學感測（DAS）＋ 船舶 AIS 追蹤 ＋ 定期海床調查== 主動預警攔截。
+
+Notes:
+統計顯示僅約 30% 海纜故障源於內部電氣或熱老化（可由 DAC/PD 與 DTS 掌握）；高達 70% 源自磨損、腐蝕、船錨與漁具撞擊等外部威脅。結合光纖 DAS 聲學感測、船舶 AIS 追蹤與海床調查才能補齊缺口。
+
+---
+
+layout: env-compare
+globe: 120.4, 23.80, 4.55, 0.52, 0.50, 0.28, northsea-pan
+eyebrow: 08 · TAIWAN STRAIT VS. NORTH SEA
+
+# 平均值相近，但!!極端風險組合!!截然不同
+
+| 環境評估維度 | 歐洲北海 North Sea | 臺灣海峽 Taiwan Strait | 風險差異 |
+| :--- | :--- | :--- | :--- |
+| **平均風速與浪高** | 年均風浪水準相近 | 西岸風速 9.3–11.2 m/s、冬浪 1.5–2.6 m | [ok] 水準相近 |
+| **極端天氣事件** | 冬季溫帶風暴 | !!強烈颱風 ＋ 強東北季風狹管效應!! | [risk] 複合氣象極限 |
+| **地震與液化** | 板塊內地震風險極低 | !!強震 Mw > 7.5 且 >10 m 可液化土層!! | [risk] 海床失穩高風險 |
+| **強流與動態海床** | 潮汐流為主、相對穩定 | !!雲彰隆起表層流速 1.5 m/s ＋ 移動砂波!! | [risk] 劇烈淘刷懸空 |
+| **施工與搶修氣候窗口** | 冬夏皆具作業彈性 | !!集中於 4–10 月!! 且受聖嬰（ENSO）擾動 | [risk] 冬季搶修停擺 |
+
+> 四大紅燈極端組合並存，證明歐洲北海工程標準絕無法直接照抄套用於臺灣海峽。
+
+Notes:
+臺灣西岸平均風速（9.3–11.2 m/s）與北海相近，容易讓人誤以為可照抄歐洲標準；但颱風、Mw > 7.5 強震與 >10 m 液化層、1.5 m/s 強流及 4–10 月短氣候窗口構成完全不同的極端風險環境極端條件。
+
+---
+
+layout: weather-overlap
+globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.32, monsoon
+eyebrow: 09 · NARROW WEATHER WINDOW & VESSEL LIMITS
+
+# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限
+
+- [calendar: 4-10 | 4–10 月主要可作業季 | 11–3 月東北季風受限]
+- [wave-bar: 1.09 | 1.97 | 西岸年均有效波高 | 1.09 – 1.97 m | jade]
+- [wave-bar: 1.50 | 2.50 | Jack-up 自升式船上限 | 1.50 – 2.50 m | white]
+- [wave-bar: 1.47 | 2.61 | 西岸冬季平均浪高 | 1.47 – 2.61 m（重疊並超限） | coral]
+
+> 職安署（OSHA）停工紅線：海上颱風警報全面停工；10 分鐘平均風速 !!>15 m/s!! 或能見度 !!<100 m!! 停止人員轉乘。
+
+Notes:
+臺灣主要海上氣候窗口僅每年 4–10 月。西岸冬季平均有效波高（1.47–2.61 m）直接重疊甚至突破自升式平台船 Jack-up 的作業極限（1.5–2.5 m），加上 OSHA 風速 >15 m/s 停工紅線，冬季一旦斷纜往往枯等數月。
+
+---
+
+layout: mobile-seabed
+globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.18, slow
+eyebrow: 10 · DYNAMIC SEABED HAZARDS
+
+# 埋深不是一勞永逸：!!三大海床動態威脅
+
+- [seabed: liquefaction | >10 m | 地震土壤液化 | 彰化外海局部可液化土層 >10 m，強震時土壤瞬間喪失支撐力導致海纜錯位。]
+- [seabed: scour | 1.3 m / 6月 | 基礎劇烈淘刷 | 強流沖刷海床；彰濱氣象塔即便有拋石防護，短短 6 個月高程仍變動 1.3 m。]
+- [seabed: freespan | Free Span | 砂波移動懸空 | 移動沙丘使原埋設海纜於波谷裸露形成無支撐自由跨距，引發渦激振動疲勞。]
+
+> 海床並非靜態岩盤，必須以全生命週期動態海床監測與防護取代「一次性埋深」思維。
+
+Notes:
+海纜埋設達標不代表未來 25 年安全：彰化外海 >10 m 可液化土層、彰濱氣象塔半年高達 1.3 m 的淘刷落差，以及移動砂波造成的 Free Span 裸露懸空，皆會使海纜在營運期再度暴露受損。
+
+---
+
+layout: domestic-readiness
+globe: 120.9, 23.55, 4.75, 0.52, 0.50, 0.28, normal
+eyebrow: 11 · TAIWAN MARITIME ECOSYSTEM READINESS
+
+# 本土海事生態系成形：從==重工造船到港廠合一==
+
+- [kpi: 187 艘 | CR 入級風電船隊 | 環海翡翠・東方海威・大三商領航]
+- [kpi: 2027 | 本土高壓海纜量產 | 華新-NKT 高雄港廠 2025/12 開幕]
+- [kpi: 3 工作日 | 災後現場檢測能量 | 完成 MV/HV 耐壓與局部放電 PD]
+- [kpi: 900 m | 黑潮深海繫泊實測 | 臺大 TaidaFloat・船舶中心 DeltaFloat]
+- [chain: 學研前瞻開發 | 臺大 TaidaFloat（縮減 29% 錨碇半徑）、船舶中心 DeltaFloat（ABS AIP）、900m 黑潮繫泊]
+- [chain: 海纜製造與 EPC | 華新-NKT 高雄港廠合一量產；東方風能（DFO）承攬臺澎金馬四號本土海纜統包]
+- [chain: 主力海事船隊 | 環海翡翠輪 HLV、奧黛麗絲號探勘船、大三商領航 SOV、東方海威輪 CLV]
+- [chain: 快速診斷運維 | 颱風後 3 工作日內自主完成 MV/HV 現場耐壓與局部放電（PD）診斷]
+
+> 十年離岸風電練兵已建立亞太少見的本土船隊、港埠製造與深水學研實測能量。
+
+Notes:
+截至 2026 年中臺灣已累積 187 艘 CR 入級風電船、華新-NKT 高雄港廠於 2025/12 開幕邁向量產、東方風能承攬臺澎金馬四號 EPC、災後 3 天內可完成 MV/HV 耐壓與 PD 測試，臺大 TaidaFloat 更縮減 29% 錨碇半徑。
+
+---
+
+layout: readiness-gaps
+globe: 118.8, 24.00, 3.40, 0.62, 0.50, 0.26, normal
+eyebrow: 12 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
+
+# 誠實面對缺口：!!深水緊急搶修!!與單一硬體依賴
+
+- [tier: jade | 已成熟 Established | 近岸與靜態海纜佈放施工 ・ HDD 水平導向鑽掘上岸]
+- [tier: amber | 建構中 Emerging | 本土高壓海纜量產（2026–27） ・ 國內海纜 EPC 統包 ・ ROV / DTS 常規監測]
+- [tier: coral | 關鍵缺口 Remaining Gaps | 動態海纜耦合設計 ・ 深水佈放 ・ 專用搶修船與認證離岸接續（Jointing）團隊]
+- [alert1: 2028 年底搶修船空窗 | 本土佈纜船「東方海威輪」海外租約至 2028 年底；國內專用搶修船與認證接續團隊快速調度能力仍不明朗。]
+- [alert2: 單一硬體代工財務警訊 | 部分過度依賴單一專案硬體訂單之本土製造商，因外商抽單或延宕即面臨停產與裁員風險。]
+
+> 僅靠單一硬體製造難以抵禦景氣波動，補齊「最後一哩搶修與全週期服務」刻不容緩。
+
+Notes:
+我們必須誠實面對紅燈缺口：動態海纜設計、深水佈放與緊急搶修仍仰賴外商，且東方海威輪海外租約至 2028 年底，國內認證接續（Jointing）團隊調度未明；同時單一硬體代工廠近期因訂單延宕面臨停產裁員，凸顯轉型急迫性。
+
+---
+
+layout: opportunities-3
+globe: 122.0, 23.10, 3.15, 0.54, 0.50, 0.38, kuroshio
+eyebrow: 13 · NEXT-DECADE MARITIME OPPORTUNITIES
+
+# 下一個十年商機：轉向==全生命週期海事服務==
+
+- [opp: SMART O&M | 智慧監測與機會性運維 | 結合臺灣 ICT 優勢發展光纖 DAS + AIS + AI 預警補齊 70% 外部盲區；混濁水體磁力計 ROV 與數位分身短氣候窗口排程。]
+- [opp: LAST-MILE REPAIR | 本土搶修與高階人才服務 | 瞄準 5× 風電與通訊國安需求，建置常駐搶修船與備品共享池；透過 MTIC 與大專培育高毛利認證接續（Jointing）與 DP 人才。]
+- [opp: APAC EXPORT | 深水驗證與亞太輸出聯盟 | 將浮式風電與 900 m 黑潮繫泊實測資料移轉至動態海纜驗證，建立「抗颱／耐震」在地標準，整廠服務輸出亞太。]
+
+> ==能解決臺灣海峽極端環境難題的團隊，就能定義標準、輸出整個亞太海洋能源市場。==
+
+Notes:
+三大缺口正是下一個十年的三大高毛利藍海：結合 ICT 發展 DAS+AIS+AI 智慧監測與混濁水體 ROV；建立常駐搶修能量、備品池與 MTIC 高階接續技師培育；並以抗颱耐震與 900m 深水實測資料建立亞太輸出標準。
+
+---
+
+layout: take-home
+globe: 120.8, 23.65, 4.10, 0.68, 0.50, 0.46, normal
+eyebrow: 14 · TAKE-HOME MESSAGES
+speaker: 楊舜涵 Hedy Shun-Han Yang 副教授
+affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
+contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
+
+# 國際標準來到臺灣，須經==在地極端環境驗證==
+
+- [anchor: coral | 75–80% | 海纜保險理賠佔比 | 僅佔 9% 建置成本]
+- [anchor: jade | Apr–Oct | 狹窄可作業氣候窗口 | 冬浪直逼船機上限]
+- [anchor: coral | >10 m | 強震可液化土層 | 伴隨淘刷與移動砂波]
+- [anchor: coral | ≈70% | 外部物理損傷佔比 | 亟需 DAS＋AIS 預警]
+- [line: 01 高風險資產 | 海纜以 9% 成本引發 75–80% 理賠，浮式與深水系統更引入動態疲勞與 50 m 漂移耦合風險。]
+- [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月短氣候窗口並存，絕無法照抄歐洲北海標準。]
+- [line: 03 最後一哩整備 | 187 艘本土船隊與港廠合一已成形，常駐深水搶修與認證接續團隊是關鍵拼圖。]
+- [line: 04 產學研行動 | 鎖定動態海纜驗證、海床防護、機會性運維與 70% 外部威脅智慧監測，打造亞太海事中樞。]
+
+Notes:
+最後以四個記憶錨點作結：75–80% 理賠佔比、Apr–Oct 氣候窗口、>10 m 液化層、≈70% 外部損傷盲區。國際標準來到臺灣必須經過在地極端環境驗證，臺大 SMSLab 期待與各界攜手合作，謝謝大家！
+  </script>
+
+  <script>
+    /* ==========================================================================
+       PART A: High-Res Orthographic Taiwan Cartography & Curl-Noise Fluid Engine
+       ========================================================================== */
+    const DEG = Math.PI / 180;
+
+    // High-resolution 54-vertex Taiwan Main Island coastline [lon, lat]
+    const TAIWAN_COAST = [
+      [121.53, 25.30], [121.66, 25.22], [121.78, 25.15], [121.92, 25.13], [122.00, 25.01],
+      [121.91, 24.92], [121.84, 24.82], [121.84, 24.67], [121.87, 24.59], [121.84, 24.46],
+      [121.76, 24.33], [121.68, 24.16], [121.63, 24.00], [121.60, 23.84], [121.55, 23.66],
+      [121.50, 23.48], [121.43, 23.30], [121.38, 23.13], [121.30, 22.97], [121.18, 22.80],
+      [121.11, 22.71], [121.01, 22.58], [120.94, 22.40], [120.89, 22.24], [120.88, 22.06],
+      [120.85, 21.90], [120.77, 21.95], [120.70, 21.93], [120.69, 22.04], [120.66, 22.17],
+      [120.60, 22.30], [120.50, 22.42], [120.42, 22.48], [120.32, 22.56], [120.25, 22.64],
+      [120.22, 22.77], [120.17, 22.92], [120.12, 23.04], [120.05, 23.13], [120.09, 23.28],
+      [120.13, 23.44], [120.14, 23.62], [120.19, 23.77], [120.26, 23.90], [120.36, 24.03],
+      [120.45, 24.18], [120.53, 24.32], [120.64, 24.47], [120.75, 24.61], [120.89, 24.78],
+      [120.98, 24.92], [121.12, 25.06], [121.29, 25.13], [121.41, 25.21], [121.53, 25.30]
+    ];
+
+    // Subtle Central Mountain Range topographic ridge contours inside Taiwan
+    const TAIWAN_TOPO = [
+      [
+        [121.46, 24.58], [121.38, 24.25], [121.25, 23.85], [121.12, 23.45],
+        [120.98, 23.05], [120.88, 22.72], [120.78, 22.58], [120.76, 22.92],
+        [120.88, 23.38], [121.02, 23.82], [121.18, 24.24], [121.34, 24.56], [121.46, 24.58]
+      ],
+      [
+        [121.35, 24.38], [121.24, 23.96], [121.10, 23.52], [120.95, 23.16],
+        [120.88, 23.28], [121.00, 23.72], [121.15, 24.16], [121.35, 24.38]
+      ]
+    ];
+
+    // Taiwan Offshore Islands (Penghu, Green Island, Orchid Island, Guishan)
+    const TAIWAN_ISLANDS = [
+      [[119.51, 23.58], [119.60, 23.66], [119.67, 23.61], [119.64, 23.52], [119.56, 23.48], [119.51, 23.58]],
+      [[119.44, 23.37], [119.52, 23.39], [119.50, 23.31], [119.44, 23.37]],
+      [[121.46, 22.67], [121.51, 22.68], [121.51, 22.64], [121.46, 22.65], [121.46, 22.67]], // Green Island
+      [[121.50, 22.08], [121.58, 22.06], [121.59, 22.01], [121.51, 22.02], [121.50, 22.08]], // Orchid Island
+      [[121.93, 24.85], [121.96, 24.85], [121.95, 24.83], [121.93, 24.85]] // Guishan Island
+    ];
+
+    // Bathymetric Depth Isobaths (Shallow West Shelf vs Steep East Kuroshio Trench)
+    const BATHYMETRY = [
+      // Western Taiwan Strait shallow shelf / Changhua Bank (-50m, -100m)
+      [[120.30, 25.15], [119.95, 24.70], [119.75, 24.20], [119.65, 23.80], [119.40, 23.30], [119.75, 22.85], [120.15, 22.45]],
+      [[120.75, 25.55], [120.10, 25.10], [119.45, 24.45], [119.05, 23.75], [118.95, 23.05], [119.35, 22.35]],
+      // Eastern Pacific Abyssal Drop-off (-1000m, -2000m, -4000m Kuroshio Trench)
+      [[122.25, 25.40], [122.12, 24.75], [121.92, 24.10], [121.78, 23.45], [121.62, 22.80], [121.42, 22.15], [121.25, 21.55]],
+      [[122.75, 25.50], [122.52, 24.80], [122.30, 24.05], [122.12, 23.30], [121.98, 22.55], [121.82, 21.80], [121.65, 21.20]],
+      [[123.35, 25.40], [123.08, 24.60], [122.85, 23.80], [122.68, 22.95], [122.50, 22.10], [122.30, 21.30]]
+    ];
+
+    // Surrounding Regional Coastlines (Fujian/China, Ryukyu, Japan, Luzon, North Sea)
+    const COASTLINES = [
+      // East Asian Mainland Coast (detailed Fujian Taiwan Strait west bank)
+      [
+        [129.4, 35.1], [126.6, 34.3], [126.2, 36.8], [126.7, 37.5], [124.3, 39.8],
+        [121.2, 38.9], [122.1, 40.6], [119.6, 39.9], [117.8, 39.0], [119.0, 37.5],
+        [122.6, 37.4], [120.4, 36.0], [119.3, 34.7], [120.9, 32.5], [121.9, 31.4],
+        [121.5, 30.6], [122.1, 29.9], [121.6, 28.3], [120.7, 27.5], [120.2, 26.8],
+        [119.9, 26.3], [119.6, 25.9], [119.5, 25.5], [119.2, 25.1], [118.8, 24.8],
+        [118.4, 24.5], [118.0, 24.3], [117.6, 23.9], [117.3, 23.6], [116.7, 23.2],
+        [115.6, 22.8], [114.6, 22.5], [113.8, 22.2], [112.0, 21.6], [109.8, 20.2],
+        [108.6, 21.6], [106.7, 20.8], [105.8, 19.3], [108.2, 16.1], [109.3, 12.3]
+      ],
+      [[110.3, 20.0], [111.0, 19.7], [109.5, 18.2], [108.6, 19.1], [110.3, 20.0]],
+      // Ryukyu / Sakishima Arc
+      [[123.72, 24.44], [123.92, 24.38], [123.78, 24.32], [123.72, 24.44]],
+      [[124.10, 24.48], [124.28, 24.42], [124.16, 24.34], [124.10, 24.48]],
+      [[125.22, 24.84], [125.44, 24.76], [125.32, 24.69], [125.22, 24.84]],
+      [[127.68, 26.12], [128.28, 26.82], [127.92, 26.68], [127.68, 26.12]],
+      // Japan
+      [[130.6, 31.3], [131.5, 32.5], [131.0, 33.9], [129.8, 33.4], [130.2, 32.0], [130.6, 31.3]],
+      [
+        [130.9, 34.0], [133.5, 34.4], [135.2, 34.6], [136.9, 34.7], [139.7, 35.3],
+        [140.9, 35.8], [141.0, 38.3], [142.0, 39.7], [141.4, 41.4], [140.0, 40.0],
+        [139.0, 37.9], [136.7, 37.3], [135.2, 35.6], [132.5, 35.1], [130.9, 34.0]
+      ],
+      // Philippines (Luzon)
+      [
+        [120.7, 18.5], [122.2, 18.3], [122.5, 16.5], [121.7, 14.8], [123.9, 13.5],
+        [124.1, 12.6], [122.0, 13.8], [120.9, 14.5], [119.8, 16.1], [120.4, 17.6], [120.7, 18.5]
+      ],
+      // North Sea: Great Britain
+      [
+        [0.6, 50.8], [1.4, 51.3], [1.7, 52.5], [0.4, 52.9], [0.1, 53.6], [-1.1, 54.6],
+        [-1.6, 55.3], [-3.1, 56.0], [-2.0, 57.7], [-3.5, 58.6], [-5.1, 58.5],
+        [-5.6, 56.8], [-4.8, 55.0], [-3.1, 53.4], [-4.9, 51.7], [-5.3, 50.1],
+        [-1.5, 50.6], [0.6, 50.8]
+      ],
+      // North Sea: Norway
+      [
+        [11.2, 59.0], [10.6, 59.9], [8.8, 58.4], [7.1, 58.0], [5.6, 58.9],
+        [5.1, 60.4], [5.0, 62.1], [7.8, 63.2], [11.0, 64.5]
+      ],
+      // North Sea: Denmark / German Bight / Netherlands
+      [
+        [10.6, 57.7], [9.6, 57.1], [8.2, 56.5], [8.1, 55.5], [8.6, 54.4],
+        [8.8, 53.8], [7.2, 53.5], [5.2, 53.2], [4.5, 52.4], [3.9, 51.8],
+        [2.5, 51.1], [1.6, 50.7], [0.1, 49.4], [-1.8, 49.6]
+      ]
+    ];
+
+    class WindGlobeEngine {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.w = 0;
+        this.h = 0;
+
+        this.cam = { lon: 120.7, lat: 23.65, zoom: 4.15, cx: 0.72, cy: 0.50, opacity: 0.92, mode: 'normal' };
+        this.camFrom = { ...this.cam };
+        this.camTo = { ...this.cam };
+        this.transStart = 0;
+        this.transDur = 900;
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.isPaused = reduced;
+        this.rafId = null;
+        this.lastTs = 0;
+        this.time = 4.2;
+
+        this.particles = this.initParticles(390);
+        // Pre-warm particle ribbons so slide 1 opens with full organic fluid curls immediately
+        for (let k = 0; k < 16; k++) {
+          this.time += 0.04;
+          this.stepParticles(0.016);
+        }
+
+        this.resize = this.resize.bind(this);
+        this.loop = this.loop.bind(this);
+        window.addEventListener('resize', this.resize, { passive: true });
+        this.resize();
+
+        if (this.isPaused) this.draw();
+        else this.start();
+      }
+
+      initParticles(count) {
+        const list = [];
+        for (let i = 0; i < count; i++) {
+          list.push(this.spawnParticle({}, i < 325 ? 'taiwan' : 'europe'));
+        }
+        return list;
+      }
+
+      spawnParticle(p, region = 'taiwan') {
+        p.region = region;
+        if (region === 'europe') {
+          p.lon = -5 + Math.random() * 18;
+          p.lat = 50 + Math.random() * 12;
+        } else {
+          // 78% concentrated in Taiwan Strait & Kuroshio region for rich local fluid turbulence
+          if (Math.random() < 0.78) {
+            p.lon = 117.2 + Math.random() * 8.2;
+            p.lat = 20.2 + Math.random() * 6.8;
+          } else {
+            p.lon = 112 + Math.random() * 20;
+            p.lat = 15 + Math.random() * 18;
+          }
+        }
+        p.age = Math.floor(Math.random() * 45);
+        p.maxAge = 150 + Math.floor(Math.random() * 130);
+        p.trail = [[p.lon, p.lat]];
+        p.speedSeed = 0.78 + Math.random() * 0.44;
+        return p;
+      }
+
+      /**
+       * Smooth 2D scalar streamfunction psi(lon, lat, t):
+       * Taking curl (u = dPsi/dLat, v = -dPsi/dLon) yields 100% divergence-free
+       * fluid ocean currents with swirling mesoscale eddies and meanders.
+       */
+      streamFunction(lon, lat, t) {
+        // 1. Kuroshio eastern boundary jet (northward flow along lon ~ 121.9 + slope)
+        const kuroAxis = 121.95 + (lat - 23.5) * 0.28;
+        const kuroBoost = this.cam.mode === 'kuroshio' ? 1.38 : 1.0;
+        const psiKuro = -1.15 * kuroBoost * Math.tanh((lon - kuroAxis) / 0.85) *
+          Math.exp(-Math.pow((lat - 23.6) / 6.5, 2));
+
+        // 2. Taiwan Strait NE Monsoon channel (SW flow along lon ~ 119.6)
+        const straitBoost = this.cam.mode === 'monsoon' ? 1.55 : 1.0;
+        const psiStrait = 0.72 * straitBoost * Math.tanh((lon - 119.55) / 0.85) *
+          Math.exp(-Math.pow((lat - 23.9) / 3.8, 2));
+
+        // 3. Multi-octave slow-drifting fluid turbulence eddies (mesoscale ocean vortices)
+        const eddy1 = 0.24 * Math.sin(lon * 1.15 + t * 0.16) * Math.cos(lat * 1.25 - t * 0.12);
+        const eddy2 = 0.14 * Math.cos((lon * 2.1 - lat * 1.8) + t * 0.22);
+        const eddy3 = 0.08 * Math.sin((lon * 3.2 + lat * 2.9) - t * 0.19);
+
+        // 4. Mesoscale coastal wake eddies (South Hengchun eddy, Green Island wake, NE Ilan meander)
+        const hengchunEddy = 0.34 * Math.exp(-(Math.pow(lon - 120.75, 2) + Math.pow(lat - 21.45, 2)) / 0.55);
+        const greenIsleEddy = -0.28 * Math.exp(-(Math.pow(lon - 121.85, 2) + Math.pow(lat - 22.85, 2)) / 0.45);
+        const changhuaShear = 0.24 * Math.exp(-(Math.pow(lon - 119.85, 2) + Math.pow(lat - 23.85, 2)) / 0.50);
+
+        // 5. Gentle island landmass deflection barrier centered on Taiwan
+        const dLonTw = (lon - 120.95) * 1.18;
+        const dLatTw = (lat - 23.65) * 0.58;
+        const islandBarrier = -0.42 * Math.exp(-(dLonTw * dLonTw + dLatTw * dLatTw) / 0.48);
+
+        return psiKuro + psiStrait + eddy1 + eddy2 + eddy3 + hengchunEddy + greenIsleEddy + changhuaShear + islandBarrier;
+      }
+
+      velocityAt(lon, lat) {
+        // Slow, meditative base speed (3x slower than before!)
+        const slowFactor = this.cam.mode === 'slow' ? 0.52 : this.cam.mode === 'monsoon' ? 1.28 : 0.85;
+
+        if (lon < 35) {
+          // North Sea swirling westerlies
+          const t = this.time * 0.25;
+          const u = (0.022 + 0.014 * Math.sin(lat * 0.9 + t)) * slowFactor;
+          const v = (0.012 * Math.cos(lon * 0.8 - t)) * slowFactor;
+          return [u, v, false];
+        }
+
+        const eps = 0.035;
+        const t = this.time;
+        const dPsi_dLat = (this.streamFunction(lon, lat + eps, t) - this.streamFunction(lon, lat - eps, t)) / (2 * eps);
+        const dPsi_dLon = (this.streamFunction(lon + eps, lat, t) - this.streamFunction(lon - eps, lat, t)) / (2 * eps);
+
+        // Divergence-free curl velocity scaled to graceful ocean drift
+        const scale = 0.0185 * slowFactor;
+        const u = dPsi_dLat * scale;
+        const v = -dPsi_dLon * scale;
+
+        const inStrait = lon > 118.2 && lon < 120.65 && lat > 22.1 && lat < 25.4;
+        const isHotMonsoon = this.cam.mode === 'monsoon' && inStrait;
+        return [u, v, isHotMonsoon];
+      }
+
+      setTarget(specStr) {
+        const parts = (specStr || '120.7, 23.65, 4.15, 0.72, 0.50, 0.90, normal').split(',').map((s) => s.trim());
+        const next = {
+          lon: parseFloat(parts[0]) || 120.7,
+          lat: parseFloat(parts[1]) || 23.65,
+          zoom: parseFloat(parts[2]) || 4.15,
+          cx: parseFloat(parts[3]) || 0.72,
+          cy: parseFloat(parts[4]) || 0.50,
+          opacity: parseFloat(parts[5]) || 0.4,
+          mode: parts[6] || 'normal'
+        };
+
+        if (next.mode === 'northsea-pan') {
+          this.cam = { ...this.cam, lon: 3.5, lat: 55.5, zoom: 2.55, opacity: 0.34 };
+          this.transDur = 1650;
+        } else {
+          this.transDur = 950;
+        }
+
+        this.camFrom = { ...this.cam };
+        this.camTo = next;
+        this.transStart = performance.now();
+        if (this.isPaused) {
+          this.cam = { ...next };
+          this.draw();
+        }
+      }
+
+      resize() {
+        this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.w = window.innerWidth;
+        this.h = window.innerHeight;
+        this.canvas.width = Math.floor(this.w * this.dpr);
+        this.canvas.height = Math.floor(this.h * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        if (this.isPaused) this.draw();
+      }
+
+      togglePause() {
+        this.isPaused = !this.isPaused;
+        if (this.isPaused) {
+          if (this.rafId) cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+          this.draw();
+        } else {
+          this.lastTs = 0;
+          this.start();
+        }
+        return this.isPaused;
+      }
+
+      start() {
+        if (!this.rafId) this.rafId = requestAnimationFrame(this.loop);
+      }
+
+      loop(ts) {
+        if (this.isPaused) {
+          this.rafId = null;
+          return;
+        }
+        const dt = this.lastTs ? Math.min((ts - this.lastTs) / 1000, 0.05) : 0.016;
+        this.lastTs = ts;
+        this.time += dt;
+
+        if (this.transStart > 0) {
+          const t = Math.min(1, (ts - this.transStart) / this.transDur);
+          const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          for (const k of ['lon', 'lat', 'zoom', 'cx', 'cy', 'opacity']) {
+            this.cam[k] = this.camFrom[k] + (this.camTo[k] - this.camFrom[k]) * ease;
+          }
+          this.cam.mode = this.camTo.mode;
+          if (t >= 1) this.transStart = 0;
+        }
+
+        this.stepParticles(dt);
+        this.draw();
+        this.rafId = requestAnimationFrame(this.loop);
+      }
+
+      stepParticles(dt) {
+        const dtNorm = Math.min(2.0, (dt || 0.016) * 60);
+        for (const p of this.particles) {
+          const [u, v, hot] = this.velocityAt(p.lon, p.lat);
+          p.lon += u * p.speedSeed * dtNorm;
+          p.lat += v * p.speedSeed * dtNorm;
+          p.hot = hot;
+          p.trail.push([p.lon, p.lat]);
+          if (p.trail.length > 22) p.trail.shift();
+          p.age++;
+          if (p.age > p.maxAge) {
+            this.spawnParticle(p, p.region);
+          }
+        }
+      }
+
+      project(lonDeg, latDeg, R, cx, cy, lon0, sinLat0, cosLat0) {
+        const lam = lonDeg * DEG;
+        const phi = latDeg * DEG;
+        const dLam = lam - lon0;
+        const sinPhi = Math.sin(phi);
+        const cosPhi = Math.cos(phi);
+        const cosD = Math.cos(dLam);
+
+        const cosC = sinLat0 * sinPhi + cosLat0 * cosPhi * cosD;
+        if (cosC < 0.0) return null;
+
+        const x = cx + R * cosPhi * Math.sin(dLam);
+        const y = cy - R * (cosLat0 * sinPhi - sinLat0 * cosPhi * cosD);
+        return [x, y, cosC];
+      }
+
+      /** Draws a smooth midpoint-quadratic spline through projected geographic vertices */
+      strokeSmoothGeoPath(ctx, coords, R, cx, cy, lon0, sinLat0, cosLat0, close = false) {
+        const pts = [];
+        for (const [lon, lat] of coords) {
+          const pt = this.project(lon, lat, R, cx, cy, lon0, sinLat0, cosLat0);
+          if (pt) pts.push(pt);
+        }
+        if (pts.length < 2) return false;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
+          const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
+          ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last[0], last[1]);
+        if (close) ctx.closePath();
+        return true;
+      }
+
+      draw() {
+        const ctx = this.ctx;
+        const W = this.w;
+        const H = this.h;
+        ctx.clearRect(0, 0, W, H);
+
+        const alpha = this.cam.opacity;
+        if (alpha <= 0.01) return;
+
+        const R = Math.min(W, H) * 0.44 * this.cam.zoom;
+        const cx = W * this.cam.cx;
+        const cy = H * this.cam.cy;
+        const lon0 = this.cam.lon * DEG;
+        const lat0 = this.cam.lat * DEG;
+        const sinLat0 = Math.sin(lat0);
+        const cosLat0 = Math.cos(lat0);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // 1. Subtle Orbital Ocean Sphere & Jade Limb Glow
+        const sphereGrad = ctx.createRadialGradient(cx - R * 0.16, cy - R * 0.18, R * 0.08, cx, cy, R);
+        sphereGrad.addColorStop(0, 'rgba(18, 56, 62, 0.34)');
+        sphereGrad.addColorStop(0.78, 'rgba(7, 25, 29, 0.24)');
+        sphereGrad.addColorStop(1, 'rgba(45, 212, 191, 0.12)');
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = sphereGrad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(45, 212, 191, 0.24)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // 2. Adaptive Fine & Major Graticules (2° minor when zoomed into Taiwan)
+        const step = this.cam.zoom > 2.6 ? 2 : 10;
+        const minLon = Math.floor((this.cam.lon - 36) / step) * step;
+        const maxLon = Math.ceil((this.cam.lon + 36) / step) * step;
+        const minLat = Math.max(-75, Math.floor((this.cam.lat - 28) / step) * step);
+        const maxLat = Math.min(75, Math.ceil((this.cam.lat + 28) / step) * step);
+
+        for (let lon = minLon; lon <= maxLon; lon += step) {
+          const isMajor = lon % 10 === 0;
+          ctx.beginPath();
+          let started = false;
+          for (let lat = minLat; lat <= maxLat; lat += 1.5) {
+            const pt = this.project(lon, lat, R, cx, cy, lon0, sinLat0, cosLat0);
+            if (pt) {
+              if (!started) { ctx.moveTo(pt[0], pt[1]); started = true; }
+              else ctx.lineTo(pt[0], pt[1]);
+            } else started = false;
+          }
+          ctx.strokeStyle = isMajor ? 'rgba(244, 247, 246, 0.085)' : 'rgba(244, 247, 246, 0.032)';
+          ctx.lineWidth = isMajor ? 0.9 : 0.6;
+          ctx.stroke();
+        }
+
+        for (let lat = minLat; lat <= maxLat; lat += step) {
+          const isMajor = lat % 10 === 0;
+          ctx.beginPath();
+          let started = false;
+          for (let lon = minLon; lon <= maxLon; lon += 1.5) {
+            const pt = this.project(lon, lat, R, cx, cy, lon0, sinLat0, cosLat0);
+            if (pt) {
+              if (!started) { ctx.moveTo(pt[0], pt[1]); started = true; }
+              else ctx.lineTo(pt[0], pt[1]);
+            } else started = false;
+          }
+          ctx.strokeStyle = isMajor ? 'rgba(244, 247, 246, 0.085)' : 'rgba(244, 247, 246, 0.032)';
+          ctx.lineWidth = isMajor ? 0.9 : 0.6;
+          ctx.stroke();
+        }
+
+        // Delicate Tropic of Cancer (23.5°N) oceanographic datum line
+        ctx.save();
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        let startedTrop = false;
+        for (let lon = 114; lon <= 128; lon += 0.8) {
+          const pt = this.project(lon, 23.437, R, cx, cy, lon0, sinLat0, cosLat0);
+          if (pt) {
+            if (!startedTrop) { ctx.moveTo(pt[0], pt[1]); startedTrop = true; }
+            else ctx.lineTo(pt[0], pt[1]);
+          }
+        }
+        ctx.strokeStyle = 'rgba(45, 212, 191, 0.22)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Bathymetric Depth Isobaths (West Shelf vs Steep East Kuroshio Abyss)
+        BATHYMETRY.forEach((curve, idx) => {
+          if (this.strokeSmoothGeoPath(ctx, curve, R, cx, cy, lon0, sinLat0, cosLat0, false)) {
+            ctx.strokeStyle = idx < 2 ? 'rgba(148, 171, 168, 0.16)' : 'rgba(45, 212, 191, 0.16)';
+            ctx.lineWidth = 1.0;
+            ctx.stroke();
+          }
+        });
+
+        // 4. Slow Fluid Curl-Noise Ocean Current Ribbons (Tapered 22-Segment Trails)
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (const p of this.particles) {
+          const len = p.trail.length;
+          if (len < 3) continue;
+          const lifeFade = Math.sin((p.age / p.maxAge) * Math.PI);
+          if (lifeFade <= 0.02) continue;
+
+          // Project trail once
+          const pts = [];
+          for (let i = 0; i < len; i++) {
+            const pt = this.project(p.trail[i][0], p.trail[i][1], R, cx, cy, lon0, sinLat0, cosLat0);
+            if (pt) pts.push(pt);
+          }
+          if (pts.length < 3) continue;
+
+          // Draw 3 progressive taper bands along the ribbon for silky fluid falloff
+          const bands = [
+            { from: 0, to: Math.floor(pts.length * 0.45), a: 0.16, w: 0.7 },
+            { from: Math.floor(pts.length * 0.4), to: Math.floor(pts.length * 0.78), a: 0.36, w: 1.2 },
+            { from: Math.floor(pts.length * 0.72), to: pts.length - 1, a: 0.62, w: 1.75 }
+          ];
+          for (const b of bands) {
+            if (b.to <= b.from) continue;
+            ctx.beginPath();
+            ctx.moveTo(pts[b.from][0], pts[b.from][1]);
+            for (let i = b.from + 1; i <= b.to; i++) {
+              ctx.lineTo(pts[i][0], pts[i][1]);
+            }
+            ctx.strokeStyle = p.hot
+              ? `rgba(249, 115, 22, ${b.a * lifeFade})`
+              : `rgba(52, 211, 153, ${b.a * lifeFade})`;
+            ctx.lineWidth = p.hot ? b.w * 1.15 : b.w;
+            ctx.stroke();
+          }
+        }
+
+        // 5. Surrounding Regional Coastlines (Fujian, Ryukyu, Japan, Luzon, North Sea)
+        for (const poly of COASTLINES) {
+          if (this.strokeSmoothGeoPath(ctx, poly, R, cx, cy, lon0, sinLat0, cosLat0, false)) {
+            ctx.fillStyle = 'rgba(10, 34, 38, 0.32)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(148, 171, 168, 0.34)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        }
+
+        // 6. Sculpted High-Resolution Taiwan Island + Offshore Islands + Central Mountain Ridge
+        if (this.strokeSmoothGeoPath(ctx, TAIWAN_COAST, R, cx, cy, lon0, sinLat0, cosLat0, true)) {
+          ctx.save();
+          ctx.shadowColor = 'rgba(45, 212, 191, 0.32)';
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = 'rgba(12, 46, 50, 0.72)';
+          ctx.fill();
+          ctx.restore();
+
+          ctx.strokeStyle = 'rgba(244, 247, 246, 0.88)';
+          ctx.lineWidth = 1.9;
+          ctx.stroke();
+        }
+
+        // Subtle Central Mountain Range topographic contours inside Taiwan
+        TAIWAN_TOPO.forEach((ridge, idx) => {
+          if (this.strokeSmoothGeoPath(ctx, ridge, R, cx, cy, lon0, sinLat0, cosLat0, true)) {
+            ctx.fillStyle = idx === 0 ? 'rgba(45, 212, 191, 0.08)' : 'rgba(45, 212, 191, 0.12)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(148, 171, 168, 0.25)';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        });
+
+        // Penghu, Green Island, Orchid Island, Guishan Island
+        for (const isl of TAIWAN_ISLANDS) {
+          if (this.strokeSmoothGeoPath(ctx, isl, R, cx, cy, lon0, sinLat0, cosLat0, true)) {
+            ctx.fillStyle = 'rgba(18, 62, 66, 0.75)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(244, 247, 246, 0.72)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+        }
+
+        ctx.restore();
+      }
+    }
+
+    /* ==========================================================================
+       PART B: Markdown Parser, Scannable QR Code & 15 Infographic Renderers
+       ========================================================================== */
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const SMSL_QR = [
+      '11111110010011001001001111111', '10000010001110111111001000001', '10111010111011101000001011101',
+      '10111010011101110001101011101', '10111010001000100111001011101', '10000010010001000011001000001',
+      '11111110101010101010101111111', '00000000111011101100100000000', '11101111101100110101111000100',
+      '10100000101100110100111001001', '00000110110001000000101010111', '10000000000100010110100010010',
+      '10001011000010001101111001011', '00100100010111011100011001001', '00101111110110111000001101011',
+      '00100000001011101101111101010', '01011110001100110100101101011', '00001000011100110110111001101',
+      '10000110001001000000010110011', '01010001101100010110111011010', '10001111011010001111111110000',
+      '00000000111111011001100010111', '11111110100110111101101011011', '10000010101011101100100011011',
+      '10111010111100111100111110010', '10111010010100110110100110100', '10111010100001000000100111001',
+      '10000010101100001100100010010', '11111110101010000101111011011'
+    ];
+
+    function el(tag, cls = '', txt = '') {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (txt) node.textContent = txt;
+      return node;
+    }
+
+    function svgNode(tag, attrs = {}) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      return node;
+    }
+
+    function buildQrSvg() {
+      const svg = svgNode('svg', { viewBox: '0 0 29 29', 'aria-label': 'SMSLab QR Code' });
+      for (let r = 0; r < 29; r++) {
+        for (let c = 0; c < 29; c++) {
+          if (SMSL_QR[r][c] === '1') {
+            svg.appendChild(svgNode('rect', { x: c, y: r, width: 1.04, height: 1.04, fill: '#061618' }));
+          }
+        }
+      }
+      return svg;
+    }
+
+    // Safe inline formatter supporting ==Jade Highlight==, !!Coral Alert!!, and **Bold**
+    function appendRichText(parent, raw = '') {
+      const regex = /(==[^=]+==|!![^!]+!!|\*\*[^*]+\*\*)/g;
+      let last = 0;
+      let m;
+      while ((m = regex.exec(raw)) !== null) {
+        if (m.index > last) parent.appendChild(document.createTextNode(raw.slice(last, m.index)));
+        const tok = m[0];
+        if (tok.startsWith('==')) parent.appendChild(el('span', 'hl-jade', tok.slice(2, -2)));
+        else if (tok.startsWith('!!')) parent.appendChild(el('span', 'hl-coral', tok.slice(2, -2)));
+        else if (tok.startsWith('**')) parent.appendChild(el('strong', '', tok.slice(2, -2)));
+        last = regex.lastIndex;
+      }
+      if (last < raw.length) parent.appendChild(document.createTextNode(raw.slice(last)));
+    }
+
+    // Attaches smooth numeric count-up metadata when a KPI contains numbers
+    function makeCountableEl(tag, cls, rawVal) {
+      const node = el(tag, cls, rawVal);
+      const m = String(rawVal).match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
+      // Animate clean single numbers (skip ranges like 75-80% or 18.3-19.9 GW so range stays intact)
+      if (m && !/^[–-]\d/.test(m[3])) {
+        node.dataset.countTarget = m[2];
+        node.dataset.countPrefix = m[1];
+        node.dataset.countSuffix = m[3];
+        node.dataset.countDecimals = m[2].includes('.') ? String(m[2].split('.')[1].length) : '0';
+      }
+      return node;
+    }
+
+    function animateSlideCounters(root) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const targets = root.querySelectorAll('[data-count-target]');
+      const start = performance.now();
+      const dur = 820;
+
+      function frame(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const ease = 1 - Math.pow(1 - t, 4);
+        for (const node of targets) {
+          const endVal = parseFloat(node.dataset.countTarget);
+          const dec = parseInt(node.dataset.countDecimals || '0', 10);
+          const cur = (endVal * ease).toFixed(dec);
+          node.textContent = `${node.dataset.countPrefix}${cur}${node.dataset.countSuffix}`;
+        }
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      if (targets.length > 0) requestAnimationFrame(frame);
+    }
+
+    function parseDeck(mdText) {
+      const chunks = (mdText || '').replace(/\r\n/g, '\n').trim().split(/\n---\s*\n/).filter(Boolean);
+      return chunks.map((raw, index) => {
+        let body = raw;
+        let notes = '';
+        const nm = raw.match(/\nNotes:\s*\n([\s\S]*)$/i);
+        if (nm) {
+          notes = nm[1].trim();
+          body = raw.slice(0, nm.index).trim();
+        }
+        const lines = body.split('\n');
+        const meta = { layout: 'portfolio-4', globe: '121.3, 23.5, 2.2, 0.52, 0.50, 0.25, normal', eyebrow: '' };
+        let i = 0;
+        while (i < lines.length) {
+          const t = lines[i].trim();
+          if (!t) { i++; continue; }
+          const mm = t.match(/^([a-zA-Z0-9_-]+):\s*(.+)$/);
+          if (mm && ['layout', 'globe', 'eyebrow', 'speaker', 'affiliation', 'qr', 'contact'].includes(mm[1].toLowerCase())) {
+            meta[mm[1].toLowerCase()] = mm[2].trim();
+            i++;
+          } else break;
+        }
+        let title = '';
+        let subtitle = '';
+        const rest = [];
+        for (const line of lines.slice(i)) {
+          const t = line.trim();
+          if (!title && /^#\s+/.test(t)) { title = t.replace(/^#\s+/, ''); continue; }
+          if (title && !subtitle && rest.filter((x) => x.trim()).length === 0 && /^##\s+/.test(t)) {
+            subtitle = t.replace(/^##\s+/, '');
+            continue;
+          }
+          rest.push(line);
+        }
+        return { index, meta, title, subtitle, body: rest.join('\n').trim(), notes };
+      });
+    }
+
+    function getDirectives(md) {
+      const list = [];
+      for (const line of (md || '').split('\n')) {
+        const t = line.trim();
+        const m = t.match(/^[-*]\s+\[([a-zA-Z0-9_-]+):\s*(.+)\]$/);
+        if (m) list.push({ type: m[1].toLowerCase(), parts: m[2].split('|').map((s) => s.trim()) });
+      }
+      return list;
+    }
+
+    function getPlainBullets(md) {
+      return (md || '').split('\n')
+        .map((l) => l.trim())
+        .filter((l) => /^[-*]\s+/.test(l) && !/^[-*]\s+\[[a-zA-Z0-9_-]+:/.test(l))
+        .map((l) => l.replace(/^[-*]\s+/, '').trim());
+    }
+
+    function getQuote(md) {
+      return (md || '').split('\n')
+        .map((l) => l.trim())
+        .filter((l) => l.startsWith('>'))
+        .map((l) => l.replace(/^>\s?/, ''))
+        .join(' ')
+        .trim();
+    }
+
+    function buildSlideShell(slide, extraHeaderEl = null) {
+      const head = el('header', 'slide-top-header stagger-item');
+      head.style.setProperty('--stagger', '0');
+
+      const eyeRow = el('div', 'slide-eyebrow-row');
+      eyeRow.appendChild(el('span', 'slide-eyebrow', slide.meta.eyebrow || `SLIDE ${slide.index + 1}`));
+      if (extraHeaderEl) eyeRow.appendChild(extraHeaderEl);
+      head.appendChild(eyeRow);
+
+      const h2 = el('h2', 'slide-h2');
+      appendRichText(h2, slide.title);
+      head.appendChild(h2);
+
+      const hero = el('div', 'hero-visual-zone stagger-item');
+      hero.style.setProperty('--stagger', '1');
+
+      const quote = getQuote(slide.body);
+      let foot = null;
+      if (quote) {
+        foot = el('footer', 'bottom-narrative stagger-item');
+        foot.style.setProperty('--stagger', '2');
+        const span = el('span');
+        appendRichText(span, quote);
+        foot.appendChild(span);
+      }
+
+      return { head, hero, foot };
+    }
+
+    function renderSlide(slide, stage, globe) {
+      stage.replaceChildren();
+      const L = slide.meta.layout;
+
+      if (L === 'cover-globe') {
+        const wrap = el('div', 'cover-layout');
+        const topTag = el('div', 'cover-forum-tag stagger-item', slide.meta.eyebrow);
+        topTag.style.setProperty('--stagger', '0');
+
+        const center = el('div', 'cover-center-block stagger-item');
+        center.style.setProperty('--stagger', '1');
+        const h1 = el('h1', 'cover-h1');
+        if (slide.title.includes('|')) {
+          const [l1, l2] = slide.title.split('|').map((s) => s.trim());
+          appendRichText(h1, l1);
+          const span2 = el('span', 'cover-line2');
+          appendRichText(span2, l2);
+          h1.appendChild(span2);
+        } else {
+          appendRichText(h1, slide.title);
+        }
+        center.appendChild(h1);
+        if (slide.subtitle) center.appendChild(el('p', 'cover-en-sub', slide.subtitle));
+
+        const routes = el('div', 'cover-route-tags');
+        getPlainBullets(slide.body).forEach((b, idx) => {
+          const item = el('div', 'cover-route-item');
+          item.append(el('span', '', `0${idx + 1}`), document.createTextNode(b));
+          routes.appendChild(item);
+        });
+        center.appendChild(routes);
+
+        const bot = el('footer', 'cover-bottom-bar stagger-item');
+        bot.style.setProperty('--stagger', '2');
+        const spk = el('div', 'cover-speaker-info');
+        const badge = el('div', 'smsl-badge');
+        badge.append(el('span', '', 'NTU'), el('span', '', 'SMSLab'));
+        const txt = el('div');
+        txt.append(
+          el('div', 'cover-speaker-name', slide.meta.speaker || ''),
+          el('div', 'cover-speaker-affil', slide.meta.affiliation || '')
+        );
+        spk.append(badge, txt);
+
+        const qrU = el('div', 'qr-unit');
+        const qrM = el('div', 'qr-meta');
+        qrM.append(el('div', '', 'SMSLab'), el('div', '', 'smslab.esoe.ntu.edu.tw'));
+        const qrF = el('div', 'qr-frame');
+        qrF.appendChild(buildQrSvg());
+        qrU.append(qrM, qrF);
+
+        bot.append(spk, qrU);
+        wrap.append(topTag, center, bot);
+        stage.appendChild(wrap);
+        return;
+      }
+
+      if (L === 'gw-growth') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const dirs = getDirectives(slide.body);
+        const grid = el('div', 'growth-split');
+
+        const left = el('div', 'growth-left');
+        const vsRow = el('div', 'kpi-versus-row');
+        dirs.filter((d) => d.type === 'kpi').forEach((d, idx) => {
+          const c = el('div');
+          const num = makeCountableEl('div', 'giant-metric', d.parts[0]);
+          num.style.color = idx === 0 ? 'var(--coral)' : 'var(--jade)';
+          c.append(num, el('div', 'metric-label', d.parts[1]), el('div', 'metric-note', d.parts[2] || ''));
+          vsRow.appendChild(c);
+        });
+        left.appendChild(vsRow);
+
+        const call = dirs.find((d) => d.type === 'callout');
+        if (call) {
+          const box = el('div', 'callout-5x');
+          box.append(makeCountableEl('div', 'callout-5x-num', call.parts[0]), el('div', 'callout-5x-desc', call.parts[1]));
+          left.appendChild(box);
+        }
+
+        const right = el('div', 'step-bars-wrap');
+        const plot = el('div', 'step-bars-plot');
+        const axis = el('div', 'step-bars-axis');
+        dirs.filter((d) => d.type === 'bar').forEach((d) => {
+          const [lowS, highS, axTitle, valLbl, sub] = d.parts;
+          const low = parseFloat(lowS);
+          const high = parseFloat(highS);
+          const col = el('div', 'step-bar-col');
+          col.appendChild(makeCountableEl('div', 'step-bar-val', valLbl));
+
+          const pillar = el('div', 'step-bar-pillar');
+          if (high - low > 0.1) {
+            const cap = el('div', 'step-cap-hatch');
+            cap.style.height = `${Math.round(((high - low) / 30) * 310)}px`;
+            pillar.appendChild(cap);
+          }
+          const solid = el('div', 'step-body-solid');
+          solid.style.height = `${Math.max(30, Math.round((low / 30) * 310))}px`;
+          pillar.appendChild(solid);
+          col.appendChild(pillar);
+          plot.appendChild(col);
+
+          const ax = el('div');
+          ax.append(el('div', 'axis-main', axTitle), el('div', 'axis-sub', sub || ''));
+          axis.appendChild(ax);
+        });
+        right.append(plot, axis);
+        grid.append(left, right);
+        hero.appendChild(grid);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'portfolio-4') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const grid = el('div', 'portfolio-4-grid');
+        getDirectives(slide.body).filter((d) => d.type === 'card').forEach((d) => {
+          const [gw, title, desc, pct, trlText] = d.parts;
+          const col = el('div', 'portfolio-col');
+          const top = el('div');
+          top.append(makeCountableEl('div', 'portfolio-gw', gw), el('h3', 'portfolio-title', title), el('p', 'portfolio-desc', desc));
+
+          const barWrap = el('div', 'trl-bar-wrap');
+          const track = el('div', 'trl-bar-track');
+          const fill = el('div', 'trl-bar-fill');
+          fill.style.width = `${pct || 65}%`;
+          track.appendChild(fill);
+          barWrap.append(track, el('div', 'trl-bar-label', trlText));
+          col.append(top, barWrap);
+          grid.appendChild(col);
+        });
+        hero.appendChild(grid);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'asymmetry') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const dirs = getDirectives(slide.body);
+        const grid = el('div', 'asymmetry-grid');
+        const dual = el('div', 'dual-bars-stage');
+
+        const sL = dirs.find((d) => d.type === 'stack-left');
+        const sR = dirs.find((d) => d.type === 'stack-right');
+
+        if (sL) {
+          const pct = Number(sL.parts[0]) || 9;
+          const u = el('div', 'stacked-unit');
+          u.appendChild(el('div', 'stacked-head', sL.parts[1]));
+          const tw = el('div', 'stacked-tower');
+          const rest = el('div', 'tower-rest', `其他成本 ${100 - pct}%`);
+          rest.style.flex = String(100 - pct);
+          const cab = makeCountableEl('div', 'tower-teal-9', sL.parts[2]);
+          cab.style.flex = String(pct);
+          tw.append(rest, cab);
+          u.append(tw, el('div', 'stacked-foot', sL.parts[3]));
+          dual.appendChild(u);
+        }
+
+        const arr = el('div', 'asymmetry-arrow');
+        arr.append(el('div', '', 'RISK'), el('div', '', '━━▶'));
+        dual.appendChild(arr);
+
+        if (sR) {
+          const pct = Number(sR.parts[0]) || 78;
+          const u = el('div', 'stacked-unit');
+          u.appendChild(el('div', 'stacked-head', sR.parts[1]));
+          const tw = el('div', 'stacked-tower');
+          const rest = el('div', 'tower-rest', `其他理賠 ${100 - pct}%`);
+          rest.style.flex = String(100 - pct);
+          const cab = el('div', 'tower-coral-78');
+          cab.style.flex = String(pct);
+          cab.append(el('span', 'tower-coral-num', sR.parts[2]), el('span', 'tower-coral-sub', '海纜事故理賠'));
+          tw.append(rest, cab);
+          u.append(tw, el('div', 'stacked-foot', sR.parts[3]));
+          dual.appendChild(u);
+        }
+
+        const pills = el('div', 'hairline-pills-col');
+        dirs.filter((d) => d.type === 'pill').forEach((d) => {
+          const p = el('div', 'hairline-pill');
+          p.append(makeCountableEl('div', 'pill-big', d.parts[0]), el('div', 'pill-text', d.parts[1]));
+          pills.appendChild(p);
+        });
+
+        grid.append(dual, pills);
+        hero.appendChild(grid);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'incidents-2025') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const grid = el('div', 'trio-columns');
+        getDirectives(slide.body).forEach((d) => {
+          const col = el('div', 'trio-col');
+          if (d.type === 'col1') {
+            col.append(makeCountableEl('div', 'incident-num', d.parts[0]), el('h3', 'trio-title', d.parts[1]), el('p', 'trio-body', d.parts[2]));
+          } else if (d.type === 'col2') {
+            col.appendChild(makeCountableEl('div', 'incident-num', d.parts[0]));
+            const dots = el('div', 'dot-matrix-7');
+            for (let i = 0; i < 7; i++) dots.appendChild(el('span', `dot-7${i < 6 ? ' is-coral' : ''}`));
+            col.append(dots, el('h3', 'trio-title', d.parts[1]), el('p', 'trio-body', d.parts[2]));
+          } else if (d.type === 'col3') {
+            const tags = el('div', 'contrast-split-tags');
+            tags.append(el('div', 'contrast-jade', '● 離岸風電：0 災損（229萬瓩）'), el('div', 'contrast-coral', '▲ 浮式光電：結構解體'));
+            col.append(tags, el('h3', 'trio-title', d.parts[1]), el('p', 'trio-body', d.parts[2]));
+          }
+          grid.appendChild(col);
+        });
+        hero.appendChild(grid);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'dnv-lifecycle') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const row = el('div', 'dnv-5-row');
+        getDirectives(slide.body).filter((d) => d.type === 'step').forEach((d) => {
+          const [idx, zh, en, desc] = d.parts;
+          const col = el('div', 'dnv-col');
+          col.append(el('div', 'dnv-idx', idx), el('div', 'dnv-zh', zh), el('div', 'dnv-en', en), el('p', 'dnv-desc', desc));
+          row.appendChild(col);
+        });
+
+        const svg = svgNode('svg', { viewBox: '0 0 1400 90', class: 'dnv-loop-svg' });
+        svg.appendChild(svgNode('path', {
+          d: 'M 980,8 L 980,58 L 140,58 L 140,14',
+          fill: 'none', stroke: '#2dd4bf', 'stroke-width': '2.5', 'stroke-dasharray': '8 6'
+        }));
+        svg.appendChild(svgNode('polygon', { points: '140,4 132,18 148,18', fill: '#2dd4bf' }));
+        svg.appendChild(svgNode('rect', { x: 340, y: 36, width: 460, height: 40, fill: '#061618', stroke: '#2dd4bf' }));
+        const lbl = svgNode('text', { x: 570, y: 62, fill: '#f4f7f6', 'font-size': '21', 'font-weight': '700', 'text-anchor': 'middle' });
+        lbl.textContent = '04 O&M ──▶ 01 Design 監測與失效數據回饋閉環';
+        svg.appendChild(lbl);
+
+        hero.append(row, svg);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'dynamic-hotspots') {
+        let typhoonDrift = false;
+        const simToggle = el('button', 'orbital-pan-btn', '海況模擬：正常波浪 ⇄ 颱風斷纜 (~50 m)');
+        simToggle.type = 'button';
+
+        const { head, hero, foot } = buildSlideShell(slide, simToggle);
+        const split = el('div', 'hotspots-split');
+
+        // Live Coupled 60fps Hydrodynamic WEC + Lazy-Wave Dynamic Cable Simulation SVG
+        const svgBox = el('div', 'lazywave-svg-stage');
+        const svg = svgNode('svg', { viewBox: '0 0 680 440' });
+
+        // Gradient for water column
+        const defs = svgNode('defs');
+        const wGrad = svgNode('linearGradient', { id: 'lw-water-grad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+        wGrad.append(
+          svgNode('stop', { offset: '0%', 'stop-color': '#2dd4bf', 'stop-opacity': '0.16' }),
+          svgNode('stop', { offset: '100%', 'stop-color': '#061618', 'stop-opacity': '0.02' })
+        );
+        defs.appendChild(wGrad);
+        svg.appendChild(defs);
+
+        // Dynamic ocean water fill + surface wave line
+        const waterFill = svgNode('path', { fill: 'url(#lw-water-grad)' });
+        const waveLine = svgNode('path', { fill: 'none', stroke: '#2dd4bf', 'stroke-width': '2.4', 'stroke-linecap': 'round' });
+        svg.append(waterFill, waveLine);
+
+        // Subtle underwater current streaks inside water column
+        const subParticles = Array.from({ length: 14 }, (_, i) => {
+          const x = 35 + ((i * 49) % 610);
+          const y = 128 + ((i * 53) % 230);
+          const len = 16 + (i % 3) * 10;
+          const line = svgNode('line', {
+            x1: x, y1: y, x2: x + len, y2: y,
+            stroke: 'rgba(52, 211, 153, 0.25)', 'stroke-width': '1.4', 'stroke-linecap': 'round'
+          });
+          svg.appendChild(line);
+          return { el: line, x, y, len, speed: 0.45 + (i % 4) * 0.22 };
+        });
+
+        // Seabed stratum
+        svg.appendChild(svgNode('rect', { x: 20, y: 382, width: 640, height: 42, fill: 'rgba(148,171,168,0.08)' }));
+        svg.appendChild(svgNode('line', { x1: 20, y1: 382, x2: 660, y2: 382, stroke: 'rgba(244,247,246,0.45)', 'stroke-width': '2' }));
+
+        // Dynamic mooring line (normal catenary or snapped in typhoon mode)
+        const mooringPath = svgNode('path', {
+          fill: 'none', stroke: 'rgba(244,247,246,0.38)', 'stroke-dasharray': '6 6', 'stroke-width': '1.8'
+        });
+        svg.appendChild(mooringPath);
+
+        // ~50m drift vector indicator
+        const driftGroup = svgNode('g', { opacity: '0.85' });
+        const driftLine = svgNode('line', { x1: 204, y1: 54, x2: 306, y2: 54, stroke: '#f97316', 'stroke-width': '2.2', 'stroke-dasharray': '5 5' });
+        const driftArrow = svgNode('polygon', { points: '313,54 299,47 299,61', fill: '#f97316' });
+        const driftTxt = svgNode('text', { x: 206, y: 39, fill: '#f97316', 'font-size': '19', 'font-weight': '700' });
+        driftTxt.textContent = '斷纜瞬時漂移 ~50 m';
+        driftGroup.append(driftLine, driftArrow, driftTxt);
+        svg.appendChild(driftGroup);
+
+        // Coupled Lazy-Wave dynamic cable + glow + bend stiffener
+        const cableGlow = svgNode('path', { fill: 'none', stroke: 'rgba(45,212,191,0.28)', 'stroke-width': '10', 'stroke-linecap': 'round' });
+        const cablePath = svgNode('path', { fill: 'none', stroke: '#f4f7f6', 'stroke-width': '4.4', 'stroke-linecap': 'round' });
+        svg.append(cableGlow, cablePath);
+
+        // 4 Jade Buoyancy Modules attached dynamically along the arch
+        const buoyNodes = Array.from({ length: 4 }, () => {
+          const r = svgNode('rect', { x: -8, y: -6, width: 16, height: 12, rx: 3, fill: '#2dd4bf', stroke: '#061618', 'stroke-width': '1.2' });
+          svg.appendChild(r);
+          return r;
+        });
+
+        // Subsea Termination Joint
+        svg.appendChild(svgNode('rect', { x: 595, y: 371, width: 34, height: 22, fill: '#94aba8' }));
+
+        // 3-DOF Floating WEC / Offshore Platform Group
+        const wecGroup = svgNode('g');
+        // Submerged spar / damper plate + main floating buoy hull + WEC PTO column
+        wecGroup.append(
+          svgNode('rect', { x: -42, y: -16, width: 84, height: 30, rx: 4, fill: 'rgba(11,34,38,0.92)', stroke: '#f4f7f6', 'stroke-width': '2.2' }),
+          svgNode('rect', { x: -16, y: 14, width: 32, height: 16, fill: 'rgba(45,212,191,0.25)', stroke: '#2dd4bf', 'stroke-width': '1.6' }),
+          svgNode('line', { x1: 0, y1: -50, x2: 0, y2: -16, stroke: '#f4f7f6', 'stroke-width': '3.4' }),
+          svgNode('circle', { cx: 0, cy: -52, r: 4.5, fill: '#2dd4bf' })
+        );
+        const wecLbl = svgNode('text', { x: 0, y: 5, fill: '#f4f7f6', 'font-size': '14', 'font-weight': '800', 'text-anchor': 'middle' });
+        wecLbl.textContent = 'WEC / 浮台';
+        wecGroup.appendChild(wecLbl);
+        svg.appendChild(wecGroup);
+
+        // 4 Tracking Coral Hotspot Rings (01 Hang-off, 02 Buoyancy, 03 Touchdown, 04 Termination)
+        const hotspotDefs = [
+          { n: '01', l: 'Hang-off', dx: 22, dy: 6, anchor: 'start' },
+          { n: '02', l: 'Buoyancy', dx: 0, dy: -26, anchor: 'middle' },
+          { n: '03', l: 'Touchdown', dx: 0, dy: 34, anchor: 'middle' },
+          { n: '04', l: 'Termination', dx: 14, dy: -26, anchor: 'end' }
+        ];
+        const hotspotEls = hotspotDefs.map((h) => {
+          const g = svgNode('g');
+          const pulse = svgNode('circle', { cx: 0, cy: 0, r: 17, fill: 'rgba(249,115,22,0.45)', class: 'coral-pulse-ring' });
+          const core = svgNode('circle', { cx: 0, cy: 0, r: 12.5, fill: '#f97316' });
+          const nt = svgNode('text', { x: 0, y: 5, fill: '#061618', 'font-size': '14', 'font-weight': '800', 'text-anchor': 'middle' });
+          nt.textContent = h.n;
+          const lt = svgNode('text', { x: h.dx, y: h.dy, fill: '#f4f7f6', 'font-size': '18', 'font-weight': '700', 'text-anchor': h.anchor });
+          lt.textContent = h.l;
+          g.append(pulse, core, nt, lt);
+          svg.appendChild(g);
+          return g;
+        });
+
+        svgBox.appendChild(svg);
+
+        // Coupled Hydrodynamic Time-Domain Loop
+        let simT = 0;
+        let driftLerp = 0;
+        let simRaf = null;
+        let lastSimTs = 0;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        simToggle.addEventListener('click', () => {
+          typhoonDrift = !typhoonDrift;
+          simToggle.style.borderColor = typhoonDrift ? 'var(--coral)' : 'var(--jade)';
+          simToggle.style.color = typhoonDrift ? 'var(--coral)' : 'var(--jade)';
+          simToggle.textContent = typhoonDrift
+            ? '海況模擬：颱風斷纜漂移中（點擊復位）'
+            : '海況模擬：正常波浪 ⇄ 颱風斷纜 (~50 m)';
+          if (reducedMotion || globe.isPaused) updateWecSimulation(0);
+        });
+
+        function waveElev(x, t, stormBoost) {
+          const a1 = 10.5 * stormBoost;
+          const a2 = 4.2 * stormBoost;
+          return 84 + a1 * Math.sin(x * 0.021 - t * 1.95) + a2 * Math.sin(x * 0.038 - t * 2.75 + 0.8);
+        }
+
+        function waveSlope(x, t, stormBoost) {
+          const a1 = 10.5 * stormBoost;
+          const a2 = 4.2 * stormBoost;
+          return a1 * 0.021 * Math.cos(x * 0.021 - t * 1.95) + a2 * 0.038 * Math.cos(x * 0.038 - t * 2.75 + 0.8);
+        }
+
+        function cubicPoint(p0, c1, c2, p3, u) {
+          const m = 1 - u;
+          const x = m * m * m * p0[0] + 3 * m * m * u * c1[0] + 3 * m * u * u * c2[0] + u * u * u * p3[0];
+          const y = m * m * m * p0[1] + 3 * m * m * u * c1[1] + 3 * m * u * u * c2[1] + u * u * u * p3[1];
+          return [x, y];
+        }
+
+        function updateWecSimulation(dt) {
+          const targetDrift = typhoonDrift ? 1 : 0;
+          driftLerp += (targetDrift - driftLerp) * Math.min(1, (dt || 0.016) * 2.8);
+          const stormBoost = 1 + driftLerp * 0.65;
+          simT += dt * (1 + driftLerp * 0.35);
+
+          // 1. Update traveling ocean wave surface & translucent fill
+          let waveD = '';
+          for (let x = 20; x <= 660; x += 12) {
+            const y = waveElev(x, simT, stormBoost);
+            waveD += (x === 20 ? `M ${x},${y.toFixed(1)}` : ` L ${x},${y.toFixed(1)}`);
+          }
+          waveLine.setAttribute('d', waveD);
+          waterFill.setAttribute('d', `${waveD} L 660,382 L 20,382 Z`);
+
+          // 2. Drift subtle underwater current streaks
+          for (const sp of subParticles) {
+            sp.x += sp.speed * (1 + driftLerp * 0.9) * (dt * 60);
+            if (sp.x > 645) sp.x = 25;
+            sp.el.setAttribute('x1', sp.x.toFixed(1));
+            sp.el.setAttribute('x2', (sp.x + sp.len).toFixed(1));
+          }
+
+          // 3. Coupled 3-DOF WEC / Floating Platform Motion (Heave + Surge + Pitch)
+          const basePx = 148 + driftLerp * 92;
+          const surge = 11 * stormBoost * Math.cos(basePx * 0.021 - simT * 1.95);
+          const px = basePx + surge;
+          const py = waveElev(px, simT, stormBoost);
+          const pitchRad = Math.atan(waveSlope(px, simT, stormBoost)) * 0.95;
+          const pitchDeg = (pitchRad * 180) / Math.PI;
+          wecGroup.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${pitchDeg.toFixed(2)})`);
+
+          // Shift drift callout gently right during typhoon drift so WEC mast stays clear
+          driftGroup.setAttribute('transform', `translate(${(driftLerp * 92).toFixed(1)}, 0)`);
+
+          // 4. Mooring Line (catenary from seabed anchor to left fairlead, or snapped in typhoon mode)
+          const cosP = Math.cos(pitchRad);
+          const sinP = Math.sin(pitchRad);
+          const fairX = px + (-34 * cosP - 14 * sinP);
+          const fairY = py + (-34 * sinP + 14 * cosP);
+          if (driftLerp > 0.35) {
+            // Snapped mooring line recoil
+            mooringPath.setAttribute('d', `M 32,382 Q 68,366 104,352`);
+            mooringPath.setAttribute('stroke', 'rgba(249,115,22,0.75)');
+          } else {
+            const mx = (32 + fairX) * 0.5 - 12;
+            const my = (382 + fairY) * 0.5 + 34;
+            mooringPath.setAttribute('d', `M 32,382 Q ${mx.toFixed(1)},${my.toFixed(1)} ${fairX.toFixed(1)},${fairY.toFixed(1)}`);
+            mooringPath.setAttribute('stroke', 'rgba(244,247,246,0.38)');
+          }
+
+          // 5. Coupled Lazy-Wave Dynamic Subsea Cable Kinematics
+          // P0: Hang-off beneath pitching hull
+          const hangX = px + (14 * cosP - 28 * sinP);
+          const hangY = py + (14 * sinP + 28 * cosP);
+
+          // Phase-lagged sag bend & buoyant hog arch (flattens under typhoon drift tension!)
+          const sagOscY = 12 * stormBoost * Math.sin(simT * 1.95 - 0.75);
+          const sagOscX = 9 * stormBoost * Math.cos(simT * 1.95 - 0.75);
+          const sagX = 255 + sagOscX + driftLerp * 68;
+          const sagY = 318 + sagOscY - driftLerp * 58;
+
+          const archOscY = 8 * stormBoost * Math.sin(simT * 1.95 - 1.35);
+          const archOscX = 7 * stormBoost * Math.cos(simT * 1.95 - 1.35);
+          const archX = 392 + archOscX + driftLerp * 46;
+          const archY = 218 + archOscY + driftLerp * 48;
+
+          // Sliding Touchdown Point (TDP) along seabed
+          const tdpX = 512 + 12 * Math.sin(simT * 1.95 - 1.9) + driftLerp * 34;
+          const tdpY = 382;
+
+          // Assemble smooth two-arc Lazy-Wave + seabed static run
+          const c1 = [hangX + 10, hangY + 115 - driftLerp * 30];
+          const c2 = [sagX - 58, sagY];
+          const c3 = [sagX + 58, sagY];
+          const c4 = [archX - 52, archY];
+          const c5 = [archX + 56, archY];
+          const c6 = [tdpX - 52, tdpY];
+
+          const cableD =
+            `M ${hangX.toFixed(1)},${hangY.toFixed(1)} ` +
+            `C ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${sagX.toFixed(1)},${sagY.toFixed(1)} ` +
+            `C ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c4[0].toFixed(1)},${c4[1].toFixed(1)} ${archX.toFixed(1)},${archY.toFixed(1)} ` +
+            `C ${c5[0].toFixed(1)},${c5[1].toFixed(1)} ${c6[0].toFixed(1)},${c6[1].toFixed(1)} ${tdpX.toFixed(1)},${tdpY} ` +
+            `L 618,${tdpY}`;
+
+          cablePath.setAttribute('d', cableD);
+          cableGlow.setAttribute('d', cableD);
+          cablePath.setAttribute('stroke', driftLerp > 0.45 ? '#ffb088' : '#f4f7f6');
+          cableGlow.setAttribute('stroke', driftLerp > 0.45 ? 'rgba(249,115,22,0.42)' : 'rgba(45,212,191,0.28)');
+
+          // Position 4 Jade Buoyancy Modules right along the live hog-bend curve
+          const archUs = [
+            { seg: 1, u: 0.72 },
+            { seg: 1, u: 0.90 },
+            { seg: 2, u: 0.08 },
+            { seg: 2, u: 0.25 }
+          ];
+          archUs.forEach((spec, i) => {
+            const pA = spec.seg === 1
+              ? cubicPoint([sagX, sagY], c3, c4, [archX, archY], spec.u)
+              : cubicPoint([archX, archY], c5, c6, [tdpX, tdpY], spec.u);
+            const pB = spec.seg === 1
+              ? cubicPoint([sagX, sagY], c3, c4, [archX, archY], Math.min(1, spec.u + 0.03))
+              : cubicPoint([archX, archY], c5, c6, [tdpX, tdpY], Math.min(1, spec.u + 0.03));
+            const ang = (Math.atan2(pB[1] - pA[1], pB[0] - pA[0]) * 180) / Math.PI;
+            buoyNodes[i].setAttribute('transform', `translate(${pA[0].toFixed(1)}, ${pA[1].toFixed(1)}) rotate(${ang.toFixed(1)})`);
+          });
+
+          // Track all 4 pulsing coral fatigue hotspot badges onto their moving cable points
+          const hsCoords = [
+            [hangX + 2, hangY + 12],
+            [archX, archY],
+            [tdpX, tdpY],
+            [612, 382]
+          ];
+          hotspotEls.forEach((g, idx) => {
+            g.setAttribute('transform', `translate(${hsCoords[idx][0].toFixed(1)}, ${hsCoords[idx][1].toFixed(1)})`);
+          });
+        }
+
+        function simLoop(ts) {
+          if (!svg.isConnected) return; // Auto-cleanup when navigating away
+          const dt = lastSimTs ? Math.min((ts - lastSimTs) / 1000, 0.05) : 0.016;
+          lastSimTs = ts;
+          if (!globe.isPaused) {
+            updateWecSimulation(dt);
+          }
+          simRaf = requestAnimationFrame(simLoop);
+        }
+
+        updateWecSimulation(0.016);
+        if (!reducedMotion) {
+          simRaf = requestAnimationFrame(simLoop);
+        }
+
+        const right = el('div', 'hotspots-list');
+        const dirs = getDirectives(slide.body);
+        dirs.filter((d) => d.type === 'spot').forEach((d) => {
+          const row = el('div', 'hotspot-row');
+          row.appendChild(el('div', 'hotspot-num', d.parts[0]));
+          const b = el('div');
+          b.append(el('div', 'hotspot-title', d.parts[1]), el('div', 'hotspot-sub', d.parts[2]));
+          row.appendChild(b);
+          right.appendChild(row);
+        });
+
+        const drift = dirs.find((d) => d.type === 'drift');
+        if (drift) {
+          const db = el('div', 'drift-50m-banner');
+          db.append(makeCountableEl('div', 'drift-50m-num', drift.parts[0]), el('div', 'drift-50m-txt', drift.parts[1]));
+          right.appendChild(db);
+        }
+
+        split.append(svgBox, right);
+        hero.appendChild(split);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'blindspot-bar') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const wrap = el('div', 'blindspot-wrap');
+        const dirs = getDirectives(slide.body);
+        const sp = dirs.find((d) => d.type === 'split');
+        if (sp) {
+          const bar = el('div', 'sweep-split-bar');
+          const b30 = el('div', 'bar-30-jade');
+          b30.append(makeCountableEl('span', 'bar-big-num hl-jade', `≈${sp.parts[0]}%`), el('span', 'bar-big-lbl', sp.parts[1]));
+          const b70 = el('div', 'bar-70-coral');
+          b70.append(makeCountableEl('span', 'bar-big-num', `≈${sp.parts[2]}%`), el('span', 'bar-big-lbl', sp.parts[3]));
+          bar.append(b30, b70);
+          wrap.appendChild(bar);
+        }
+
+        const cols = el('div', 'blindspot-2col');
+        const leftD = dirs.find((d) => d.type === 'left');
+        const rightD = dirs.find((d) => d.type === 'right');
+        if (leftD) {
+          const p1 = el('div', 'blindspot-pane');
+          p1.append(el('h3', '', leftD.parts[0]), el('p', '', leftD.parts[1]));
+          cols.appendChild(p1);
+        }
+        if (rightD) {
+          const p2 = el('div', 'blindspot-pane is-coral');
+          p2.append(el('h3', 'hl-coral', rightD.parts[0]), el('p', '', rightD.parts[1]));
+          cols.appendChild(p2);
+        }
+        wrap.appendChild(cols);
+        hero.appendChild(wrap);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'env-compare') {
+        let showingNorthSea = false;
+        const panBtn = el('button', 'orbital-pan-btn', '地球視角切換：北海 3°E ⇄ 臺灣海峽 120°E');
+        panBtn.type = 'button';
+        panBtn.addEventListener('click', () => {
+          showingNorthSea = !showingNorthSea;
+          globe.setTarget(
+            showingNorthSea
+              ? '3.5, 55.5, 2.75, 0.52, 0.50, 0.36, normal'
+              : '120.4, 23.8, 4.65, 0.52, 0.50, 0.34, monsoon'
+          );
+        });
+
+        const { head, hero, foot } = buildSlideShell(slide, panBtn);
+        const lines = slide.body.split('\n').map((l) => l.trim()).filter((l) => l.startsWith('|'));
+        if (lines.length >= 3) {
+          const splitRow = (r) => r.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+          const headers = splitRow(lines[0]);
+          const rows = lines.slice(2).map(splitRow);
+
+          const tbl = el('table', 'compare-ledger');
+          const thead = el('thead');
+          const trh = el('tr');
+          headers.forEach((h) => trh.appendChild(el('th', '', h)));
+          thead.appendChild(trh);
+
+          const tbody = el('tbody');
+          rows.forEach((r) => {
+            const tr = el('tr');
+            r.forEach((cell) => {
+              const td = el('td');
+              if (cell.startsWith('[risk]')) {
+                td.appendChild(el('span', 'badge-risk', `▲ ${cell.replace('[risk]', '').trim()}`));
+              } else if (cell.startsWith('[ok]')) {
+                td.appendChild(el('span', 'badge-ok', cell.replace('[ok]', '').trim()));
+              } else {
+                appendRichText(td, cell);
+              }
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          tbl.append(thead, tbody);
+          hero.appendChild(tbl);
+        }
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'weather-overlap') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const dirs = getDirectives(slide.body);
+        const stack = el('div', 'weather-stack');
+
+        const calD = dirs.find((d) => d.type === 'calendar');
+        const calBox = el('div');
+        const calHead = el('div', 'cal-header');
+        calHead.append(
+          el('span', 'hl-jade', `■ ${calD ? calD.parts[1] : '4–10 月可作業季'}`),
+          el('span', '', `□ ${calD ? calD.parts[2] : '11–3 月東北季風受限'}`)
+        );
+        const cal12 = el('div', 'cal-12');
+        [['JAN','1月'],['FEB','2月'],['MAR','3月'],['APR','4月'],['MAY','5月'],['JUN','6月'],['JUL','7月'],['AUG','8月'],['SEP','9月'],['OCT','10月'],['NOV','11月'],['DEC','12月']]
+          .forEach(([en, zh], i) => {
+            const ok = i + 1 >= 4 && i + 1 <= 10;
+            const cell = el('div', `cal-m${ok ? ' is-jade' : ''}`);
+            cell.append(el('span', 'cal-m-en', en), el('span', '', zh));
+            cal12.appendChild(cell);
+          });
+        calBox.append(calHead, cal12);
+        stack.appendChild(calBox);
+
+        const rowsBox = el('div', 'wave-overlap-rows');
+        dirs.filter((d) => d.type === 'wave-bar').forEach((d) => {
+          const [minS, maxS, lbl, valTxt, mode] = d.parts;
+          const minV = parseFloat(minS);
+          const maxV = parseFloat(maxS);
+          const r = el('div', 'wave-row');
+          r.appendChild(el('div', 'wave-lbl', lbl));
+
+          const track = el('div', 'wave-axis-track');
+          track.appendChild(el('div', 'wave-limit-zone'));
+          const bar = el('div', `wave-span-bar mode-${mode || 'jade'}`);
+          bar.style.left = `${(minV / 3.0) * 100}%`;
+          bar.style.width = `${((maxV - minV) / 3.0) * 100}%`;
+          track.appendChild(bar);
+
+          r.append(track, el('div', `wave-val${mode === 'coral' ? ' hl-coral' : ''}`, valTxt));
+          rowsBox.appendChild(r);
+        });
+
+        const ticksRow = el('div', 'wave-ticks');
+        ticksRow.appendChild(el('div', '', '有效波高 Hs (m)'));
+        const tInner = el('div', 'wave-ticks-inner');
+        ['0.0m', '0.5m', '1.0m', '1.5m', '2.0m', '2.5m 上限', '3.0m'].forEach((t) => tInner.appendChild(el('span', '', t)));
+        ticksRow.append(tInner, el('div', 'hl-coral', '▲ >2.5m 無法作業區'));
+        rowsBox.appendChild(ticksRow);
+
+        stack.appendChild(rowsBox);
+        hero.appendChild(stack);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'mobile-seabed') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const grid = el('div', 'trio-columns');
+        getDirectives(slide.body).filter((d) => d.type === 'seabed').forEach((d) => {
+          const [kind, kpi, title, desc] = d.parts;
+          const col = el('div', 'trio-col');
+          col.appendChild(makeCountableEl('div', 'incident-num', kpi));
+
+          const svgBox = el('div', 'seabed-svg-box');
+          svgBox.appendChild(buildSeabedSvg(kind));
+          col.append(svgBox, el('h3', 'trio-title', title), el('p', 'trio-body', desc));
+          grid.appendChild(col);
+        });
+        hero.appendChild(grid);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'domestic-readiness') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const stack = el('div', 'readiness-stack');
+        const dirs = getDirectives(slide.body);
+
+        const kRow = el('div', 'kpi-4-row');
+        dirs.filter((d) => d.type === 'kpi').forEach((d) => {
+          const c = el('div', 'kpi-4-cell');
+          c.append(makeCountableEl('div', 'kpi-4-big', d.parts[0]), el('div', 'kpi-4-title', d.parts[1]), el('div', 'kpi-4-sub', d.parts[2] || ''));
+          kRow.appendChild(c);
+        });
+
+        const cRow = el('div', 'chain-4-row');
+        dirs.filter((d) => d.type === 'chain').forEach((d, idx) => {
+          const c = el('div', 'chain-col');
+          c.append(el('h3', '', `0${idx + 1} · ${d.parts[0]}`), el('p', '', d.parts[1]));
+          cRow.appendChild(c);
+        });
+
+        stack.append(kRow, cRow);
+        hero.appendChild(stack);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'readiness-gaps') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const dirs = getDirectives(slide.body);
+        const grid = el('div', 'gaps-2col');
+
+        const left = el('div', 'tier-list');
+        dirs.filter((d) => d.type === 'tier').forEach((d) => {
+          const [color, title, items] = d.parts;
+          const item = el('div', 'tier-item');
+          const th = el('div', 'tier-head');
+          th.append(el('span', `tier-dot dot-${color}`), el('span', color === 'coral' ? 'hl-coral' : '', title));
+          item.append(th, el('div', 'tier-body', items));
+          left.appendChild(item);
+        });
+
+        const right = el('div', 'alerts-right');
+        dirs.filter((d) => d.type === 'alert1' || d.type === 'alert2').forEach((d) => {
+          const box = el('div', 'coral-callout');
+          box.append(el('h3', '', `▲ ${d.parts[0]}`), el('p', '', d.parts[1]));
+          right.appendChild(box);
+        });
+
+        grid.append(left, right);
+        hero.appendChild(grid);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'opportunities-3') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const grid = el('div', 'trio-columns');
+        getDirectives(slide.body).filter((d) => d.type === 'opp').forEach((d, idx) => {
+          const [en, zh, desc] = d.parts;
+          const col = el('div', 'trio-col');
+          col.append(el('div', 'opp-en', `0${idx + 1} // ${en}`), el('h3', 'trio-title', zh), el('p', 'trio-body', desc));
+          grid.appendChild(col);
+        });
+        hero.appendChild(grid);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'take-home') {
+        const { head, hero } = buildSlideShell(slide);
+        const dirs = getDirectives(slide.body);
+        const layout = el('div', 'takehome-layout');
+
+        const cb = el('div', 'callback-4');
+        dirs.filter((d) => d.type === 'anchor').forEach((d) => {
+          const [tone, num, lbl, sub] = d.parts;
+          const c = el('div', 'kpi-4-cell');
+          const nEl = makeCountableEl('div', `callback-num ${tone === 'jade' ? 'hl-jade' : 'hl-coral'}`, num);
+          c.append(nEl, el('div', 'kpi-4-title', lbl));
+          if (sub) c.appendChild(el('div', 'kpi-4-sub', sub));
+          cb.appendChild(c);
+        });
+
+        const lines = el('div', 'takehome-lines');
+        dirs.filter((d) => d.type === 'line').forEach((d) => {
+          const item = el('div');
+          item.append(el('div', 'th-line-title', d.parts[0]), el('p', 'th-line-desc', d.parts[1]));
+          lines.appendChild(item);
+        });
+
+        const foot = el('footer', 'takehome-footer');
+        const info = el('div');
+        info.append(
+          el('div', 'cover-speaker-name', slide.meta.speaker || ''),
+          el('div', 'cover-speaker-affil', `${slide.meta.affiliation || ''} ｜ ${slide.meta.contact || ''}`)
+        );
+        const qrF = el('div', 'qr-frame');
+        qrF.appendChild(buildQrSvg());
+        foot.append(info, qrF);
+
+        layout.append(cb, lines, foot);
+        hero.appendChild(layout);
+        stage.append(head, hero);
+      }
+    }
+
+    function buildSeabedSvg(kind) {
+      const svg = svgNode('svg', { viewBox: '0 0 380 160' });
+      if (kind === 'liquefaction') {
+        svg.appendChild(svgNode('rect', { x: 0, y: 46, width: 380, height: 96, fill: 'rgba(249,115,22,0.13)' }));
+        svg.appendChild(svgNode('line', { x1: 0, y1: 46, x2: 380, y2: 46, stroke: '#f97316', 'stroke-width': '2' }));
+        svg.appendChild(svgNode('path', { d: 'M 24,116 Q 52,98 80,116 T 136,116 T 192,116', fill: 'none', stroke: '#f97316', 'stroke-width': '2.4' }));
+        svg.appendChild(svgNode('circle', { cx: 245, cy: 84, r: 10, fill: '#f4f7f6' }));
+        svg.appendChild(svgNode('line', { x1: 245, y1: 56, x2: 245, y2: 114, stroke: '#f97316', 'stroke-width': '2', 'stroke-dasharray': '4 4' }));
+        const t = svgNode('text', { x: 266, y: 90, fill: '#f4f7f6', 'font-size': '18', 'font-weight': '700' });
+        t.textContent = '>10 m 液化層';
+        svg.appendChild(t);
+      } else if (kind === 'scour') {
+        svg.appendChild(svgNode('path', { d: 'M 0,60 L 110,60 Q 190,136 270,60 L 380,60 L 380,155 L 0,155 Z', fill: 'rgba(148,171,168,0.14)' }));
+        svg.appendChild(svgNode('path', { d: 'M 0,60 L 110,60 Q 190,136 270,60 L 380,60', fill: 'none', stroke: '#f97316', 'stroke-width': '2.5' }));
+        svg.appendChild(svgNode('rect', { x: 173, y: 14, width: 34, height: 132, fill: '#f4f7f6' }));
+        const t = svgNode('text', { x: 222, y: 106, fill: '#f97316', 'font-size': '18', 'font-weight': '700' });
+        t.textContent = '淘刷 1.3 m';
+        svg.appendChild(t);
+      } else {
+        svg.appendChild(svgNode('path', { d: 'M 0,66 Q 60,34 115,76 Q 190,136 265,76 Q 320,34 380,66 L 380,155 L 0,155 Z', fill: 'rgba(45,212,191,0.13)' }));
+        svg.appendChild(svgNode('path', { d: 'M 0,66 Q 60,34 115,76 Q 190,136 265,76 Q 320,34 380,66', fill: 'none', stroke: '#94aba8', 'stroke-width': '2' }));
+        svg.appendChild(svgNode('line', { x1: 18, y1: 76, x2: 362, y2: 76, stroke: '#f97316', 'stroke-width': '4.5', class: 'viv-cable' }));
+        const t = svgNode('text', { x: 190, y: 108, fill: '#f97316', 'font-size': '18', 'font-weight': '700', 'text-anchor': 'middle' });
+        t.textContent = 'Free Span 懸空裸露';
+        svg.appendChild(t);
+      }
+      return svg;
+    }
+
+    /* ==========================================================================
+       PART C: Presentation Controller (16:9 Scaling, Hash #/1..#/15, Controls)
+       ========================================================================== */
+    class WindGlobeDeckController {
+      constructor() {
+        this.stage = document.getElementById('slide-stage');
+        this.globe = new WindGlobeEngine(document.getElementById('orbital-globe'));
+        this.counterEl = document.getElementById('hud-counter');
+        this.progressEl = document.getElementById('progress-fill');
+        this.notesDrawer = document.getElementById('notes-drawer');
+        this.notesBody = document.getElementById('notes-body');
+        this.gridDialog = document.getElementById('grid-dialog');
+        this.gridTiles = document.getElementById('grid-tiles');
+        this.editDialog = document.getElementById('edit-dialog');
+        this.mdTextarea = document.getElementById('md-textarea');
+        this.btnPrev = document.getElementById('btn-prev');
+        this.btnNext = document.getElementById('btn-next');
+        this.btnPause = document.getElementById('btn-pause');
+
+        this.rawMd = '';
+        this.slides = [];
+        this.idx = 0;
+
+        this.fitStage = this.fitStage.bind(this);
+        window.addEventListener('resize', this.fitStage, { passive: true });
+        this.fitStage();
+        this.updatePauseLabel();
+        this.bindEvents();
+      }
+
+      async init() {
+        let md = document.getElementById('deck-markdown').textContent.trim();
+        try {
+          const res = await fetch(`./slides.md?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const fetched = await res.text();
+            if (fetched.trim().length > 0) md = fetched.trim();
+          }
+        } catch {
+          // Offline / file:// self-contained fallback
+        }
+        this.loadMarkdown(md);
+        const h = this.parseHash();
+        if (h !== null) this.goTo(h, true);
+      }
+
+      fitStage() {
+        const scale = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+        this.stage.style.transform = `scale(${scale})`;
+      }
+
+      loadMarkdown(md) {
+        const parsed = parseDeck(md);
+        if (!parsed.length) return;
+        this.rawMd = md;
+        this.slides = parsed;
+        this.idx = Math.min(this.idx, this.slides.length - 1);
+        this.showCurrent();
+      }
+
+      parseHash() {
+        const m = window.location.hash.match(/^#\/?(\d+)$/) || window.location.hash.match(/^#slide-(\d+)$/);
+        if (!m) return null;
+        const n = parseInt(m[1], 10) - 1;
+        return n >= 0 && n < this.slides.length ? n : null;
+      }
+
+      goTo(target, force = false) {
+        if (!force && (target < 0 || target >= this.slides.length || target === this.idx)) return;
+        this.idx = Math.max(0, Math.min(this.slides.length - 1, target));
+        this.showCurrent();
+      }
+
+      showCurrent() {
+        const slide = this.slides[this.idx];
+        if (!slide) return;
+
+        renderSlide(slide, this.stage, this.globe);
+        animateSlideCounters(this.stage);
+        this.globe.setTarget(slide.meta.globe);
+
+        const tot = this.slides.length;
+        this.counterEl.textContent = `${String(this.idx + 1).padStart(2, '0')} / ${String(tot).padStart(2, '0')}`;
+        this.progressEl.style.width = `${((this.idx + 1) / tot) * 100}%`;
+        this.btnPrev.disabled = this.idx === 0;
+        this.btnNext.disabled = this.idx === tot - 1;
+        this.notesBody.textContent = slide.notes || '本頁無備忘稿。';
+
+        history.replaceState(null, '', `#/${this.idx + 1}`);
+      }
+
+      toggleNotes() {
+        this.notesDrawer.classList.toggle('is-open');
+      }
+
+      openGrid() {
+        this.gridTiles.replaceChildren();
+        this.slides.forEach((s, i) => {
+          const btn = el('button', `grid-tile${i === this.idx ? ' is-active' : ''}`);
+          btn.type = 'button';
+          const num = el('div', 'slide-eyebrow', `${String(i + 1).padStart(2, '0')} · ${s.meta.layout}`);
+          const t = el('div', '', s.title.replace(/==|!!/g, ''));
+          t.style.fontSize = '17px';
+          t.style.fontWeight = '700';
+          t.style.marginTop = '6px';
+          btn.append(num, t);
+          btn.addEventListener('click', () => {
+            this.gridDialog.close();
+            this.goTo(i);
+          });
+          this.gridTiles.appendChild(btn);
+        });
+        this.gridDialog.showModal();
+      }
+
+      openEditor() {
+        this.mdTextarea.value = this.rawMd;
+        this.editDialog.showModal();
+      }
+
+      updatePauseLabel() {
+        this.btnPause.textContent = this.globe.isPaused ? 'Play Globe' : 'Pause Globe';
+      }
+
+      bindEvents() {
+        this.btnPrev.addEventListener('click', () => this.goTo(this.idx - 1));
+        this.btnNext.addEventListener('click', () => this.goTo(this.idx + 1));
+        document.getElementById('btn-notes').addEventListener('click', () => this.toggleNotes());
+        document.getElementById('btn-close-notes').addEventListener('click', () => this.notesDrawer.classList.remove('is-open'));
+        document.getElementById('btn-grid').addEventListener('click', () => this.openGrid());
+        document.getElementById('btn-edit').addEventListener('click', () => this.openEditor());
+        this.btnPause.addEventListener('click', () => {
+          this.globe.togglePause();
+          this.updatePauseLabel();
+        });
+        document.getElementById('btn-full').addEventListener('click', () => {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        });
+
+        document.getElementById('btn-apply-md').addEventListener('click', () => {
+          this.loadMarkdown(this.mdTextarea.value);
+          this.editDialog.close();
+        });
+        document.getElementById('btn-download-md').addEventListener('click', () => {
+          const blob = new Blob([this.mdTextarea.value], { type: 'text/markdown;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = el('a');
+          a.href = url;
+          a.download = 'slides.md';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        window.addEventListener('hashchange', () => {
+          const h = this.parseHash();
+          if (h !== null && h !== this.idx) this.goTo(h);
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (this.gridDialog.open || this.editDialog.open) return;
+          if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
+          switch (e.key) {
+            case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+              e.preventDefault(); this.goTo(this.idx + 1); break;
+            case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+              e.preventDefault(); this.goTo(this.idx - 1); break;
+            case 'Home': e.preventDefault(); this.goTo(0); break;
+            case 'End': e.preventDefault(); this.goTo(this.slides.length - 1); break;
+            case 'n': case 'N': case 's': case 'S':
+              e.preventDefault(); this.toggleNotes(); break;
+            case 'g': case 'G':
+              e.preventDefault(); this.openGrid(); break;
+            case 'e': case 'E':
+              e.preventDefault(); this.openEditor(); break;
+            case 'p': case 'P':
+              e.preventDefault(); this.globe.togglePause(); this.updatePauseLabel(); break;
+            case 'f': case 'F':
+              e.preventDefault();
+              if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+              else document.exitFullscreen?.();
+              break;
+          }
+        });
+
+        let tx = null;
+        window.addEventListener('touchstart', (e) => { if (e.touches.length === 1) tx = e.touches[0].clientX; }, { passive: true });
+        window.addEventListener('touchend', (e) => {
+          if (tx === null) return;
+          const dx = e.changedTouches[0].clientX - tx;
+          tx = null;
+          if (Math.abs(dx) > 55) this.goTo(this.idx + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+    }
+
+    new WindGlobeDeckController().init();
+  </script>
+</body>
+
+</html>

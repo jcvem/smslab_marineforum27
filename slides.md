@@ -1,13 +1,13 @@
 layout: cover-globe
-globe: 120.7, 23.65, 4.15, 0.72, 0.50, 0.92, normal
+theme: deep
+veil: band
+globe: 120.7, 23.65, 4.25, 0.72, 0.50, 0.94, normal
 eyebrow: 2027 第二屆臺灣海事工程影響力論壇 ｜ 2027.01.06
-speaker: 楊舜涵 Hedy Shun-Han Yang 副教授
+speaker: 楊順涵 Hedy Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系｜船舶與海洋結構實驗室（SMSLab）
 qr: <https://smslab.esoe.ntu.edu.tw>
 
-
 # 新興海洋能源開發 | ==關鍵工程挑戰與海事契機==
-
 ## Emerging Ocean Energy Development: Key Engineering Challenges & Maritime Opportunities
 
 - 獨立電網與 5× 離岸擴張
@@ -21,27 +21,31 @@ Notes:
 ---
 
 layout: gw-growth
-globe: 120.6, 23.70, 4.60, 0.56, 0.50, 0.34, normal
+theme: sea
+veil: left
+globe: 120.6, 23.70, 4.60, 0.64, 0.50, 0.42, normal
 eyebrow: 01 · ISLAND GRID & 5X EXPANSION
 
 # 向海要電：2039 離岸風電目標==成長五倍==
 
-- [kpi: 13.1% | 臺灣再生能源佔比 | 現況顯著低於全球均值]
+- [kpi: 13.1% | 臺灣再生能源佔比 | 現況明顯低於全球平均]
 - [kpi: >30% | 全球平均再生能源佔比 | 亟需高容量海洋電力追趕]
 - [callout: 5× | 2026 → 2039 裝置容量倍增（4.9 GW → 27.9 GW）]
 - [bar: 4.9 | 4.9 | 2026 年中已建置 | 4.9 GW | 累計 508 支風機]
 - [bar: 18.3 | 19.9 | 2035 階段目標 | 18.3–19.9 GW | 邁向深水與浮式示範]
 - [bar: 24.7 | 27.9 | 2039 政策目標 | 24.7–27.9 GW | 獨立海島電網主力]
 
-> 獨立海島電網缺乏跨國調度且陸域空間趨於飽和，深水海洋能源是臺灣淨零轉型必然路徑。
+> 獨立海島電網缺乏跨國調度且陸域空間趨於飽和，深水海洋能源是臺灣淨零轉型的必然路徑。
 
 Notes:
-臺灣是獨立海島電網，缺乏跨國電網調度彈性，在陸域開發空間飽和下，向深水要電是必然路徑。2026 年中已安裝 4.9 GW（508 支風機），2039 年政策目標達 24.7–27.9 GW，未來十多年仍有超過 5 倍成長空間。
+臺灣是獨立海島電網，缺乏跨國電網調度彈性，在陸域開發空間趨於飽和下，向深水要電是必然路徑。2026 年中已安裝 4.9 GW（508 支風機），2039 年政策目標達 24.7–27.9 GW，未來十多年仍有超過五倍的成長空間。
 
 ---
 
 layout: portfolio-4
-globe: 121.1, 23.60, 4.85, 0.52, 0.50, 0.30, kuroshio
+theme: deep
+veil: horizon
+globe: 121.1, 23.60, 4.85, 0.52, 0.44, 0.36, kuroshio
 eyebrow: 02 · TAIWAN OCEAN ENERGY PORTFOLIO
 
 # 多元海洋能佈局：從離岸風電到==黑潮與波浪==
@@ -59,8 +63,11 @@ Notes:
 ---
 
 layout: asymmetry
-globe: 120.2, 23.95, 5.20, 0.50, 0.52, 0.18, normal
+theme: chart
+veil: none
+globe: 120.2, 23.95, 5.20, 0.50, 0.52, 0.24, normal
 eyebrow: 03 · SUBSEA CABLE RISK ASYMMETRY
+
 
 # 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠
 
@@ -70,7 +77,7 @@ eyebrow: 03 · SUBSEA CABLE RISK ASYMMETRY
 - [pill: €0.7–1.5M | 單段定位與更換直接修繕費]
 - [pill: 4 大要件 | 專用船・接續技師・備品・氣候窗口]
 
-> 每次海纜搶修皆須同時湊齊船機、認證技師、備品與穩定海況，缺一即陷入漫長停機。
+> 每次海纜搶修皆須同時湊齊船機、認證技師、備品與穩定氣候窗口，缺一即陷入漫長停機。
 
 Notes:
 海底電纜僅佔風場建置成本約 9%，卻佔全球離岸風電保險理賠總額高達 75–80%！英國輸出海纜單次故障平均停機 62 天（陣列電纜約 38 天），單一區段直接修繕需 70–150 萬歐元，且須同時湊齊專用船、接續技師、備品與氣候窗口。
@@ -78,8 +85,11 @@ Notes:
 ---
 
 layout: incidents-2025
-globe: 120.3, 23.65, 5.10, 0.54, 0.50, 0.32, monsoon
+theme: deep
+veil: horizon
+globe: 120.3, 23.65, 5.10, 0.54, 0.45, 0.36, monsoon
 eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
+
 
 # 不是歐洲故事：2025 臺灣海域的!!真實代價
 
@@ -90,12 +100,14 @@ eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
 > 大自然極端颱風與高密度近岸人為活動雙重驗收，證明臺灣海域工程容錯率極低。
 
 Notes:
-2025 年臺灣海域接連敲響警鐘：大彰化 2b 輸出海纜受損造成沃旭約 3 億丹麥克朗獲利衝擊；MODA 統計 24 海浬內 7 起海纜故障有 6 起（85.7%）為船錨與漁撈人為破壞；丹娜絲颱風中佳冬浮式光電解體，而通過嚴格驗證的離岸風電零災損並創 229 萬瓩出力高峰。
+2025 年臺灣海域接連敲響警鐘：大彰化 2b 輸出海纜受損造成沃旭約 3 億丹麥克朗獲利衝擊；數發部統計 24 海浬內 7 起海纜故障有 6 起（85.7%）為船錨與漁撈人為破壞；丹娜絲颱風中佳冬浮式光電解體，而通過嚴格驗證的離岸風電零災損並創 229 萬瓩發電高峰。
 
 ---
 
 layout: dnv-lifecycle
-globe: 120.5, 23.80, 3.85, 0.50, 0.54, 0.20, normal
+theme: sea
+veil: topshade
+globe: 120.5, 23.80, 3.85, 0.50, 0.52, 0.24, normal
 eyebrow: 05 · DNVGL-ST-0359 LIFECYCLE FRAMEWORK
 
 # 海纜全生命週期管理與==資料回饋循環==
@@ -106,16 +118,19 @@ eyebrow: 05 · DNVGL-ST-0359 LIFECYCLE FRAMEWORK
 - [step: 04 | 運維與監測 | O&M | 光纖即時監測、海床埋深調查、緊急搶修規劃]
 - [step: 05 | 除役管理 | Decommissioning | 安全移除或原地管理、海床生態與高價金屬回收]
 
-> 關鍵回饋循環：將 04 運維與監測累積之在地海床與失效資料，持續回饋修正 01 前端設計標準。
+> 關鍵回饋循環：將 04 運維與監測累積的在地海床與失效資料，持續回饋修正 01 前端設計標準。
 
 Notes:
-依據 DNVGL-ST-0359 全生命週期五階段框架（設計路由、製造測試、安裝試運轉、運維監測、除役），臺灣最迫切需要建立從第 4 階段 O&M 實測與失效資料回饋至第 1 階段 Design 的回饋循環機制。
+依據 DNVGL-ST-0359 全生命週期五階段框架（設計路由、製造測試、安裝試運轉、運維監測、除役），臺灣最迫切需要建立從第 4 階段 O&M 實測與失效資料回饋至第 1 階段 Design 的循環機制。
 
 ---
 
 layout: dynamic-hotspots
-globe: 121.6, 23.35, 5.10, 0.72, 0.50, 0.18, slow
+theme: deep
+veil: rightshade
+globe: 121.6, 23.35, 5.10, 0.72, 0.50, 0.22, slow
 eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
+
 
 # 邁向浮式與洋流能：動態海纜!!四大疲勞熱點
 
@@ -133,7 +148,9 @@ Notes:
 ---
 
 layout: blindspot-bar
-globe: 120.2, 23.85, 4.90, 0.50, 0.50, 0.20, normal
+theme: sea
+veil: horizon
+globe: 120.2, 23.85, 4.90, 0.50, 0.50, 0.24, normal
 eyebrow: 07 · MONITORING BLIND SPOT
 
 # 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅
@@ -150,7 +167,9 @@ Notes:
 ---
 
 layout: env-compare
-globe: 120.4, 23.80, 4.55, 0.52, 0.50, 0.28, northsea-pan
+theme: chart
+veil: none
+globe: 120.4, 23.80, 4.55, 0.52, 0.50, 0.22, northsea-pan
 eyebrow: 08 · TAIWAN STRAIT VS. NORTH SEA
 
 # 平均值相近，但!!極端風險組合!!截然不同
@@ -161,17 +180,19 @@ eyebrow: 08 · TAIWAN STRAIT VS. NORTH SEA
 | **極端天氣事件** | 冬季溫帶風暴 | !!強烈颱風 ＋ 強東北季風狹管效應!! | [risk] 複合氣象極限 |
 | **地震與液化** | 板塊內地震風險極低 | !!強震 Mw > 7.5 且 >10 m 可液化土層!! | [risk] 海床失穩高風險 |
 | **強流與動態海床** | 潮汐流為主、相對穩定 | !!雲彰隆起表層流速 1.5 m/s ＋ 移動砂波!! | [risk] 劇烈淘刷懸空 |
-| **施工與搶修氣候窗口** | 冬夏皆具作業彈性 | !!集中於 4–10 月!! 且受聖嬰（ENSO）擾動 | [risk] 冬季搶修停擺 |
+| **施工與搶修氣候窗口** | 冬夏皆具作業彈性 | !!集中於 4–10 月!! 且受聖嬰現象（ENSO）擾動 | [risk] 冬季搶修停擺 |
 
 > 四大紅燈極端組合並存，證明歐洲北海工程標準絕無法直接照抄套用於臺灣海峽。
 
 Notes:
-臺灣西岸平均風速（9.3–11.2 m/s）與北海相近，容易讓人誤以為可照抄歐洲標準；但颱風、Mw > 7.5 強震與 >10 m 液化層、1.5 m/s 強流及 4–10 月短氣候窗口構成完全不同的極端風險環境極端條件。
+臺灣西岸平均風速（9.3–11.2 m/s）與北海相近，容易讓人誤以為可照抄歐洲標準；但颱風、Mw > 7.5 強震與 >10 m 液化層、1.5 m/s 強流及 4–10 月狹窄氣候窗口，構成與歐洲截然不同的極端環境條件。
 
 ---
 
 layout: weather-overlap
-globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.32, monsoon
+theme: chart
+veil: none
+globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.24, monsoon
 eyebrow: 09 · NARROW WEATHER WINDOW & VESSEL LIMITS
 
 # 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限
@@ -184,12 +205,14 @@ eyebrow: 09 · NARROW WEATHER WINDOW & VESSEL LIMITS
 > 職安署（OSHA）停工紅線：海上颱風警報全面停工；10 分鐘平均風速 !!>15 m/s!! 或能見度 !!<100 m!! 停止人員轉乘。
 
 Notes:
-臺灣主要海上氣候窗口僅每年 4–10 月。西岸冬季平均有效波高（1.47–2.61 m）直接重疊甚至突破自升式平台船 Jack-up 的作業極限（1.5–2.5 m），加上 OSHA 風速 >15 m/s 停工紅線，冬季一旦斷纜往往枯等數月。
+臺灣主要海上氣候窗口僅每年 4–10 月。西岸冬季平均有效波高（1.47–2.61 m）直接重疊甚至突破自升式平台船 Jack-up 的作業極限（1.5–2.5 m），加上職安署風速 >15 m/s 停工紅線，冬季一旦斷纜往往枯等數月。
 
 ---
 
 layout: mobile-seabed
-globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.18, slow
+theme: deep
+veil: horizon
+globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.20, slow
 eyebrow: 10 · DYNAMIC SEABED HAZARDS
 
 # 埋深不是一勞永逸：!!三大海床動態威脅
@@ -206,7 +229,9 @@ Notes:
 ---
 
 layout: domestic-readiness
-globe: 120.9, 23.55, 4.75, 0.52, 0.50, 0.28, normal
+theme: sea
+veil: topshade
+globe: 120.9, 23.55, 4.75, 0.52, 0.50, 0.30, normal
 eyebrow: 11 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
@@ -228,7 +253,9 @@ Notes:
 ---
 
 layout: readiness-gaps
-globe: 118.8, 24.00, 3.40, 0.62, 0.50, 0.26, normal
+theme: chart
+veil: none
+globe: 118.8, 24.00, 3.40, 0.62, 0.50, 0.22, normal
 eyebrow: 12 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
 
 # 誠實面對缺口：!!深水緊急搶修!!與單一硬體依賴
@@ -247,7 +274,9 @@ Notes:
 ---
 
 layout: opportunities-3
-globe: 122.0, 23.10, 3.15, 0.54, 0.50, 0.38, kuroshio
+theme: deep
+veil: horizon
+globe: 122.0, 23.10, 3.15, 0.54, 0.45, 0.42, kuroshio
 eyebrow: 13 · NEXT-DECADE MARITIME OPPORTUNITIES
 
 # 下一個十年商機：轉向==全生命週期海事服務==
@@ -264,9 +293,11 @@ Notes:
 ---
 
 layout: take-home
-globe: 120.8, 23.65, 4.10, 0.68, 0.50, 0.46, normal
+theme: deep
+veil: band
+globe: 120.8, 23.65, 4.10, 0.72, 0.50, 0.56, normal
 eyebrow: 14 · TAKE-HOME MESSAGES
-speaker: 楊舜涵 Hedy Shun-Han Yang 副教授
+speaker: 楊順涵 Hedy Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
 contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
 
@@ -277,7 +308,7 @@ contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
 - [anchor: coral | >10 m | 強震可液化土層 | 伴隨淘刷與移動砂波]
 - [anchor: coral | ≈70% | 外部物理損傷佔比 | 亟需 DAS＋AIS 預警]
 - [line: 01 高風險資產 | 海纜以 9% 成本引發 75–80% 理賠，浮式與深水系統更引入動態疲勞與 50 m 漂移耦合風險。]
-- [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月短氣候窗口並存，絕無法照抄歐洲北海標準。]
+- [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月狹窄氣候窗口並存，絕無法照抄歐洲北海標準。]
 - [line: 03 最後一哩整備 | 187 艘本土船隊與港廠合一已成形，常駐深水搶修與認證接續團隊是關鍵拼圖。]
 - [line: 04 產學研行動 | 鎖定動態海纜驗證、海床防護、機會性運維與 70% 外部威脅智慧監測，打造亞太海事中樞。]
 
