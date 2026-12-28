@@ -198,10 +198,67 @@ eyebrow: 09 · EUROPEAN FIELD VISITS & LESSONS LEARNED
 - [takeaway: 02 · 港口與船隊群聚 | 運維母港緊鄰風場並整合接續技師、備品庫與快速轉乘碼頭，顯著壓低停機天數。]
 - [takeaway: 03 · 資料回饋設計 | 開發商、保險業與學研共享海纜失效與海床資料，持續回饋修正 DNV 等國際規範。]
 
-> 借鏡歐洲的制度與系統工程經驗，下一步更要誠實檢視：為何歐洲標準無法直接照抄來臺灣？
+> 進一步拆解歐洲業界近年的實務做法：他們如何透過商業共治與工程工具化解前述海纜痛點？
 
 Notes:
-這兩張（或可擴充至三張）是實際赴歐洲訪視港口、船隊與測試場域的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、運維母港與搶修團隊高度群聚，以及產官學與保險業共享失效資料。接下來，我們就把地球視角從歐洲北海轉回臺灣海峽，看看為何歐洲標準來到臺灣必須重新驗證。
+這兩張是實際赴歐洲訪視港口、船隊與測試場域的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、運維母港與搶修團隊高度群聚，以及產官學與保險業共享失效資料。接下來，我們聚焦於歐洲業界在商業運維與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
+
+---
+
+layout: opportunities-3
+theme: chart
+veil: none
+globe: 4.5, 54.5, 1.35, 0.54, 0.48, 0.24, normal
+eyebrow: 10 · EUROPEAN INDUSTRIAL SOLUTIONS · REPAIR & LOGISTICS
+
+# 歐洲業界實務（一）：以==共享池與模組化船機==分攤搶修成本
+
+- [opp: PRSI POOL | 跨開發商共享搶修池 [33] | 由 Equinor 維運之會員制聯盟延伸至數千公里電力海纜，與 NKT 簽署多年統包協議，避免單一風場獨擔高額待命船費（Standby OPEX）。]
+- [opp: MODULAR SPREADS | 模組化機具＋機會船模式 [34] | Prysmian × N-Sea 簽署 7 年協議，於荷蘭 IJmuiden 預置貨櫃化搶修裝備，緊急時快速吊掛至區域 DP2 工作船出動，不須苦等專用佈纜船。]
+- [opp: SMART JOINT & 5-TSO | 跨廠牌通用接頭與備品互通 [35,36] | TenneT 導入 110–220 kV 插拔式通用接頭（SMART Joint）並簽署 2026 接續合約；北海五大電網商同步結盟推動備品共享與調度互通。]
+
+> 歐洲業界並非「各買一艘專用搶修船」，而是透過 ==共享分攤＋模組化機具＋通用接頭== 壓低停機與庫存成本。
+
+Notes:
+在座許多業界前輩對搶修船的高昂待命成本與備品庫存壓力感受最深。我們觀察歐洲業界近年非常務實的三個商業做法：第一是像 PRSI Pool 這樣由業者共組會員制共享池，分攤待命 OPEX；第二是 Prysmian 與 N-Sea 推動的「模組化搶修機具」，直接搭在現有 DP2 機會船上出動，不必苦等高日租的專用佈纜船；第三則是 TenneT 推動跨廠牌的 SMART Joint 通用接頭，搭配 2026 年北海五大電網商（TenneT、Elia、Energinet、50Hertz）備品互通聯盟，從制度面大幅壓縮 62 天的停機瓶頸。
+
+---
+
+layout: opportunities-3
+theme: deep
+veil: horizon
+globe: 1.5, 56.0, 1.40, 0.54, 0.45, 0.42, normal
+eyebrow: 11 · EUROPEAN INDUSTRIAL SOLUTIONS · TECH & BANKABILITY
+
+# 歐洲業界實務（二）：==商轉監測、核保標準==與浮式 JIP
+
+- [opp: DAS/DTS + USV | 光纖埋深監測＋無人載具複查 [37] | Marlinks、AP Sensing 以海纜既有光纖連續追蹤埋深變化（DoB）與懸空（Free Span）；觸發預警後再派 USV／AUV 磁力計快速複查。]
+- [opp: CBRA & KIS-ORCA | 核保共通語言與漁航共存 [38,39] | 開發商共資建立 Carbon Trust CBRA 機率式埋深評估對接保險核保；業界並透過 KIS-ORCA 將海纜路由即時匯入漁船電子海圖。]
+- [opp: FWJIP & ORE CATAPULT | 132 kV 動態驗證與濕式快拆 [40] | 浮式風電產業聯盟（FWJIP）聯手 ORE Catapult 推進 132 kV 多軸疲勞測試，並開發「預佈設濕式儲存＋快拆接頭」大幅縮短好天氣窗口需求。]
+
+> 歐洲透過 ==業界共資 JIP＋商轉光纖監測＋保險業認可標準==，將工程難題轉化為「可核保、可排程」的商業機制。
+
+Notes:
+在工程與核保端，歐洲業界則透過三項工具化解風險：一是把海纜裡既有的光纖拿來做 24 小時埋深與懸空監測，有異常再派無人船或 AUV 去確認，顯著節省大型有人船期成本；二是由開發商共同出資建立 CBRA 機率式埋深標準與 KIS-ORCA 漁船圖資，直接對接國際保險公司核保需求；三是浮式風電 JIP 正聯手 ORE Catapult 推動 132 kV 動態海纜疲勞測試與濕式儲存快拆工法，這對縮短海上連續施工窗口非常有參考價值。
+
+---
+
+layout: opportunities-3
+theme: sea
+veil: horizon
+globe: 120.6, 23.70, 4.45, 0.54, 0.45, 0.36, normal
+eyebrow: 12 · TAIWAN INDUSTRY PERSPECTIVE · LEVERAGE & LOCALIZE
+
+# 臺灣海事視角：立基==既有船隊與港廠==，產學研共解在地課題
+
+- [opp: LEVERAGE FLEET | 盤活既有船隊與共享搶修池 | 國內業界已建置 31+ 艘工作船與高雄港廠；若導入模組化搶修機具、通用接頭與共享池，可望為 2027 年底船期空窗提供務實切入點。]
+- [opp: ICT + SURVEY | 結合資通訊與本土海測優勢 | 光纖埋深／懸空預警搭配 USV／AUV 機會性巡檢，正好發揮臺灣 ICT 強項並因應 4–10 月短氣候窗口，惟高濁度強流仍須在地調校。]
+- [opp: CO-VERIFY LOCALLY | 產學研共補在地極端核保數據 | 歐洲 CBRA 與 132 kV JIP !!未涵蓋臺灣強震液化、強颱漂移與移動砂波!!；學界可支援耦合試驗與實測數據，協助業界取得國際核保認可。]
+
+> 歐洲的商業共治與模組化思維值得借鏡；針對臺灣特有極端海況，正是 ==業界實務經驗＋學界試驗數據== 攜手建立在地標準的契機。
+
+Notes:
+回到臺灣的產業視角，我們並不是從零開始——國內業界前輩已經打下 31 艘以上工作船與高雄港廠合一的深厚基礎。因此，歐洲的模組化搶修機具、通用接頭共享池，以及結合臺灣 ICT 優勢的光纖監測與無人巡檢，都是非常值得產學界共同探討的商業切入點。不過，正如在座各位現場經驗最清楚的，歐洲北海的工程規範並未涵蓋臺灣的強震液化、強颱漂移與移動砂波——這也是學界最希望能協助業界補齊試驗與模擬數據的地方。接下來，我們就把視角拉回臺灣海峽，具體檢視與北海的極端環境差異。
 
 ---
 
@@ -209,7 +266,7 @@ layout: env-compare
 theme: chart
 veil: none
 globe: 120.4, 23.80, 4.55, 0.52, 0.50, 0.22, northsea-pan
-eyebrow: 10 · TAIWAN STRAIT VS. NORTH SEA
+eyebrow: 13 · TAIWAN STRAIT VS. NORTH SEA
 
 # 平均值相近，但!!極端風險組合!!截然不同
 
@@ -232,7 +289,7 @@ layout: weather-overlap
 theme: chart
 veil: none
 globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.24, monsoon
-eyebrow: 11 · NARROW WEATHER WINDOW & VESSEL LIMITS
+eyebrow: 14 · NARROW WEATHER WINDOW & VESSEL LIMITS
 
 # 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限!!
 
@@ -252,7 +309,7 @@ layout: mobile-seabed
 theme: deep
 veil: horizon
 globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.20, slow
-eyebrow: 12 · DYNAMIC SEABED HAZARDS
+eyebrow: 15 · DYNAMIC SEABED HAZARDS
 
 # 埋深不是一勞永逸：!!三大海床動態威脅!!
 
@@ -271,7 +328,7 @@ layout: domestic-readiness
 theme: sea
 veil: topshade
 globe: 120.9, 23.55, 4.75, 0.52, 0.50, 0.30, normal
-eyebrow: 13 · TAIWAN MARITIME ECOSYSTEM READINESS
+eyebrow: 16 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
 
@@ -295,7 +352,7 @@ layout: readiness-gaps
 theme: chart
 veil: none
 globe: 118.8, 24.00, 3.40, 0.62, 0.50, 0.22, normal
-eyebrow: 14 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
+eyebrow: 17 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
 
 # 誠實面對缺口：!!深水緊急搶修!!與單一硬體依賴
 
@@ -308,7 +365,7 @@ eyebrow: 14 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
 > 僅靠單一硬體製造難以抵禦景氣波動，補齊「最後一哩搶修與全週期服務」刻不容緩。
 
 Notes:
-我們必須誠實面對紅燈缺口：動態海纜設計、深水佈放與緊急搶修仍仰賴外商，且東方海威輪海外固定租約至 2027 年底（含選擇權最長 6 年），國內認證接續（Jointing）團隊調度未明；同時單一硬體代工廠近期因訂單延宕面臨停產裁員，凸顯轉型急迫性。
+我們必須誠實面對紅燈缺口：動態海纜設計、深水佈放與緊急搶修仍仰賴外商，且東方海威輪海外固定租約至 2027 年底（含選擇權最長 6 年），國內認證接續（Jointing）團隊調度未明——這也正是前面提到的歐洲「模組化搶修裝備＋DP2 機會船」特別值得國內借鏡的原因；同時單一硬體代工廠近期因訂單延宕面臨停產裁員，凸顯轉向全週期服務的價值。
 
 ---
 
@@ -316,18 +373,18 @@ layout: opportunities-3
 theme: deep
 veil: horizon
 globe: 122.0, 23.10, 3.15, 0.54, 0.45, 0.42, kuroshio
-eyebrow: 15 · NEXT-DECADE MARITIME OPPORTUNITIES
+eyebrow: 18 · NEXT-DECADE MARITIME OPPORTUNITIES
 
 # 下一個十年商機：轉向==全生命週期海事服務==
 
-- [opp: SMART O&M | 智慧監測與機會性運維 | 結合臺灣 ICT 優勢發展光纖 DAS + AIS + AI 預警補齊 70% 外部盲區；混濁水體磁力計 ROV 與數位分身短氣候窗口排程。]
-- [opp: LAST-MILE REPAIR | 本土搶修與高階人才服務 | 瞄準 5× 風電與通訊國安需求，建置常駐搶修船與備品共享池；透過 MTIC 與大專培育高毛利認證接續（Jointing）與 DP 人才。]
+- [opp: SMART O&M | 智慧監測與機會性運維 | 結合臺灣 ICT 優勢發展光纖 DAS + AIS + AI 預警補齊 70% 外部盲區；混濁水體磁力計 ROV／USV 與數位分身短氣候窗口排程。]
+- [opp: LAST-MILE REPAIR | 本土搶修與高階人才服務 | 借鏡歐洲 PRSI 共享池、模組化機具與通用接頭，建置區域備品池與常駐調度；透過 MTIC 與大專培育高毛利認證接續（Jointing）與 DP 人才。]
 - [opp: APAC EXPORT | 深水驗證與亞太輸出聯盟 | 將浮式風電與 900 m 黑潮繫泊實測資料移轉至動態海纜驗證，建立「抗颱／耐震」在地標準，整廠服務輸出亞太。]
 
 > ==能解決臺灣海峽極端環境難題的團隊，就能定義標準、輸出整個亞太海洋能源市場。==
 
 Notes:
-三大缺口正是下一個十年的三大高毛利藍海：結合 ICT 發展 DAS+AIS+AI 智慧監測與混濁水體 ROV；建立常駐搶修能量、備品池與 MTIC 高階接續技師培育；並以抗颱耐震與 900 m 深水實測資料建立亞太輸出標準。
+三大缺口正是下一個十年的三大高毛利藍海：結合 ICT 發展 DAS+AIS+AI 智慧監測與混濁水體 ROV／USV；借鏡歐洲 PRSI 共享池、模組化裝備與通用接頭思維，建立區域搶修調度與 MTIC 高階接續技師培育；並以抗颱耐震與 900 m 深水實測資料建立亞太輸出標準。
 
 ---
 
@@ -335,7 +392,7 @@ layout: take-home
 theme: deep
 veil: band
 globe: 120.8, 23.65, 4.10, 0.72, 0.50, 0.56, normal
-eyebrow: 16 · TAKE-HOME MESSAGES
+eyebrow: 19 · TAKE-HOME MESSAGES
 speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
 contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
@@ -348,11 +405,11 @@ contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
 - [anchor: coral | ≈70% | 外部物理損傷佔比 | 亟需 DAS＋AIS 預警 [14,22,23]]
 - [line: 01 高風險資產 | 海纜以 9% 成本引發 75–80% 理賠，浮式與深水系統更引入動態疲勞與 50 m 漂移耦合風險。]
 - [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月狹窄氣候窗口並存，絕無法照抄歐洲北海標準。]
-- [line: 03 最後一哩整備 | 本土主力船隊與港廠合一已成形，常駐深水搶修與認證接續團隊是關鍵拼圖。]
+- [line: 03 最後一哩整備 | 借鏡歐洲共享池與模組化機具，盤活本土船隊與港廠能量，補齊深水搶修與認證接續拼圖。]
 - [line: 04 產學研行動 | 鎖定動態海纜驗證、海床防護、機會性運維與 70% 外部威脅智慧監測，打造亞太海事中樞。]
 
 Notes:
-最後以四個記憶錨點作結：75–80% 理賠佔比、Apr–Oct 氣候窗口、>10 m 液化層、≈70% 外部損傷盲區。國際標準來到臺灣必須經過在地極端環境驗證，臺大 SMSLab 期待與各界攜手合作，謝謝大家！
+最後以四個記憶錨點作結：75–80% 理賠佔比、Apr–Oct 氣候窗口、>10 m 液化層、≈70% 外部損傷盲區。歐洲的共享搶修與商業共治值得借鏡，而國際標準來到臺灣更須經過在地極端環境驗證；臺大 SMSLab 期待與各位業界前輩及學界先進攜手合作，謝謝大家！
 
 ---
 
@@ -360,7 +417,7 @@ layout: references
 theme: deep
 veil: none
 globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.12, slow
-eyebrow: 17 · REFERENCES & PRIMARY SOURCES
+eyebrow: 20 · REFERENCES & PRIMARY SOURCES
 
 # 參考文獻與資料來源
 
@@ -396,3 +453,11 @@ eyebrow: 17 · REFERENCES & PRIMARY SOURCES
 30. **NTU Institutional Repository (Jun 2025)** — TaidaFloat 29% Mooring Radius Reduction: [偏軸型半潛浮式風機繫泊系統設計與最佳化](https://tdr.lib.ntu.edu.tw/handle/123456789/97415)
 31. **Wealth Magazine (Jun 2026)** — DFO Penghu-4 EPC & DeepOcean 6-Year Charter: [東方風能跨足海纜、油氣開發](https://www.wealth.com.tw/articles/8a8870b8-4581-4366-b494-455997cea78b)
 32. **UAnalyze (Nov 2026)** — *Orient Adventurer* Firm Charter Through End-2027 + 4-Year Options: [東方風能(7786) 赴歐接案](https://uanalyze.com.tw/articles/8911259755)
+33. **NKT / PRSI Pool** — Subsea Power Cable Repair Service Agreement: [NKT wins service agreement with PRSI Pool](https://www.nkt.com/news-press-releases/nkt-wins-service-agreement-with-norway-based-pipeline-repair-and-subsea-intervention-prsi-pool)
+34. **Prysmian & N-Sea** — 7-Year Rapid-Response Modular Repair Framework: [Prysmian to enhance security of submarine cables with rapid response](https://www.prysmian.com/en/press-releases/prysmian-to-enhance-the-security-of-submarine-cables-with-rapid-response-provision-for-maintenance-and-repair-services)
+35. **PFISTERER / TenneT / Power CSL** — SMART Joint Universal Subsea Cable Repair (110–220 kV): [Universal plug-in repair solution for subsea cables up to 170 kV](https://www.pfisterer.com/en/news-press/pfisterer-revolutionizes-offshore-repair-of-subsea-cables-up-to-170-kv-universal-plug-in-repair-solution)
+36. **Elia, Energinet, 50Hertz & TenneT (Apr 2026)** — North Sea Offshore Cable Cooperation MoU: [Five European TSOs investigate cooperation on offshore cable infrastructure](https://www.elia.be/en/news/press-releases/2026/04/22/five-european-tsos-investigate-cooperation-on-offshore-cable-infrastructure-in-the-north-sea)
+37. **Marlinks** — Continuous Fiber-Optic Depth-of-Burial (DoB) & Free-Span Monitoring: [Marlinks Subsea Cable Monitoring](https://marlinks.com)
+38. **Carbon Trust OWA** — Probabilistic Cable Burial Risk Assessment: [Cable Burial Risk Assessment (CBRA) Guidance](https://www.carbontrust.com/our-work-and-impact/guides-reports-and-tools/cable-burial-risk-assessment-cbra-guidance)
+39. **ESCA / Seafish** — Offshore Renewable & Subsea Cable Awareness Charts: [KIS-ORCA Official Portal](https://kis-orca.org/)
+40. **Carbon Trust FWJIP & ORE Catapult FOW CoE** — 132 kV Dynamic Cable Qualification, Wet Storage & Quick-Connect: [Floating Wind JIP](https://www.carbontrust.com/our-projects/floating-wind-joint-industry-programme) ｜ [FOW CoE](https://fowcoe.co.uk/)
