@@ -5,9 +5,10 @@ globe: 120.7, 23.65, 4.25, 0.72, 0.50, 0.94, normal
 eyebrow: 2027 第二屆臺灣海事工程影響力論壇 ｜ 2027.01.06
 speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系｜船舶與海洋結構實驗室（SMSLab）
-qr: https://smslab.esoe.ntu.edu.tw
+qr: <https://smslab.esoe.ntu.edu.tw>
 
 # 新興海洋能源開發 | ==關鍵工程挑戰與海事契機==
+
 ## Emerging Ocean Energy Development: Key Engineering Challenges & Maritime Opportunities
 
 - 獨立電網與 5× 離岸擴張
@@ -68,7 +69,7 @@ veil: none
 globe: 120.2, 23.95, 5.20, 0.50, 0.52, 0.24, normal
 eyebrow: 03 · SUBSEA CABLE RISK ASYMMETRY
 
-# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠!!
+# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠
 
 - [stack-left: 9 | 風場總建置成本 CAPEX [12] | 9% | 海底電纜成本佔比]
 - [stack-right: 78 | 離岸風場保險理賠總額（歐美統計）[12] | 75–80% | 海纜事故理賠黑洞]
@@ -89,7 +90,7 @@ veil: horizon
 globe: 120.3, 23.65, 5.10, 0.54, 0.45, 0.36, monsoon
 eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
 
-# 不是歐洲故事：2025 臺灣海域的!!真實代價!!
+# 不是歐洲故事：2025 臺灣海域的!!真實代價
 
 - [col1: DKK 300M | 大彰化 2b 輸出海纜受損（2025/08）[15,16] | 併網延宕至 2026 Q3，造成沃旭 FY2025 約 3 億丹麥克朗（~4,000 萬歐元）獲利衝擊。]
 - [col2: 7 起故障 | 臺灣通訊海纜障礙（MODA, 2026）[17,18] | 2025 年共 7 起海纜障礙，近岸以船錨勾損與漁撈人為破壞為主（含 3 起明確錨損，2 起涉權宜輪）。]
@@ -129,7 +130,7 @@ veil: rightshade
 globe: 121.6, 23.35, 5.10, 0.72, 0.50, 0.22, slow
 eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
 
-# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點!!
+# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點
 
 - [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受浮台運動最大曲率與應力集中]
 - [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — Lazy-wave 緩衝拱段夾具邊緣磨損與滑移]
@@ -150,7 +151,7 @@ veil: horizon
 globe: 120.2, 23.85, 4.90, 0.50, 0.50, 0.24, normal
 eyebrow: 07 · MONITORING BLIND SPOT
 
-# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅!!
+# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅
 
 - [split: 30 | 內部劣化機制 [14,22,23] | 70 | 外部／環境物理損傷（主要監測缺口）[14,22,23]]
 - [left: 內部機制（~30%） | 電氣或熱老化、施工暗傷｜現行對策：施工風險評估、完工測試（DAC/PD）、光纖測溫（DTS）。]
@@ -163,11 +164,52 @@ Notes:
 
 ---
 
+layout: europe-overview
+theme: deep
+veil: band
+globe: 2.5, 56.5, 2.75, 0.72, 0.50, 0.50, normal
+eyebrow: 08 · EUROPEAN OCEAN ENERGY STATUS & EXPERIENCE
+
+# 歐洲海洋能現況：從==實海驗證到系統化運維==
+
+- [eu-item: 35+ GW | 北海離岸風電與跨國電網成熟度 | 歷經逾二十年商轉累積，建立跨國 HVDC 互聯電網、標準化港口基地與專責 O&M 供應鏈。]
+- [eu-item: EMEC | 蘇格蘭歐洲海洋能中心實證典範 | 全球首座併網型波浪與潮汐實海測試場域，提供預核准海域、量測標準與保險可驗證資料。]
+- [eu-item: O&M 共治 | 海纜監測規範與共享搶修機制 | 推動光纖 DAS 預警、定期海床調查、多風場備品共享池與常駐搶修船調度制度。]
+- [photo: ./assets/eu-visit-1.jpg | 歐洲實地訪視照片 01｜請放入港口、測試場域或風場現場照片 | FIELD VISIT 01 · EUROPE]
+
+> 歐洲的領先不只在於單一機組製造，而在於「實海測試基礎設施＋標準化全週期運維」的長期累積。
+
+Notes:
+在比較臺灣與歐洲環境差異前，我們先看看歐洲海洋能的發展現況與實地訪視經驗。歐洲北海歷經二十多年商轉，不僅累積超過 35 GW 離岸風電，更在蘇格蘭 EMEC 建立全球指標性的波浪與潮汐併網測試場域，並形成成熟的備品共享池與常駐搶修機制。
+
+---
+
+layout: field-gallery
+theme: sea
+veil: topshade
+globe: -1.5, 57.5, 3.05, 0.50, 0.50, 0.28, normal
+eyebrow: 09 · EUROPEAN FIELD VISITS & LESSONS LEARNED
+
+# 歐洲實地訪視紀實：==現場觀察與在地借鏡==
+
+- [photo: ./assets/eu-visit-2.jpg | 歐洲實地訪視照片 02｜可替換為海事港口、船機或動態海纜展示照片 | FIELD VISIT 02 · PORT & VESSEL]
+- [photo: ./assets/eu-visit-3.jpg | 歐洲實地訪視照片 03｜可替換為海洋能測試中心、實驗室或技術交流現場 | FIELD VISIT 03 · TESTBED & O&M]
+- [takeaway: 01 · 實海場域先行 | 預先核准併網測試水域大幅縮短開發商從模型走向實海驗證的時間與法規成本。]
+- [takeaway: 02 · 港口與船隊群聚 | 運維母港緊鄰風場並整合接續技師、備品庫與快速轉乘碼頭，顯著壓低停機天數。]
+- [takeaway: 03 · 資料回饋設計 | 開發商、保險業與學研共享海纜失效與海床資料，持續回饋修正 DNV 等國際規範。]
+
+> 借鏡歐洲的制度與系統工程經驗，下一步更要誠實檢視：為何歐洲標準無法直接照抄來臺灣？
+
+Notes:
+這兩張（或可擴充至三張）是實際赴歐洲訪視港口、船隊與測試場域的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、運維母港與搶修團隊高度群聚，以及產官學與保險業共享失效資料。接下來，我們就把地球視角從歐洲北海轉回臺灣海峽，看看為何歐洲標準來到臺灣必須重新驗證。
+
+---
+
 layout: env-compare
 theme: chart
 veil: none
 globe: 120.4, 23.80, 4.55, 0.52, 0.50, 0.22, northsea-pan
-eyebrow: 08 · TAIWAN STRAIT VS. NORTH SEA
+eyebrow: 10 · TAIWAN STRAIT VS. NORTH SEA
 
 # 平均值相近，但!!極端風險組合!!截然不同
 
@@ -190,9 +232,9 @@ layout: weather-overlap
 theme: chart
 veil: none
 globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.24, monsoon
-eyebrow: 09 · NARROW WEATHER WINDOW & VESSEL LIMITS
+eyebrow: 11 · NARROW WEATHER WINDOW & VESSEL LIMITS
 
-# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限!!
+# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限
 
 - [calendar: 4-10 | 4–10 月主要可作業季 | 11–3 月東北季風受限]
 - [wave-bar: 1.09 | 1.97 | 西岸年均有效波高 [24] | 1.09 – 1.97 m | jade]
@@ -210,9 +252,9 @@ layout: mobile-seabed
 theme: deep
 veil: horizon
 globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.20, slow
-eyebrow: 10 · DYNAMIC SEABED HAZARDS
+eyebrow: 12 · DYNAMIC SEABED HAZARDS
 
-# 埋深不是一勞永逸：!!三大海床動態威脅!!
+# 埋深不是一勞永逸：!!三大海床動態威脅
 
 - [seabed: liquefaction | >10 m | 地震土壤液化 [26,27] | 彰化外海局部可液化土層 >10 m，強震時土壤瞬間喪失支撐力導致海纜錯位。]
 - [seabed: scour | 1.0–1.5D | 基礎劇烈淘刷 | 強流沖刷海床；彰濱氣象塔即便有拋石防護，半年內高程仍持續變動（設計須預留 1.0–1.5D 淘刷深度）。]
@@ -229,7 +271,7 @@ layout: domestic-readiness
 theme: sea
 veil: topshade
 globe: 120.9, 23.55, 4.75, 0.52, 0.50, 0.30, normal
-eyebrow: 11 · TAIWAN MARITIME ECOSYSTEM READINESS
+eyebrow: 13 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
 
@@ -253,7 +295,7 @@ layout: readiness-gaps
 theme: chart
 veil: none
 globe: 118.8, 24.00, 3.40, 0.62, 0.50, 0.22, normal
-eyebrow: 12 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
+eyebrow: 14 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
 
 # 誠實面對缺口：!!深水緊急搶修!!與單一硬體依賴
 
@@ -274,7 +316,7 @@ layout: opportunities-3
 theme: deep
 veil: horizon
 globe: 122.0, 23.10, 3.15, 0.54, 0.45, 0.42, kuroshio
-eyebrow: 13 · NEXT-DECADE MARITIME OPPORTUNITIES
+eyebrow: 15 · NEXT-DECADE MARITIME OPPORTUNITIES
 
 # 下一個十年商機：轉向==全生命週期海事服務==
 
@@ -293,10 +335,10 @@ layout: take-home
 theme: deep
 veil: band
 globe: 120.8, 23.65, 4.10, 0.72, 0.50, 0.56, normal
-eyebrow: 14 · TAKE-HOME MESSAGES
+eyebrow: 16 · TAKE-HOME MESSAGES
 speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
-contact: hedyshyang@ntu.edu.tw ｜ smslab.esoe.ntu.edu.tw
+contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
 
 # 國際標準來到臺灣，須經==在地極端環境驗證==
 
@@ -318,7 +360,7 @@ layout: references
 theme: deep
 veil: none
 globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.12, slow
-eyebrow: 15 · REFERENCES & PRIMARY SOURCES
+eyebrow: 17 · REFERENCES & PRIMARY SOURCES
 
 # 參考文獻與資料來源
 

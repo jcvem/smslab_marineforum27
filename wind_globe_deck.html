@@ -300,6 +300,193 @@
       font-style: italic;
     }
 
+    /* EUROPE OVERVIEW & FIELD-VISIT PHOTO SLOTS (Slides 9 & 10) */
+    .eu-overview-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 52px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .eu-points-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .eu-point-row {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .eu-point-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .eu-point-top {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 8px;
+    }
+
+    .eu-point-kpi {
+      font-family: var(--font-num);
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .eu-point-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink-white);
+      line-height: 1.25;
+    }
+
+    .eu-point-desc {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.52;
+      color: var(--ink-body);
+      text-wrap: pretty;
+    }
+
+    .photo-slot-figure {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 310px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(11, 36, 33, 0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .eu-overview-grid .photo-slot-figure {
+      height: 455px;
+    }
+
+    .photo-slot-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .photo-slot-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      background:
+        linear-gradient(to right, rgba(127, 209, 185, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(127, 209, 185, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .photo-slot-placeholder svg {
+      width: 44px;
+      height: 44px;
+      color: var(--accent);
+      opacity: 0.72;
+    }
+
+    .photo-slot-badge {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .photo-slot-hint {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border: 1px dashed var(--hairline-strong);
+    }
+
+    .photo-slot-caption {
+      position: relative;
+      z-index: 2;
+      padding: 16px 20px 14px;
+      background: linear-gradient(180deg, transparent 0%, rgba(7, 19, 17, 0.88) 42%, rgba(7, 19, 17, 0.96) 100%);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ice);
+    }
+
+    .photo-slot-meta {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--jade);
+      margin-bottom: 3px;
+    }
+
+    .field-gallery-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .field-photos-row {
+      display: grid;
+      gap: 28px;
+      height: 345px;
+    }
+
+    .field-takeaways-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline-strong);
+    }
+
+    .field-takeaway-col {
+      padding: 0 24px;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .field-takeaway-col:first-child { padding-left: 0; }
+    .field-takeaway-col:last-child { border-right: none; padding-right: 0; }
+
+    .field-takeaway-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .field-takeaway-desc {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.48;
+      color: var(--ink-body);
+      text-wrap: pretty;
+    }
+
     .hero-visual-zone {
       flex: 1;
       display: flex;
@@ -2192,11 +2379,52 @@ Notes:
 
 ---
 
+layout: europe-overview
+theme: deep
+veil: band
+globe: 2.5, 56.5, 2.75, 0.72, 0.50, 0.50, normal
+eyebrow: 08 · EUROPEAN OCEAN ENERGY STATUS & EXPERIENCE
+
+# 歐洲海洋能現況：從==實海驗證到系統化運維==
+
+- [eu-item: 35+ GW | 北海離岸風電與跨國電網成熟度 | 歷經逾二十年商轉累積，建立跨國 HVDC 互聯電網、標準化港口基地與專責 O&M 供應鏈。]
+- [eu-item: EMEC | 蘇格蘭歐洲海洋能中心實證典範 | 全球首座併網型波浪與潮汐實海測試場域，提供預核准海域、量測標準與保險可驗證資料。]
+- [eu-item: O&M 共治 | 海纜監測規範與共享搶修機制 | 推動光纖 DAS 預警、定期海床調查、多風場備品共享池與常駐搶修船調度制度。]
+- [photo: ./assets/eu-visit-1.jpg | 歐洲實地訪視照片 01｜請放入港口、測試場域或風場現場照片 | FIELD VISIT 01 · EUROPE]
+
+> 歐洲的領先不只在於單一機組製造，而在於「實海測試基礎設施＋標準化全週期運維」的長期累積。
+
+Notes:
+在比較臺灣與歐洲環境差異前，我們先看看歐洲海洋能的發展現況與實地訪視經驗。歐洲北海歷經二十多年商轉，不僅累積超過 35 GW 離岸風電，更在蘇格蘭 EMEC 建立全球指標性的波浪與潮汐併網測試場域，並形成成熟的備品共享池與常駐搶修機制。
+
+---
+
+layout: field-gallery
+theme: sea
+veil: topshade
+globe: -1.5, 57.5, 3.05, 0.50, 0.50, 0.28, normal
+eyebrow: 09 · EUROPEAN FIELD VISITS & LESSONS LEARNED
+
+# 歐洲實地訪視紀實：==現場觀察與在地借鏡==
+
+- [photo: ./assets/eu-visit-2.jpg | 歐洲實地訪視照片 02｜可替換為海事港口、船機或動態海纜展示照片 | FIELD VISIT 02 · PORT & VESSEL]
+- [photo: ./assets/eu-visit-3.jpg | 歐洲實地訪視照片 03｜可替換為海洋能測試中心、實驗室或技術交流現場 | FIELD VISIT 03 · TESTBED & O&M]
+- [takeaway: 01 · 實海場域先行 | 預先核准併網測試水域大幅縮短開發商從模型走向實海驗證的時間與法規成本。]
+- [takeaway: 02 · 港口與船隊群聚 | 運維母港緊鄰風場並整合接續技師、備品庫與快速轉乘碼頭，顯著壓低停機天數。]
+- [takeaway: 03 · 資料回饋設計 | 開發商、保險業與學研共享海纜失效與海床資料，持續回饋修正 DNV 等國際規範。]
+
+> 借鏡歐洲的制度與系統工程經驗，下一步更要誠實檢視：為何歐洲標準無法直接照抄來臺灣？
+
+Notes:
+這兩張（或可擴充至三張）是實際赴歐洲訪視港口、船隊與測試場域的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、運維母港與搶修團隊高度群聚，以及產官學與保險業共享失效資料。接下來，我們就把地球視角從歐洲北海轉回臺灣海峽，看看為何歐洲標準來到臺灣必須重新驗證。
+
+---
+
 layout: env-compare
 theme: chart
 veil: none
 globe: 120.4, 23.80, 4.55, 0.52, 0.50, 0.22, northsea-pan
-eyebrow: 08 · TAIWAN STRAIT VS. NORTH SEA
+eyebrow: 10 · TAIWAN STRAIT VS. NORTH SEA
 
 # 平均值相近，但!!極端風險組合!!截然不同
 
@@ -2219,7 +2447,7 @@ layout: weather-overlap
 theme: chart
 veil: none
 globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.24, monsoon
-eyebrow: 09 · NARROW WEATHER WINDOW & VESSEL LIMITS
+eyebrow: 11 · NARROW WEATHER WINDOW & VESSEL LIMITS
 
 # 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限!!
 
@@ -2239,7 +2467,7 @@ layout: mobile-seabed
 theme: deep
 veil: horizon
 globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.20, slow
-eyebrow: 10 · DYNAMIC SEABED HAZARDS
+eyebrow: 12 · DYNAMIC SEABED HAZARDS
 
 # 埋深不是一勞永逸：!!三大海床動態威脅!!
 
@@ -2258,7 +2486,7 @@ layout: domestic-readiness
 theme: sea
 veil: topshade
 globe: 120.9, 23.55, 4.75, 0.52, 0.50, 0.30, normal
-eyebrow: 11 · TAIWAN MARITIME ECOSYSTEM READINESS
+eyebrow: 13 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
 
@@ -2282,7 +2510,7 @@ layout: readiness-gaps
 theme: chart
 veil: none
 globe: 118.8, 24.00, 3.40, 0.62, 0.50, 0.22, normal
-eyebrow: 12 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
+eyebrow: 14 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
 
 # 誠實面對缺口：!!深水緊急搶修!!與單一硬體依賴
 
@@ -2303,7 +2531,7 @@ layout: opportunities-3
 theme: deep
 veil: horizon
 globe: 122.0, 23.10, 3.15, 0.54, 0.45, 0.42, kuroshio
-eyebrow: 13 · NEXT-DECADE MARITIME OPPORTUNITIES
+eyebrow: 15 · NEXT-DECADE MARITIME OPPORTUNITIES
 
 # 下一個十年商機：轉向==全生命週期海事服務==
 
@@ -2322,7 +2550,7 @@ layout: take-home
 theme: deep
 veil: band
 globe: 120.8, 23.65, 4.10, 0.72, 0.50, 0.56, normal
-eyebrow: 14 · TAKE-HOME MESSAGES
+eyebrow: 16 · TAKE-HOME MESSAGES
 speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
 contact: hedyshyang@ntu.edu.tw ｜ smslab.esoe.ntu.edu.tw
@@ -2347,7 +2575,7 @@ layout: references
 theme: deep
 veil: none
 globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.12, slow
-eyebrow: 15 · REFERENCES & PRIMARY SOURCES
+eyebrow: 17 · REFERENCES & PRIMARY SOURCES
 
 # 參考文獻與資料來源
 
@@ -4051,7 +4279,95 @@ eyebrow: 15 · REFERENCES & PRIMARY SOURCES
         hero.style.justifyContent = 'flex-start';
         hero.appendChild(grid);
         stage.append(head, hero);
+        return;
       }
+
+      if (L === 'europe-overview') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const dirs = getDirectives(slide.body);
+        const grid = el('div', 'eu-overview-grid');
+
+        const left = el('div', 'eu-points-stack');
+        dirs.filter((d) => d.type === 'eu-item').forEach((d) => {
+          const [kpi, title, desc] = d.parts;
+          const row = el('div', 'eu-point-row');
+          const top = el('div', 'eu-point-top');
+          top.append(makeCountableEl('span', 'eu-point-kpi', kpi), el('span', 'eu-point-title', title));
+          row.append(top, el('p', 'eu-point-desc', desc));
+          left.appendChild(row);
+        });
+
+        const photoDir = dirs.find((d) => d.type === 'photo');
+        const right = buildPhotoSlot(photoDir ? photoDir.parts : ['./assets/eu-visit-1.jpg', '歐洲實地訪視照片 01', 'FIELD VISIT 01'], 1);
+
+        grid.append(left, right);
+        hero.appendChild(grid);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+        return;
+      }
+
+      if (L === 'field-gallery') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const dirs = getDirectives(slide.body);
+        const stack = el('div', 'field-gallery-stack');
+
+        const photos = dirs.filter((d) => d.type === 'photo');
+        const photoRow = el('div', 'field-photos-row');
+        photoRow.style.gridTemplateColumns = `repeat(${Math.max(1, photos.length)}, 1fr)`;
+        photos.forEach((p, idx) => {
+          photoRow.appendChild(buildPhotoSlot(p.parts, idx + 2));
+        });
+
+        const takeaways = dirs.filter((d) => d.type === 'takeaway');
+        const tkRow = el('div', 'field-takeaways-row');
+        tkRow.style.gridTemplateColumns = `repeat(${Math.max(1, takeaways.length)}, 1fr)`;
+        takeaways.forEach((tk) => {
+          const col = el('div', 'field-takeaway-col');
+          col.append(el('div', 'field-takeaway-title', tk.parts[0]), el('p', 'field-takeaway-desc', tk.parts[1] || ''));
+          tkRow.appendChild(col);
+        });
+
+        stack.append(photoRow, tkRow);
+        hero.appendChild(stack);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
+      }
+    }
+
+    function buildPhotoSlot(parts, slotNum) {
+      const [src, caption, metaTag] = parts;
+      const fig = el('figure', 'photo-slot-figure');
+
+      // Architectural placeholder shown automatically until user places the real photo file
+      const ph = el('div', 'photo-slot-placeholder');
+      const camSvg = svgNode('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      camSvg.append(
+        svgNode('rect', { x: 3, y: 5, width: 18, height: 14, rx: 1.5 }),
+        svgNode('circle', { cx: 12, cy: 12, r: 3.5 }),
+        svgNode('path', { d: 'M8 5l1.5-2h5L16 5' })
+      );
+      ph.append(
+        camSvg,
+        el('div', 'photo-slot-badge', `FIELD VISIT PHOTO 0${slotNum}`),
+        el('div', 'photo-slot-hint', src || `./assets/eu-visit-${slotNum}.jpg`)
+      );
+      fig.appendChild(ph);
+
+      if (src) {
+        const img = document.createElement('img');
+        img.className = 'photo-slot-img';
+        img.src = src;
+        img.alt = caption || `Field visit photo ${slotNum}`;
+        img.addEventListener('error', () => { img.style.display = 'none'; });
+        fig.appendChild(img);
+      }
+
+      const cap = el('figcaption', 'photo-slot-caption');
+      if (metaTag) cap.appendChild(el('span', 'photo-slot-meta', metaTag));
+      cap.appendChild(el('span', '', caption || `實地訪視照片 0${slotNum}`));
+      fig.appendChild(cap);
+      return fig;
     }
 
     function buildSeabedSvg(kind) {
