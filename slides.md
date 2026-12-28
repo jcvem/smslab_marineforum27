@@ -69,7 +69,7 @@ veil: none
 globe: 120.2, 23.95, 5.20, 0.50, 0.52, 0.24, normal
 eyebrow: 03 · SUBSEA CABLE RISK ASYMMETRY
 
-# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠
+# 命脈與黑洞：佔 ==9%== 成本，卻引發 !!75–80% 理賠!!
 
 - [stack-left: 9 | 風場總建置成本 CAPEX [12] | 9% | 海底電纜成本佔比]
 - [stack-right: 78 | 離岸風場保險理賠總額（歐美統計）[12] | 75–80% | 海纜事故理賠黑洞]
@@ -90,7 +90,7 @@ veil: horizon
 globe: 120.3, 23.65, 5.10, 0.54, 0.45, 0.36, monsoon
 eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
 
-# 不是歐洲故事：2025 臺灣海域的!!真實代價
+# 不是歐洲故事：2025 臺灣海域的!!真實代價!!
 
 - [col1: DKK 300M | 大彰化 2b 輸出海纜受損（2025/08）[15,16] | 併網延宕至 2026 Q3，造成沃旭 FY2025 約 3 億丹麥克朗（~4,000 萬歐元）獲利衝擊。]
 - [col2: 7 起故障 | 臺灣通訊海纜障礙（MODA, 2026）[17,18] | 2025 年共 7 起海纜障礙，近岸以船錨勾損與漁撈人為破壞為主（含 3 起明確錨損，2 起涉權宜輪）。]
@@ -130,7 +130,7 @@ veil: rightshade
 globe: 121.6, 23.35, 5.10, 0.72, 0.50, 0.22, slow
 eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
 
-# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點
+# 邁向浮式與洋流能：動態海纜!!四大疲勞熱點!!
 
 - [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受浮台運動最大曲率與應力集中]
 - [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — Lazy-wave 緩衝拱段夾具邊緣磨損與滑移]
@@ -151,7 +151,7 @@ veil: horizon
 globe: 120.2, 23.85, 4.90, 0.50, 0.50, 0.24, normal
 eyebrow: 07 · MONITORING BLIND SPOT
 
-# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅
+# 監測盲區：僅掌握 30% 老化，漏掉 !!70% 外部威脅!!
 
 - [split: 30 | 內部劣化機制 [14,22,23] | 70 | 外部／環境物理損傷（主要監測缺口）[14,22,23]]
 - [left: 內部機制（~30%） | 電氣或熱老化、施工暗傷｜現行對策：施工風險評估、完工測試（DAC/PD）、光纖測溫（DTS）。]
@@ -166,8 +166,8 @@ Notes:
 
 layout: europe-overview
 theme: deep
-veil: band
-globe: 2.5, 56.5, 2.75, 0.72, 0.50, 0.50, normal
+veil: left
+globe: 8.0, 46.0, 0.96, 0.70, 0.50, 0.92, normal
 eyebrow: 08 · EUROPEAN OCEAN ENERGY STATUS & EXPERIENCE
 
 # 歐洲海洋能現況：從==實海驗證到系統化運維==
@@ -187,7 +187,7 @@ Notes:
 layout: field-gallery
 theme: sea
 veil: topshade
-globe: -1.5, 57.5, 3.05, 0.50, 0.50, 0.28, normal
+globe: 4.0, 48.0, 1.00, 0.50, 0.50, 0.62, normal
 eyebrow: 09 · EUROPEAN FIELD VISITS & LESSONS LEARNED
 
 # 歐洲實地訪視紀實：==現場觀察與在地借鏡==
@@ -234,7 +234,7 @@ veil: none
 globe: 120.1, 24.05, 5.30, 0.56, 0.48, 0.24, monsoon
 eyebrow: 11 · NARROW WEATHER WINDOW & VESSEL LIMITS
 
-# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限
+# 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限!!
 
 - [calendar: 4-10 | 4–10 月主要可作業季 | 11–3 月東北季風受限]
 - [wave-bar: 1.09 | 1.97 | 西岸年均有效波高 [24] | 1.09 – 1.97 m | jade]
@@ -254,7 +254,7 @@ veil: horizon
 globe: 120.2, 23.95, 5.50, 0.50, 0.52, 0.20, slow
 eyebrow: 12 · DYNAMIC SEABED HAZARDS
 
-# 埋深不是一勞永逸：!!三大海床動態威脅
+# 埋深不是一勞永逸：!!三大海床動態威脅!!
 
 - [seabed: liquefaction | >10 m | 地震土壤液化 [26,27] | 彰化外海局部可液化土層 >10 m，強震時土壤瞬間喪失支撐力導致海纜錯位。]
 - [seabed: scour | 1.0–1.5D | 基礎劇烈淘刷 | 強流沖刷海床；彰濱氣象塔即便有拋石防護，半年內高程仍持續變動（設計須預留 1.0–1.5D 淘刷深度）。]
