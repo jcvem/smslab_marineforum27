@@ -473,9 +473,9 @@ layout: glossary
 theme: sea
 veil: none
 globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.14, slow
-eyebrow: BACKUP · INSTITUTIONS & ORGANIZATIONS
+eyebrow: APPENDIX · INSTITUTIONS & ORGANIZATIONS
 
-# 預備頁：機構與專業組織完整名稱對照表
+# 機構與專業組織完整名稱對照表
 
 - [org: MODA | 數位發展部 | Ministry of Digital Affairs, Taiwan]
 - [org: OSHA | 勞動部職業安全衛生署 | Occupational Safety and Health Administration, MOL]
