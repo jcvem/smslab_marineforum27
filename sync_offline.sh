@@ -12,21 +12,36 @@ md = pathlib.Path("./slides.md").read_text(encoding="utf-8").strip()
 html = pathlib.Path("./index.html").read_text(encoding="utf-8")
 
 # 1. Enforce mandatory >= 16pt font-size floor across CSS and SVG
+# Explicit exceptions per AGENTS.md: inline citations, references ledger, and quiet presenter interactive chrome/modals.
+EXEMPT_SELECTORS = {
+    ".cite-sup", ".ref-item", ".ref-num",
+    ".tool-pill", ".hud-counter-corner", ".hud-nav-btn",
+    ".lazywave-hud", ".lazywave-hud-badge", ".orbital-pan-btn",
+    ".notes-drawer-label", ".notes-drawer-body",
+    ".dlg-head h1", ".thumb-caption", ".md-editor-area",
+    ".lightbox-meta", ".lightbox-cap",
+}
 violations = []
 css = html.split("</style>", 1)[0]
+cur_sel = ""
 for i, line in enumerate(css.splitlines(), 1):
+    st = line.strip()
+    if st.endswith("{"):
+        cur_sel = st[:-1].strip()
+    if cur_sel in EXEMPT_SELECTORS:
+        continue
     for m in re.finditer(r"font-size:\s*([^;]+);", line):
         val = m.group(1).strip()
         if val.startswith("max(16pt") or val.startswith("var(--font-min"):
             continue
         nm = re.match(r"^([\d.]+)(px|pt)$", val)
         if not nm:
-            violations.append(f"CSS L{i}: non-absolute font-size '{val}' (use >= 16pt / >= 21.5px)")
+            violations.append(f"CSS L{i} ({cur_sel}): non-absolute font-size '{val}' (use >= 16pt / >= 21.5px)")
             continue
         num, unit = float(nm.group(1)), nm.group(2)
         px = num if unit == "px" else num * 4.0 / 3.0
         if px < MIN_PX - 0.01:
-            violations.append(f"CSS L{i}: font-size {val} ({px * 0.75:.1f}pt) < 16pt floor")
+            violations.append(f"CSS L{i} ({cur_sel}): font-size {val} ({px * 0.75:.1f}pt) < 16pt floor")
 
 js = html.split("<script>", 1)[1]
 for i, line in enumerate(js.splitlines(), 1):

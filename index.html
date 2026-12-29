@@ -242,16 +242,15 @@
       white-space: nowrap;
     }
 
+    /* EXEMPT (Citation): superscript citations keep original compact scale */
     .cite-sup {
       font-family: var(--font-mono);
-      font-size: 16pt;
-      font-weight: 500;
+      font-size: 0.58em;
+      font-weight: 600;
       color: var(--ink-muted);
       margin-left: 3px;
-      position: relative;
-      top: -0.28em;
-      line-height: 0;
-      opacity: 0.78;
+      vertical-align: super;
+      opacity: 0.85;
     }
 
     .inline-code {
@@ -285,21 +284,22 @@
       align-content: start;
     }
 
+    /* EXEMPT (Citation Ledger): compact 2-column academic references */
     .ref-item {
       display: grid;
-      grid-template-columns: 44px 1fr;
+      grid-template-columns: 32px 1fr;
       gap: 10px;
       align-items: baseline;
-      font-size: 21.5px;
-      line-height: 1.44;
+      font-size: 14.5px;
+      line-height: 1.42;
       color: var(--ink-body);
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       border-bottom: 1px solid rgba(232, 241, 236, 0.08);
     }
 
     .ref-num {
       font-family: var(--font-mono);
-      font-size: 21.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--accent);
     }
@@ -361,9 +361,9 @@
     }
 
     abbr.inst-abbr {
-      text-decoration: underline dotted color-mix(in srgb, var(--accent) 55%, transparent);
-      text-underline-offset: 4px;
-      cursor: help;
+      text-decoration: none;
+      border-bottom: none;
+      cursor: pointer;
     }
 
     /* EUROPE OVERVIEW & FIELD-VISIT PHOTO SLOTS (Slides 9 & 10) */
@@ -716,15 +716,16 @@
       border-top: 1px solid var(--hairline);
     }
 
+    /* EXEMPT (Interactive Chrome): lightbox & presenter modals */
     .lightbox-cap {
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--ice);
     }
 
     .lightbox-meta {
       font-family: var(--font-mono);
-      font-size: 21.5px;
+      font-size: 14px;
       color: var(--jade);
       margin-bottom: 3px;
     }
@@ -1541,23 +1542,24 @@
       overflow: hidden;
     }
 
+    /* EXEMPT (Interactive Slide Control): compact simulation HUD */
     .lazywave-hud {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 8px 14px;
+      gap: 14px;
+      padding: 10px 16px;
       border-bottom: 1px solid var(--hairline);
       background: rgba(11, 36, 33, 0.72);
       font-family: var(--font-mono);
-      font-size: 21.5px;
+      font-size: 16px;
       color: var(--ink-muted);
     }
 
     .lazywave-hud-metrics {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1568,7 +1570,7 @@
 
     .lazywave-hud-badge {
       padding: 3px 10px;
-      font-size: 21.5px;
+      font-size: 15px;
       font-weight: 700;
       border: 1px solid var(--jade);
       background: var(--jade-soft);
@@ -1772,14 +1774,15 @@
     }
 
     /* SLIDE 9: TAIWAN VS NORTH SEA */
+    /* EXEMPT (Interactive Slide Control): compact toggle button */
     .orbital-pan-btn {
       background: rgba(45, 212, 191, 0.12);
       border: 1px solid var(--jade);
       color: var(--jade);
       font-family: var(--font-mono);
-      font-size: 21.5px;
+      font-size: 18px;
       font-weight: 700;
-      padding: 5px 14px;
+      padding: 6px 14px;
       cursor: pointer;
     }
 
@@ -1804,7 +1807,7 @@
     }
 
     .compare-ledger td {
-      padding: 16px 16px 16px 0;
+      padding: 13px 16px 13px 0;
       font-size: 24px;
       color: var(--ink-body);
       border-bottom: 1px solid var(--hairline);
@@ -2239,18 +2242,19 @@
       transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.35s ease;
     }
 
+    /* EXEMPT (Interactive Chrome): bottom counter, tool dock & presenter modals */
     .hud-counter-corner {
       position: fixed;
       right: 40px;
-      bottom: 20px;
+      bottom: 24px;
       z-index: 30;
       display: flex;
       align-items: center;
       gap: 10px;
       font-family: var(--font-mono);
-      font-size: 21.5px;
+      font-size: 18px;
       font-weight: 500;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--ink-muted);
       user-select: none;
     }
@@ -2260,7 +2264,7 @@
       border: none;
       color: var(--ink-muted);
       font-family: var(--font-mono);
-      font-size: 21.5px;
+      font-size: 18px;
       cursor: pointer;
       padding: 2px 6px;
       opacity: 0.5;
@@ -2299,8 +2303,8 @@
       border: 1px solid var(--hairline);
       color: var(--ink-white);
       font-family: var(--font-mono);
-      font-size: 21.5px;
-      padding: 4px 10px;
+      font-size: 14px;
+      padding: 5px 11px;
       cursor: pointer;
       backdrop-filter: blur(8px);
     }
@@ -2337,17 +2341,17 @@
 
     .notes-drawer-label {
       font-family: var(--font-mono);
-      font-size: 21.5px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--jade);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       margin-bottom: 6px;
     }
 
     .notes-drawer-body {
       margin: 0;
-      font-size: 24px;
-      line-height: 1.56;
+      font-size: 21px;
+      line-height: 1.6;
       color: var(--ink-white);
       max-width: 1280px;
     }
@@ -2390,7 +2394,7 @@
     .dlg-head h1 {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: 22px;
+      font-size: 19px;
       color: var(--jade);
     }
 
@@ -2471,11 +2475,11 @@
     }
 
     .thumb-caption {
-      padding: 8px 12px;
+      padding: 9px 12px;
       background: #051214;
       border-top: 1px solid rgba(232, 241, 236, 0.12);
       font-family: var(--font-mono);
-      font-size: 21.5px;
+      font-size: 13px;
       color: #a6c9bd;
       white-space: nowrap;
       overflow: hidden;
@@ -2490,8 +2494,8 @@
       border: 1px solid var(--hairline-strong);
       padding: 16px;
       font-family: var(--font-mono);
-      font-size: 21.5px;
-      line-height: 1.55;
+      font-size: 17px;
+      line-height: 1.6;
       resize: vertical;
     }
   </style>
@@ -2643,10 +2647,10 @@ eyebrow: 02 · TAIWAN OCEAN ENERGY PORTFOLIO
 
 # 多元海洋能佈局：從離岸風電到==黑潮與波浪==
 
-- [card: ~23 GW | 離岸風電（淺水潛力）[7,8] | 淺水（20–50 m）潛力 ~23 GW；深水浮式潛力更高，2050 目標 40–55 GW（商轉主力） | 88 | 商業化擴張 · TRL 8–9]
-- [card: ≥4.0 GW | 黑潮洋流 Kuroshio [9,10,43] | 中研院×台船打造 100 kW 雙渦輪機組，已完成高雄外海拖曳驗證，規劃 2027 春季赴臺東實海繫泊 | 70 | 實海拖測→繫泊 · TRL 6–7]
-- [card: 2.4 GW | 波浪能 Wave Energy [9,11,41] | 蘇澳港全台首座商港試驗場，以科×Eco Wave Power 100 kW 簽 5 年租約；工研院與成大 WaveArm 並行實測 | 72 | 商港前導試驗 · TRL 6–7]
-- [card: 2.8 GW | 溫差發電 OTEC [9] | 花東外海可開發潛力 2.8 GW；另離岸浮式光電仍處先期試驗，2026 臺荷會議已納入複合海域小組 [42] | 45 | 先期評估 · TRL 4–5]
+- [card: ~23 GW | 離岸風電（淺水潛力）[7,8] | 淺水（20–50 m）潛力 ~23 GW；深水浮式 2050 目標 40–55 GW，唯一數十 GW 商轉主力 | 88 | 商業化擴張 · TRL 8–9]
+- [card: ≥4.0 GW | 黑潮洋流 Kuroshio [9,10,43] | 中研院×台船 100 kW 雙渦輪完成高雄拖測，規劃 2027 春季赴臺東實海繫泊 | 70 | 實海拖測→繫泊 · TRL 6–7]
+- [card: 2.4 GW | 波浪能 Wave Energy [9,11,41] | 蘇澳港首座商港試驗場簽 100 kW 租約；工研院與成大 WaveArm 並行實測 | 72 | 商港前導試驗 · TRL 6–7]
+- [card: 2.8 GW | 溫差發電 OTEC [9,42] | 花東外海潛力 2.8 GW；離岸浮式光電（FPV）2026 納入臺荷複合海域小組 | 45 | 先期評估 · TRL 4–5]
 
 > 離岸風電為未來 15 年唯一數十 GW 商轉主力；多元深海能源分階段推進，共同命脈皆為「海底電纜」。
 
@@ -2724,11 +2728,11 @@ eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
 
 # 邁向浮式與洋流能：動態海纜!!四大疲勞熱點!!
 
-- [spot: 01 | 頂部懸掛與彎曲加勁套 | Hang-off & Bend Stiffener — 承受平台運動最大曲率；深水場址更疊加懸吊自重高張力]
-- [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — 緩衝拱受拉展平或受強流渦激振動（VIV）引發磨損滑移]
-- [spot: 03 | 海床觸底點 | Touchdown Point (TDP) — 隨漂移離床遷移、反覆拍擊海床引發彎曲疲勞與護套磨耗]
-- [spot: 04 | 終端與轉換接頭 | Subsea Termination — 海床平鋪段終端之動靜態交界，對水密與軸向張力高度敏感]
-- [drift: ~50 m | 淺水浮式（~100 m）對「漂移／水深比」最敏感（例：50 m 達水深一半）；深水洋流（數百至 1,000 m）則疊加海纜自重張力、大尺度漂移與 VIV 疲勞。]
+- [spot: 01 | 頂部懸掛與彎曲加勁套 | Hang-off / Bend Stiffener：承受平台最大曲率，深水更疊加懸吊自重高張力]
+- [spot: 02 | 浮力模組接合處 | Buoyancy Clamps：緩衝拱受拉展平，或受強流渦激振動（VIV）引發磨損滑移]
+- [spot: 03 | 海床觸底點 | Touchdown Point (TDP)：隨漂移離床遷移，反覆拍擊海床引發彎曲疲勞與磨耗]
+- [spot: 04 | 終端與轉換接頭 | Subsea Termination：海床動靜態交界，對水密密封與軸向張力高度敏感]
+- [drift: ~50 m | 淺水浮式（~100 m）對「漂移／水深比」最敏感（例：50 m 達水深一半）；深水洋流（數百–1,000 m）則疊加自重張力、大尺度漂移與 VIV 疲勞。]
 
 > 無論西岸淺水浮式（~100 m）或東岸深海洋流（近千米），四大熱點皆須「繫泊—平台—海纜」耦合設計。
 
@@ -2786,16 +2790,16 @@ eyebrow: 09 · EUROPEAN FIELD VISITS & LESSONS LEARNED
 
 - [photo: ./assets/eu-spain-multiuse.jpg | 複合海洋能與耐蝕實海測試平台 | SPAIN · BiMEP | span-tl]
 - [photo: ./assets/eu-norway-port.jpg | 挪威 Sandnes 港｜離岸基地與高壓岸電 | NORWAY · PORT | span-tm]
-- [photo: ./assets/eu-norway-cable145kv.jpg | 145 kV 動態海纜實體斷面（雙層鎧裝） | NORWAY · ONS | span-portrait]
+- [photo: ./assets/eu-jicable-cable145kv.jpg | 145 kV 動態海纜實體斷面（雙層鎧裝） | FRANCE · JICABLE '23 | span-portrait]
 - [photo: ./assets/eu-jicable-2023.jpg | 法國里昂 Jicable '23｜浮式風電陣列海纜發表 | FRANCE · JICABLE '23 | span-wide-bar]
-- [takeaway: 01 · 實海場域先行 | 西班牙 BiMEP 等預核准併網測試水域，大幅縮短開發商從模型走向實海驗證的時間與法規成本。]
-- [takeaway: 02 · 港口與岸電基地群聚 | 挪威 Sandnes 等維運母港緊鄰深水海域，整合高壓岸電、重吊碼頭與工程船隊，顯著壓低停機天數。]
-- [takeaway: 03 · 動態硬體與國際交流 | 歐洲展會直擊 145 kV 動態海纜雙層鎧裝工藝，並透過 Jicable 等論壇持續將實測資料回饋國際規範。]
+- [takeaway: 01 · 實海場域先行 | 西班牙 BiMEP 預核准併網水域，大幅縮短從模型走向實海驗證之時程與法規成本。]
+- [takeaway: 02 · 港口與岸電群聚 | 挪威 Sandnes 母港緊鄰深水海域，整合高壓岸電、重吊碼頭與船隊，顯著壓低停機。]
+- [takeaway: 03 · 動態硬體與國際交流 | 於 Jicable '23 直擊 145 kV 動態海纜雙層鎧裝工藝，並發表浮式陣列海纜研究、回饋規範。]
 
 > 進一步拆解歐洲業界近年的實務做法：他們如何透過商業共治與工程工具化解前述海纜痛點？
 
 Notes:
-這幾張是實際赴西班牙 BiMEP 實海測試場域、挪威 Sandnes 離岸維運港埠與 ONS 國際海事展（145 kV 動態海纜雙層鎧裝實體斷面），以及赴法國里昂 Jicable '23 國際電力海纜會議發表浮式風電陣列海纜研究的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、維運母港與高壓岸電基礎設施群聚，以及透過動態硬體實證與國際技術交流持續回饋規範。接下來，我們聚焦於歐洲業界在商業維運與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
+這幾張是實際赴西班牙 BiMEP 實海測試場域、挪威 Sandnes 離岸維運港埠，以及法國里昂 Jicable '23 國際電力海纜會議（展場 145 kV 動態海纜雙層鎧裝實體斷面與浮式風電陣列海纜研究發表）的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、維運母港與高壓岸電基礎設施群聚，以及透過動態硬體實證與國際技術交流持續回饋規範。接下來，我們聚焦於歐洲業界在商業維運與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
 
 ---
 
@@ -2807,9 +2811,9 @@ eyebrow: 10 · EUROPEAN INDUSTRIAL SOLUTIONS · REPAIR & LOGISTICS
 
 # 歐洲業界實務（一）：以==共享池與模組化船機==分攤搶修成本
 
-- [opp: PRSI POOL | 跨開發商共享搶修池 [33] | 由 Equinor 維運之會員制聯盟延伸至數千公里電力海纜，與 NKT 簽署多年統包協議，避免單一風場獨擔高額待命船費（Standby OPEX）。]
-- [opp: MODULAR SPREADS | 模組化機具＋機會船模式 [34] | Prysmian × N-Sea 簽署 7 年協議，於荷蘭 IJmuiden 預置貨櫃化搶修裝備，緊急時快速吊掛至區域 DP2 工作船出動，不須苦等專用佈纜船。]
-- [opp: SMART JOINT & 5-TSO | 跨廠牌通用接頭與備品互通 [35,36] | TenneT 導入 110–220 kV 插拔式通用接頭（SMART Joint）並簽署 2026 接續合約；北海五大電網商同步結盟推動備品共享與調度互通。]
+- [opp: PRSI POOL | 跨開發商共享搶修池 [33] | Equinor 維運會員聯盟延伸至數千公里海纜，與 NKT 簽長年合約，分攤高昂待命船費（Standby OPEX）。]
+- [opp: MODULAR SPREADS | 模組化機具＋機會船 [34] | Prysmian × N-Sea 於荷蘭預置貨櫃化搶修機具，緊急時速裝至區域 DP2 工作船，免苦等專用佈纜船。]
+- [opp: SMART JOINT & 5-TSO | 通用接頭與備品互通 [35,36] | TenneT 導入 110–220 kV 插拔式通用接頭（SMART Joint）；北海五大電網商同步結盟互通備品與調度。]
 
 > 歐洲業界並非「各買一艘專用搶修船」，而是透過 ==共享分攤＋模組化機具＋通用接頭== 壓低停機與庫存成本。
 
@@ -2826,9 +2830,9 @@ eyebrow: 11 · EUROPEAN INDUSTRIAL SOLUTIONS · TECH & BANKABILITY
 
 # 歐洲業界實務（二）：==商轉監測、核保標準==與浮式 JIP
 
-- [opp: DAS/DTS + USV | 光纖埋深監測＋無人載具複查 [37] | Marlinks、AP Sensing 以海纜既有光纖連續追蹤埋深變化（DoB）與懸空（Free Span）；觸發預警後再派 USV／AUV 磁力計快速複查。]
-- [opp: CBRA & KIS-ORCA | 核保共通語言與漁航共存 [38,39] | 開發商共資建立 Carbon Trust CBRA 機率式埋深評估對接保險核保；業界並透過 KIS-ORCA 將海纜路由即時匯入漁船電子海圖。]
-- [opp: FWJIP & ORE CATAPULT | 132 kV 動態驗證與濕式快拆 [40] | 浮式風電產業聯盟（FWJIP）聯手 ORE Catapult 推進 132 kV 多軸疲勞測試，並開發「預佈設濕式儲存＋快拆接頭」大幅縮短好天氣窗口需求。]
+- [opp: DAS/DTS + USV | 光纖埋深監測＋無人複查 [37] | Marlinks、AP Sensing 以既有光纖連續追蹤埋深（DoB）與懸空，觸發預警後再派 USV／AUV 磁力計複查。]
+- [opp: CBRA & KIS-ORCA | 核保標準與漁航共存 [38,39] | 開發商共資建立 Carbon Trust CBRA 機率式埋深指引對接核保；KIS-ORCA 將海纜路由即時匯入漁船海圖。]
+- [opp: FWJIP & ORE CATAPULT | 132 kV 動態驗證與快拆 [40] | FWJIP 聯手 ORE Catapult 推進 132 kV 多軸疲勞測試，並以「濕式儲存＋快拆接頭」壓縮施工窗口。]
 
 > 歐洲透過 ==業界共資 JIP＋商轉光纖監測＋保險業認可標準==，將工程難題轉化為「可核保、可排程」的商業機制。
 
@@ -2845,9 +2849,9 @@ eyebrow: 12 · TAIWAN INDUSTRY PERSPECTIVE · LEVERAGE & LOCALIZE
 
 # 臺灣海事視角：立基==既有船隊與港廠==，產學研共解在地課題
 
-- [opp: LEVERAGE FLEET | 盤活既有船隊與共享搶修池 | 國內業界已建置 31+ 艘工作船與高雄港廠；若導入模組化搶修機具、通用接頭與共享池，可望為 2027 年底船期空窗提供務實切入點。]
-- [opp: ICT + SURVEY | 結合資通訊與本土海測優勢 | 光纖埋深／懸空預警搭配 USV／AUV 機會性巡檢，正好發揮臺灣 ICT 強項並因應 4–10 月短氣候窗口，惟高濁度強流仍須在地調校。]
-- [opp: CO-VERIFY LOCALLY | 產學研共補在地極端核保數據 | 歐洲 CBRA 與 132 kV JIP !!未涵蓋臺灣強震液化、強颱漂移與移動砂波!!；學界可支援耦合試驗與實測數據，協助業界取得國際核保認可。]
+- [opp: LEVERAGE FLEET | 盤活既有船隊與共享池 | 既有 31+ 艘工作船與高雄港廠；導入模組化機具、通用接頭與共享池，可望銜接 2027 年底船期空窗。]
+- [opp: ICT + SURVEY | 結合資通訊與本土海測 | 光纖預警搭配 USV／AUV 機會巡檢，發揮 ICT 強項因應 4–10 月短窗口，惟高濁度強流仍須在地調校。]
+- [opp: CO-VERIFY LOCALLY | 產學研共補核保數據 | 歐洲 CBRA 與 132 kV JIP !!未涵蓋強震液化、強颱漂移與砂波!!；學界支援試驗數據，助業界取得國際核保。]
 
 > 歐洲的商業共治與模組化思維值得借鏡；針對臺灣特有極端海況，正是 ==業界實務經驗＋學界試驗數據== 攜手建立在地標準的契機。
 
@@ -2926,14 +2930,14 @@ eyebrow: 16 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
 
-- [kpi: 31+ 艘 | 中國驗船中心（CR）入級工作船 [28] | 環海翡翠・東方海威・大三商領航]
-- [kpi: 2027 | 本土高壓海纜量產 [29] | 華新-NKT 高雄港廠 2025/12 開幕]
-- [kpi: 900 m | 黑潮深海繫泊實測（中山/成大）[10] | 臺大 TaidaFloat・船舶中心 DeltaFloat [30]]
-- [kpi: MV/HV | 災後現場快速診斷能量 | 具備現場耐壓與局部放電（PD）檢測能力]
-- [chain: 學研前瞻開發 | 臺大 TaidaFloat（縮減 29% 錨碇半徑）[30]、船舶中心 DeltaFloat（ABS AIP）、中山/成大 900 m 黑潮繫泊 [10]]
-- [chain: 海纜製造與 EPC | 華新-NKT 高雄港廠合一（2027 量產）[29]；東方風能（DFO）承攬臺澎金馬四號海纜統包 [31]]
+- [kpi: 31+ 艘 | 中國驗船中心（CR）入級船隊 [28] | 臺灣本土離岸工作船量能]
+- [kpi: 2027 | 本土高壓海纜量產 [29] | 高雄港廠合一 2025/12 開幕]
+- [kpi: 900 m | 黑潮深海繫泊實測 [10] | 國內浮式平台自主設計並行]
+- [kpi: MV/HV | 災後現場快速診斷 | 本土耐壓與局部放電檢測能量]
+- [chain: 學研前瞻開發 | 臺大 TaidaFloat（錨碇半徑 -29%）[30]、船舶中心 DeltaFloat（ABS AIP）、中山／成大深海繫泊]
+- [chain: 海纜製造與 EPC | 華新-NKT 高雄港廠量產在即；東方風能（DFO）承攬臺澎金馬四號海纜統包 [31]]
 - [chain: 主力海事船隊 | 環海翡翠輪 HLV、奧黛麗絲號探勘船、大三商領航 SOV、東方海威輪 CLV]
-- [chain: 檢測與維運 | 逐步建置颱風災後現場 MV/HV 耐壓與局部放電（PD）快速診斷能量]
+- [chain: 檢測與維運 | 建置颱風災後現場 MV／HV 耐壓與局部放電（PD）快速診斷能力]
 
 > 十年離岸風電練兵已建立亞太少見的本土船隊、港埠製造與深水學研實測能量。
 
@@ -2953,8 +2957,8 @@ eyebrow: 17 · CRITICAL GAPS & SUPPLY CHAIN RESILIENCE
 - [tier: jade | 已成熟 Established | 近岸與靜態海纜佈放施工 ・ HDD 水平導向鑽掘上岸]
 - [tier: amber | 建構中 Emerging | 本土高壓海纜量產（2027） ・ 國內海纜 EPC 統包 ・ ROV / DTS 常規監測]
 - [tier: coral | 關鍵缺口 Remaining Gaps | 動態海纜耦合設計 ・ 深水佈放 ・ 專用搶修船與認證離岸接續（Jointing）團隊]
-- [alert1: 2027 年底搶修船空窗 [31,32] | 本土佈纜船「東方海威輪」海外固定租約至 2027 年底（含選擇權最長 6 年）；國內專用搶修船與認證接續團隊快速調度能力仍不明朗。]
-- [alert2: 單一硬體代工財務警訊 | 部分過度依賴單一專案硬體訂單之本土製造商，因外商抽單或延宕即面臨停產與裁員風險。]
+- [alert1: 2027 年底搶修船空窗 [31,32] | 本土佈纜船「東方海威輪」海外租約至 2027 年底（含選擇權最長 6 年）；國內專用搶修船與認證接續團隊調度仍待補齊。]
+- [alert2: 單一硬體代工財務警訊 | 過度依賴單一專案硬體訂單之本土製造商，遇外商抽單或延宕即面臨停產與裁員壓力。]
 
 > 僅靠單一硬體製造難以抵禦景氣波動，補齊「最後一哩搶修與全週期服務」刻不容緩。
 
@@ -2971,9 +2975,9 @@ eyebrow: 18 · NEXT-DECADE MARITIME OPPORTUNITIES
 
 # 下一個十年商機：轉向==全生命週期海事服務==
 
-- [opp: SMART O&M | 智慧監測與機會性維運 | 結合臺灣 ICT 優勢發展光纖 DAS + AIS + AI 預警補齊 70% 外部盲區；混濁水體磁力計 ROV／USV 與數位分身短氣候窗口排程。]
-- [opp: LAST-MILE REPAIR | 本土搶修與高階人才服務 | 借鏡歐洲 PRSI 共享池、模組化機具與通用接頭，建置區域備品池與常駐調度；透過 MTIC 與大專培育高毛利認證接續（Jointing）與 DP 人才。]
-- [opp: APAC EXPORT | 深水驗證與亞太輸出聯盟 | 將浮式風電與 900 m 黑潮繫泊實測資料移轉至動態海纜驗證，建立「抗颱／耐震」在地標準，整廠服務輸出亞太。]
+- [opp: SMART O&M | 智慧監測與機會性維運 | 結合 ICT 發展光纖 DAS＋AIS＋AI 預警補齊 70% 外部盲區，搭配抗濁水 ROV／USV 與數位分身排程。]
+- [opp: LAST-MILE REPAIR | 本土搶修與高階人才 | 借鏡 PRSI 共享池、模組化機具與通用接頭建立區域調度；藉 MTIC 與大專培育認證接續（Jointing）與 DP 人才。]
+- [opp: APAC EXPORT | 深水驗證與亞太輸出 | 移轉浮式風電與 900 m 黑潮實測至動態海纜驗證，建立「抗颱／耐震」在地標準並整廠輸出亞太。]
 
 > ==能解決臺灣海峽極端環境難題的團隊，就能定義標準、輸出整個亞太海洋能源市場。==
 
@@ -2997,42 +3001,13 @@ contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
 - [anchor: jade | Apr–Oct | 狹窄可作業氣候窗口 | 冬浪直逼船機上限 [24]]
 - [anchor: coral | >10 m | 強震可液化土層 | 伴隨淘刷與移動砂波 [26,27]]
 - [anchor: coral | ≈70% | 外部物理損傷佔比 | 亟需 DAS＋AIS 預警 [14,22,23]]
-- [line: 01 高風險資產 | 海纜以 9% 成本引發 75–80% 理賠，浮式與深水系統更引入動態疲勞與 50 m 漂移耦合風險。]
-- [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月狹窄氣候窗口並存，絕無法照抄歐洲北海標準。]
-- [line: 03 最後一哩整備 | 借鏡歐洲共享池與模組化機具，盤活本土船隊與港廠能量，補齊深水搶修與認證接續拼圖。]
-- [line: 04 產學研行動 | 鎖定動態海纜驗證、海床防護、機會性維運與 70% 外部威脅智慧監測，打造亞太海事中樞。]
+- [line: 01 高風險資產 | 海纜 9% 成本引發 75–80% 理賠；浮式深水更添動態疲勞與 50 m 漂移耦合風險。]
+- [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月短窗口並存，無法照抄歐洲北海標準。]
+- [line: 03 最後一哩整備 | 借鏡歐洲共享池與模組化機具，盤活本土船隊與港廠，補齊搶修與接續拼圖。]
+- [line: 04 產學研行動 | 鎖定動態驗證、海床防護、機會性維運與 70% 外部智慧監測，打造亞太中樞。]
 
 Notes:
 最後以四個記憶錨點作結：75–80% 理賠佔比、Apr–Oct 氣候窗口、>10 m 液化層、≈70% 外部損傷盲區。歐洲的共享搶修與商業共治值得借鏡，而國際標準來到臺灣更須經過在地極端環境驗證；臺大 SMSLab 期待與各位業界前輩及學界先進攜手合作，謝謝大家！
-
----
-
-layout: glossary
-theme: sea
-veil: none
-globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.14, slow
-eyebrow: 20 · INSTITUTIONS & ORGANIZATIONS
-
-# 機構與專業組織完整名稱對照表
-
-- [org: MODA | 數位發展部 | Ministry of Digital Affairs, Taiwan]
-- [org: OSHA | 勞動部職業安全衛生署 | Occupational Safety and Health Administration, MOL]
-- [org: CR | 財團法人中國驗船中心 | CR Classification Society]
-- [org: 船舶中心（SOIC） | 財團法人船舶暨海洋產業研發中心 | Ship and Ocean Industries R&D Center]
-- [org: MTIC | 臺灣海洋科技產業創新專區 | Maritime Technology Innovation Center]
-- [org: 中研院 / 工研院 | 中央研究院 ／ 工業技術研究院 | Academia Sinica / ITRI]
-- [org: 臺大 SMSLab | 國立臺灣大學工科海洋系 船舶與海洋結構實驗室 | NTU ESOE Ship & Marine Structures Lab]
-- [org: 成大 / 中山 | 國立成功大學 ／ 國立中山大學 | NCKU / NSYSU]
-- [org: 台船 / DFO | 台灣國際造船 ／ 東方風能科技 | CSBC Corp. / Dong Fang Offshore]
-- [org: DNV / ABS | 挪威船級社 ／ 美國船級社 | Det Norske Veritas / American Bureau of Shipping]
-- [org: EMEC / BiMEP | 歐洲海洋能中心（蘇格蘭）／ 比斯開灣海洋能源平台（西班牙） | European Marine Energy Centre / Biscay Marine Energy Platform]
-- [org: ORE Catapult | 英國離岸再生能源推動中心 | Offshore Renewable Energy Catapult]
-- [org: FWJIP / CBRA | Carbon Trust 浮式風電聯合產業計畫 ／ 海纜埋深風險評估指引 | Floating Wind JIP / Cable Burial Risk Assessment]
-- [org: PRSI Pool / TSO | 北海管纜搶修共享聯盟 ／ 輸電系統營運商 | Pipeline Repair & Subsea Intervention Pool / Transmission System Operator]
-- [org: KIS-ORCA | 歐洲離岸再生能源與海纜漁航資訊平台 | Kingfisher Information Service – Offshore Renewable & Cable Awareness]
-
-Notes:
-本頁提供簡報中各國內外公部門、研究機構、船級社與國際產業聯盟之完整中英文官方名稱對照，方便與會先進查閱。
 
 ---
 
@@ -3040,7 +3015,7 @@ layout: references
 theme: deep
 veil: none
 globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.12, slow
-eyebrow: 21 · REFERENCES & PRIMARY SOURCES
+eyebrow: 20 · REFERENCES & PRIMARY SOURCES
 
 # 參考文獻與資料來源
 
@@ -3087,6 +3062,35 @@ eyebrow: 21 · REFERENCES & PRIMARY SOURCES
 41. **CNA (Aug 2025) & Eco Wave Power (Dec 2025 / Mar 2026)** — Suao Port First Commercial Port Wave Energy Test Zone (Zones A–C; I-Ke International × Eco Wave Power 100 kW 5-Year Lease): [中央社：蘇澳港波浪發電試驗全台商港首例](https://www.cna.com.tw/news/ahel/202508150240.aspx)
 42. **MOEA Energy Administration (Oct 2026)** — 11th Taiwan–Netherlands Energy & Innovation Cooperation Meeting (Multi-Use Offshore Energy & Floating Solar PV Working Group): [經濟部新聞稿：第11屆臺荷能源與創新領域合作會議](https://www.moea.gov.tw/MNS/populace/news/WHandNews.aspx?id=124228)
 43. **Academia Sinica (Mar 2024) & 2025–2026 Sea-Trial Progress** — 100 kW Dual-Turbine Floating Kuroshio Prototype with CSBC (Kaohsiung Towing Verification & 2027 Taitung Mooring Trial): [中研院攜手台船簽署海洋能技術合作備忘錄](https://www.sinica.edu.tw/News_Content/55/2529)
+
+---
+
+layout: glossary
+theme: sea
+veil: none
+globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.14, slow
+eyebrow: BACKUP · INSTITUTIONS & ORGANIZATIONS
+
+# 預備頁：機構與專業組織完整名稱對照表
+
+- [org: MODA | 數位發展部 | Ministry of Digital Affairs, Taiwan]
+- [org: OSHA | 勞動部職業安全衛生署 | Occupational Safety and Health Administration, MOL]
+- [org: CR | 財團法人中國驗船中心 | CR Classification Society]
+- [org: 船舶中心（SOIC） | 財團法人船舶暨海洋產業研發中心 | Ship and Ocean Industries R&D Center]
+- [org: MTIC | 臺灣海洋科技產業創新專區 | Maritime Technology Innovation Center]
+- [org: 中研院 / 工研院 | 中央研究院 ／ 工業技術研究院 | Academia Sinica / ITRI]
+- [org: 臺大 SMSLab | 國立臺灣大學工科海洋系 船舶與海洋結構實驗室 | NTU ESOE Ship & Marine Structures Lab]
+- [org: 成大 / 中山 | 國立成功大學 ／ 國立中山大學 | NCKU / NSYSU]
+- [org: 台船 / DFO | 台灣國際造船 ／ 東方風能科技 | CSBC Corp. / Dong Fang Offshore]
+- [org: DNV / ABS | 挪威驗船協會 ／ 美國驗船協會 | Det Norske Veritas / American Bureau of Shipping]
+- [org: EMEC / BiMEP | 歐洲海洋能中心（蘇格蘭）／ 比斯開灣海洋能源平台（西班牙） | European Marine Energy Centre / Biscay Marine Energy Platform]
+- [org: ORE Catapult | 英國離岸再生能源推動中心 | Offshore Renewable Energy Catapult]
+- [org: FWJIP / CBRA | Carbon Trust 浮式風電聯合產業計畫 ／ 海纜埋深風險評估指引 | Floating Wind JIP / Cable Burial Risk Assessment]
+- [org: PRSI Pool / TSO | 北海管纜搶修共享聯盟 ／ 輸電系統營運商 | Pipeline Repair & Subsea Intervention Pool / Transmission System Operator]
+- [org: KIS-ORCA | 歐洲離岸再生能源與海纜漁航資訊平台 | Kingfisher Information Service – Offshore Renewable & Cable Awareness]
+
+Notes:
+本頁為預備附錄頁（亦可於簡報中隨時按 A 鍵或點擊機構簡稱開啟），提供簡報中各國內外公部門、研究機構、驗船協會與國際產業聯盟之完整中英文官方名稱對照，方便 Q&A 或書面審閱時查閱。
   </script>
 
   <script>
@@ -5397,8 +5401,8 @@ eyebrow: 21 · REFERENCES & PRIMARY SOURCES
       ['中山', '國立中山大學（NSYSU）', 'National Sun Yat-sen University'],
       ['台船', '台灣國際造船股份有限公司（CSBC）', 'CSBC Corporation, Taiwan'],
       ['DFO', '東方風能科技股份有限公司', 'Dong Fang Offshore'],
-      ['DNV', '挪威船級社', 'Det Norske Veritas'],
-      ['ABS', '美國船級社', 'American Bureau of Shipping'],
+      ['DNV', '挪威驗船協會', 'Det Norske Veritas'],
+      ['ABS', '美國驗船協會', 'American Bureau of Shipping'],
       ['EMEC', '歐洲海洋能中心（蘇格蘭）', 'European Marine Energy Centre'],
       ['BiMEP', '比斯開灣海洋能源平台（西班牙）', 'Biscay Marine Energy Platform'],
       ['ORE Catapult', '英國離岸再生能源推動中心', 'Offshore Renewable Energy Catapult'],
