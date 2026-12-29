@@ -231,6 +231,10 @@
       color: var(--hot);
     }
 
+    .paren-keep {
+      white-space: nowrap;
+    }
+
     .cite-sup {
       font-family: var(--font-mono);
       font-size: 0.58em;
@@ -2543,8 +2547,8 @@ eyebrow: 02 · TAIWAN OCEAN ENERGY PORTFOLIO
 
 - [card: ~23 GW | 離岸風電（淺水潛力）[7,8] | 淺水（20–50 m）潛力 ~23 GW；深水浮式潛力更高，2050 目標 40–55 GW（商轉主力） | 88 | 商業化擴張 · TRL 8–9]
 - [card: ≥4.0 GW | 黑潮洋流 Kuroshio [9,10,43] | 中研院×台船打造 100 kW 雙渦輪機組，已完成高雄外海拖曳驗證，規劃 2027 春季赴臺東實海錨繫 | 70 | 實海拖測→錨繫 · TRL 6–7]
-- [card: 2.4 GW | 波浪能 Wave Energy [9,11,41] | 蘇澳港全台首座商港試驗場（以科×Eco Wave Power 100 kW 簽 5 年租約）；工研院與成大 WaveArm 並行實測 | 72 | 商港前導試驗 · TRL 6–7]
-- [card: 2.8 GW | 溫差發電 OTEC [9] | 花東外海可開發潛力 2.8 GW（另離岸浮式光電仍處先期試驗，2026 臺荷會議已納入複合海域小組 [42]） | 45 | 先期評估 · TRL 4–5]
+- [card: 2.4 GW | 波浪能 Wave Energy [9,11,41] | 蘇澳港全台首座商港試驗場，以科×Eco Wave Power 100 kW 簽 5 年租約；工研院與成大 WaveArm 並行實測 | 72 | 商港前導試驗 · TRL 6–7]
+- [card: 2.8 GW | 溫差發電 OTEC [9] | 花東外海可開發潛力 2.8 GW；另離岸浮式光電仍處先期試驗，2026 臺荷會議已納入複合海域小組 [42] | 45 | 先期評估 · TRL 4–5]
 
 > 離岸風電為未來 15 年唯一數十 GW 商轉主力；多元深海能源分階段推進，共同命脈皆為「海底電纜」。
 
@@ -3717,7 +3721,7 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
       const node = document.createElement(tag);
       if (cls) node.className = cls;
       if (txt) {
-        if (tag !== 'textarea' && tag !== 'code' && tag !== 'button' && /(\[\d+(?:,\s*\d+)*\]|`[^`]+`|==[^=]+==|!![^!]+(?:!!|$)|\*\*[^*]+\*\*)/.test(txt)) {
+        if (tag !== 'textarea' && tag !== 'code' && tag !== 'button' && /(\[\d+(?:,\s*\d+)*\]|`[^`]+`|==[^=]+==|!![^!]+(?:!!|$)|\*\*[^*]+\*\*|（[^（）]+）|\([^()]+\))/.test(txt)) {
           appendRichText(node, txt);
         } else {
           node.textContent = txt;
@@ -3744,9 +3748,16 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
       return svg;
     }
 
-    // Safe inline formatter supporting ==Jade==, !!Coral!! (and resilient to MD026 stripped trailing !!), **Bold**, *Italic*, `code`, [link](url), and [1,2] citations
+    // Estimate visual width in CJK ems so short/medium parentheticals stay unbroken on one line without overflowing narrow columns
+    function estimateEmWidth(str) {
+      let w = 0;
+      for (const ch of str) w += ch.charCodeAt(0) > 127 ? 1.0 : 0.55;
+      return w;
+    }
+
+    // Safe inline formatter supporting ==Jade==, !!Coral!! (and resilient to MD026 stripped trailing !!), **Bold**, *Italic*, `code`, [link](url), [1,2] citations, and unbroken (...)/（...） groups
     function appendRichText(parent, raw = '') {
-      const regex = /(==[^=]+==|!![^!]+(?:!!|$)|\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\)|\[\d+(?:,\s*\d+)*\]|\*[^*]+\*)/g;
+      const regex = /(==[^=]+==|!![^!]+(?:!!|$)|\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\)|(?:（[^（）]+）|\([^()]+\))(?:\s*\[\d+(?:,\s*\d+)*\])?|\[\d+(?:,\s*\d+)*\]|\*[^*]+\*)/g;
       let last = 0;
       let m;
       while ((m = regex.exec(raw)) !== null) {
@@ -3778,8 +3789,45 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
             a.href = lm[2];
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
-            a.textContent = lm[1];
+            appendRichText(a, lm[1]);
             parent.appendChild(a);
+          } else {
+            parent.appendChild(document.createTextNode(tok));
+          }
+        } else if (tok.startsWith('（') || tok.startsWith('(')) {
+          const pm = tok.match(/^(?:（([^（）]+)）|\(([^()]+)\))(?:\s*(\[\d+(?:,\s*\d+)*\]))?$/);
+          if (pm) {
+            const isFull = tok.startsWith('（');
+            const openP = isFull ? '（' : '(';
+            const closeP = isFull ? '）' : ')';
+            const inner = isFull ? pm[1] : pm[2];
+            const cite = pm[3];
+            const emW = estimateEmWidth(openP + inner + closeP);
+            if (emW <= 17.5) {
+              const s = document.createElement('span');
+              s.className = 'paren-keep';
+              s.appendChild(document.createTextNode(openP));
+              appendRichText(s, inner);
+              s.appendChild(document.createTextNode(closeP));
+              if (cite) {
+                const sup = document.createElement('sup');
+                sup.className = 'cite-sup';
+                sup.textContent = cite;
+                s.appendChild(sup);
+              }
+              parent.appendChild(s);
+            } else {
+              // Very long multi-clause parenthetical (e.g., long references): prevent orphan opening/closing brackets via Word Joiner
+              parent.appendChild(document.createTextNode(`${openP}\u2060`));
+              appendRichText(parent, inner);
+              parent.appendChild(document.createTextNode(`\u2060${closeP}`));
+              if (cite) {
+                const sup = document.createElement('sup');
+                sup.className = 'cite-sup';
+                sup.textContent = cite;
+                parent.appendChild(sup);
+              }
+            }
           } else {
             parent.appendChild(document.createTextNode(tok));
           }
