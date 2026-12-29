@@ -47,6 +47,11 @@
       --font-display: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-num: "Inter Tight", "Noto Sans TC", sans-serif;
       --font-mono: "IBM Plex Mono", "Noto Sans TC", monospace;
+
+      /* MANDATORY AUDITORIUM TYPOGRAPHY FLOOR (NEVER VIOLATE IN FUTURE REVISIONS):
+         Hard floor: 16pt (21.33px, enforced >= 21.5px) | Preferred body minimum: 18pt (24px) */
+      --font-min-hard: 16pt;
+      --font-min-body: 18pt;
     }
 
     body[data-theme="sea"] {
@@ -162,7 +167,7 @@
       transform-origin: center center;
       display: flex;
       flex-direction: column;
-      padding: 58px 88px 66px;
+      padding: 50px 78px 56px;
     }
 
     /* Staggered Entry Choreography */
@@ -208,9 +213,9 @@
 
     .slide-eyebrow {
       font-family: var(--font-mono);
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
@@ -239,17 +244,19 @@
 
     .cite-sup {
       font-family: var(--font-mono);
-      font-size: 0.58em;
-      font-weight: 600;
+      font-size: 16pt;
+      font-weight: 500;
       color: var(--ink-muted);
       margin-left: 3px;
-      vertical-align: super;
-      opacity: 0.85;
+      position: relative;
+      top: -0.28em;
+      line-height: 0;
+      opacity: 0.78;
     }
 
     .inline-code {
       font-family: var(--font-mono);
-      font-size: 0.88em;
+      font-size: max(16pt, 0.92em);
       padding: 2px 8px;
       background: var(--jade-soft);
       border: 1px solid var(--hairline);
@@ -280,19 +287,19 @@
 
     .ref-item {
       display: grid;
-      grid-template-columns: 32px 1fr;
+      grid-template-columns: 44px 1fr;
       gap: 10px;
       align-items: baseline;
-      font-size: 14.5px;
-      line-height: 1.42;
+      font-size: 21.5px;
+      line-height: 1.44;
       color: var(--ink-body);
-      padding-bottom: 6px;
+      padding-bottom: 8px;
       border-bottom: 1px solid rgba(232, 241, 236, 0.08);
     }
 
     .ref-num {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 21.5px;
       font-weight: 600;
       color: var(--accent);
     }
@@ -304,6 +311,59 @@
 
     .ref-item em {
       font-style: italic;
+    }
+
+    /* INSTITUTION GLOSSARY SLIDE & MODAL (Strict >= 16pt / 21.5px Floor) */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 36px;
+      overflow-y: auto;
+      max-height: 620px;
+      padding-right: 6px;
+      align-content: start;
+    }
+
+    .glossary-item {
+      padding: 8px 0 10px;
+      border-bottom: 1px solid var(--hairline);
+      min-width: 0;
+    }
+
+    .glossary-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .glossary-abbr {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .glossary-zh {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-white);
+      line-height: 1.35;
+    }
+
+    .glossary-en {
+      font-family: var(--font-mono);
+      font-size: 21.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    abbr.inst-abbr {
+      text-decoration: underline dotted color-mix(in srgb, var(--accent) 55%, transparent);
+      text-underline-offset: 4px;
+      cursor: help;
     }
 
     /* EUROPE OVERVIEW & FIELD-VISIT PHOTO SLOTS (Slides 9 & 10) */
@@ -356,8 +416,8 @@
 
     .eu-point-desc {
       margin: 0;
-      font-size: 21px;
-      line-height: 1.52;
+      font-size: 24px;
+      line-height: 1.48;
       color: var(--ink-body);
       text-wrap: pretty;
     }
@@ -412,11 +472,11 @@
     }
 
     .photo-slot-figure.slot-tm .photo-slot-img {
-      object-position: center 35%;
+      object-position: center 62%;
     }
 
     .photo-slot-figure.slot-portrait .photo-slot-img {
-      object-position: center 28%;
+      object-position: center 22%;
     }
 
     /* Clean non-overlapping bar layout for presentation/slide capture (Jicable '23) */
@@ -439,17 +499,17 @@
     .photo-slot-figure.slot-wide-bar .photo-slot-caption {
       background: rgba(7, 19, 17, 0.96);
       border-top: 1px solid var(--hairline-strong);
-      padding: 9px 16px;
+      padding: 8px 14px;
       display: flex;
       align-items: baseline;
-      gap: 12px;
-      font-size: 16.5px;
+      gap: 10px;
+      font-size: 21.5px;
     }
 
     .photo-slot-figure.slot-wide-bar .photo-slot-meta {
       display: inline;
       margin-bottom: 0;
-      font-size: 13.5px;
+      font-size: 21.5px;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -480,15 +540,15 @@
 
     .photo-slot-badge {
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 21.5px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--accent);
     }
 
     .photo-slot-hint {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 21.5px;
       color: var(--ink-muted);
       padding: 4px 10px;
       border: 1px dashed var(--hairline-strong);
@@ -497,27 +557,27 @@
     .photo-slot-caption {
       position: relative;
       z-index: 2;
-      padding: 22px 16px 12px;
-      background: linear-gradient(180deg, transparent 0%, rgba(7, 19, 17, 0.84) 44%, rgba(7, 19, 17, 0.96) 100%);
-      font-size: 17.5px;
+      padding: 18px 14px 10px;
+      background: linear-gradient(180deg, transparent 0%, rgba(7, 19, 17, 0.86) 40%, rgba(7, 19, 17, 0.96) 100%);
+      font-size: 21.5px;
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.3;
       color: var(--ice);
     }
 
     .eu-overview-grid .photo-slot-caption {
-      padding: 28px 20px 16px;
-      font-size: 19px;
+      padding: 24px 18px 14px;
+      font-size: 22px;
     }
 
     .photo-slot-meta {
       display: block;
       font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 21.5px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.03em;
       color: var(--jade);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .field-gallery-stack {
@@ -551,7 +611,7 @@
     .field-takeaway-col:last-child { border-right: none; padding-right: 0; }
 
     .field-takeaway-title {
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--accent);
       margin-bottom: 6px;
@@ -559,8 +619,8 @@
 
     .field-takeaway-desc {
       margin: 0;
-      font-size: 19px;
-      line-height: 1.48;
+      font-size: 22px;
+      line-height: 1.44;
       color: var(--ink-body);
       text-wrap: pretty;
     }
@@ -568,17 +628,17 @@
     /* Asymmetric 4-Photo Editorial Mosaic + Vertical Takeaways (Slide 10) */
     .field-mosaic-split {
       display: grid;
-      grid-template-columns: 1028px 1fr;
-      gap: 32px;
-      height: 500px;
+      grid-template-columns: 996px 1fr;
+      gap: 28px;
+      height: 516px;
       align-items: stretch;
     }
 
     .field-mosaic-grid {
       display: grid;
-      grid-template-columns: 318px 344px 338px;
-      grid-template-rows: 238px 248px;
-      gap: 14px;
+      grid-template-columns: 310px 336px 326px;
+      grid-template-rows: 244px 260px;
+      gap: 12px;
       height: 100%;
     }
 
@@ -592,12 +652,12 @@
       flex-direction: column;
       justify-content: space-between;
       border-left: 1px solid var(--hairline-strong);
-      padding-left: 26px;
+      padding-left: 24px;
       height: 100%;
     }
 
     .field-takeaways-rail .field-takeaway-col {
-      padding: 0 0 16px 0;
+      padding: 0 0 12px 0;
       border-right: none;
       border-bottom: 1px solid var(--hairline);
     }
@@ -608,13 +668,13 @@
     }
 
     .field-takeaways-rail .field-takeaway-title {
-      font-size: 20px;
-      margin-bottom: 6px;
+      font-size: 24px;
+      margin-bottom: 5px;
     }
 
     .field-takeaways-rail .field-takeaway-desc {
-      font-size: 18px;
-      line-height: 1.48;
+      font-size: 21.5px;
+      line-height: 1.42;
     }
 
     /* Minimal Click-to-Zoom Photo Lightbox */
@@ -657,14 +717,14 @@
     }
 
     .lightbox-cap {
-      font-size: 18px;
+      font-size: 24px;
       font-weight: 600;
       color: var(--ice);
     }
 
     .lightbox-meta {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 21.5px;
       color: var(--jade);
       margin-bottom: 3px;
     }
@@ -678,12 +738,12 @@
     }
 
     .bottom-narrative {
-      margin-top: 24px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid var(--hairline);
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 500;
-      line-height: 1.45;
+      line-height: 1.42;
       color: var(--ink-body);
       display: flex;
       align-items: center;
@@ -719,9 +779,9 @@
 
     .cover-forum-tag {
       font-family: var(--font-mono);
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--jade);
       display: flex;
       align-items: center;
@@ -778,7 +838,7 @@
     }
 
     .cover-route-item {
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--ink-white);
       display: flex;
@@ -789,7 +849,7 @@
     .cover-route-item span {
       font-family: var(--font-mono);
       color: var(--jade);
-      font-size: 19px;
+      font-size: 22px;
     }
 
     .cover-bottom-bar {
@@ -807,9 +867,9 @@
     }
 
     .smsl-badge {
-      min-width: 82px;
-      height: 64px;
-      padding: 0 10px;
+      min-width: 108px;
+      height: 70px;
+      padding: 0 12px;
       border: 1.5px solid var(--jade);
       background: rgba(11, 34, 38, 0.72);
       display: flex;
@@ -817,20 +877,21 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 22px;
       font-weight: 800;
+      line-height: 1.15;
       color: var(--ink-white);
     }
 
     .cover-speaker-name {
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--ink-white);
       margin-bottom: 4px;
     }
 
     .cover-speaker-affil {
-      font-size: 21px;
+      font-size: 23px;
       color: var(--ink-muted);
     }
 
@@ -856,8 +917,8 @@
     .qr-meta {
       text-align: right;
       font-family: var(--font-mono);
-      font-size: 18px;
-      line-height: 1.45;
+      font-size: 22px;
+      line-height: 1.38;
       color: var(--ink-muted);
     }
 
@@ -902,7 +963,7 @@
     }
 
     .metric-note {
-      font-size: 20px;
+      font-size: 22px;
       color: var(--ink-muted);
     }
 
@@ -1014,14 +1075,14 @@
     }
 
     .axis-main {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--ink-white);
       margin-bottom: 4px;
     }
 
     .axis-sub {
-      font-size: 20px;
+      font-size: 22px;
       color: var(--ink-muted);
     }
 
@@ -1074,8 +1135,8 @@
 
     .portfolio-desc {
       margin: 0;
-      font-size: 20.5px;
-      line-height: 1.5;
+      font-size: 22px;
+      line-height: 1.46;
       color: var(--ink-body);
       text-wrap: pretty;
     }
@@ -1112,7 +1173,7 @@
 
     .trl-bar-label {
       font-family: var(--font-mono);
-      font-size: 19px;
+      font-size: 21.5px;
       font-weight: 700;
       color: var(--ink-muted);
     }
@@ -1143,7 +1204,7 @@
     }
 
     .stacked-head {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--ink-white);
     }
@@ -1163,7 +1224,7 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 22px;
       color: var(--ink-muted);
       border-bottom: 1px dashed var(--hairline);
     }
@@ -1230,13 +1291,13 @@
     }
 
     .tower-coral-sub {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
       margin-top: 8px;
     }
 
     .stacked-foot {
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--ink-body);
     }
@@ -1274,7 +1335,7 @@
     }
 
     .pill-text {
-      font-size: 23px;
+      font-size: 24px;
       color: var(--ink-body);
       line-height: 1.4;
     }
@@ -1288,12 +1349,12 @@
     }
 
     .trio-col {
-      padding: 20px 30px;
+      padding: 18px 26px;
       border-right: 1px solid var(--hairline);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       min-width: 0;
     }
 
@@ -1365,8 +1426,8 @@
 
     .trio-body {
       margin: 0;
-      font-size: 22px;
-      line-height: 1.58;
+      font-size: 24px;
+      line-height: 1.5;
       color: var(--ink-body);
       text-wrap: pretty;
     }
@@ -1430,9 +1491,9 @@
 
     .dnv-en {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 21.5px;
       color: var(--ink-muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .dnv-desc {
@@ -1443,15 +1504,15 @@
     }
 
     .dnv-lead {
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 800;
-      line-height: 1.32;
+      line-height: 1.3;
       color: var(--ink-white);
     }
 
     .dnv-detail {
-      font-size: 19.5px;
-      line-height: 1.5;
+      font-size: 22px;
+      line-height: 1.46;
       color: var(--ink-body);
       word-break: normal;
       text-wrap: pretty;
@@ -1484,19 +1545,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 10px 16px;
+      gap: 12px;
+      padding: 8px 14px;
       border-bottom: 1px solid var(--hairline);
       background: rgba(11, 36, 33, 0.72);
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 21.5px;
       color: var(--ink-muted);
     }
 
     .lazywave-hud-metrics {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1507,7 +1568,7 @@
 
     .lazywave-hud-badge {
       padding: 3px 10px;
-      font-size: 15px;
+      font-size: 21.5px;
       font-weight: 700;
       border: 1px solid var(--jade);
       background: var(--jade-soft);
@@ -1556,52 +1617,52 @@
     .hotspots-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 7px;
     }
 
     .hotspot-row {
       display: grid;
-      grid-template-columns: 38px 1fr;
-      gap: 12px;
+      grid-template-columns: 40px 1fr;
+      gap: 10px;
       align-items: baseline;
-      padding-bottom: 10px;
+      padding-bottom: 7px;
       border-bottom: 1px solid var(--hairline);
     }
 
     .hotspot-row:last-of-type {
       border-bottom: none;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
     }
 
     .hotspot-num {
       font-family: var(--font-mono);
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--coral);
     }
 
     .hotspot-title {
-      font-size: 21.5px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--ink-white);
-      margin-bottom: 3px;
-      line-height: 1.25;
+      margin-bottom: 2px;
+      line-height: 1.22;
     }
 
     .hotspot-sub {
-      font-size: 18.5px;
+      font-size: 21.5px;
       color: var(--ink-body);
-      line-height: 1.38;
+      line-height: 1.32;
     }
 
     .drift-50m-banner {
-      margin-top: 4px;
-      padding: 14px 18px;
+      margin-top: 2px;
+      padding: 10px 14px;
       border-left: 3px solid var(--coral);
       background: var(--coral-soft);
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .drift-50m-metric {
@@ -1622,16 +1683,16 @@
 
     .drift-50m-ratio {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 21.5px;
       font-weight: 700;
       color: var(--ink-muted);
-      margin-top: 5px;
+      margin-top: 4px;
       white-space: nowrap;
     }
 
     .drift-50m-txt {
-      font-size: 18px;
-      line-height: 1.42;
+      font-size: 21.5px;
+      line-height: 1.34;
       color: var(--ink-white);
     }
 
@@ -1705,8 +1766,8 @@
 
     .blindspot-pane p {
       margin: 0;
-      font-size: 23px;
-      line-height: 1.6;
+      font-size: 24px;
+      line-height: 1.56;
       color: var(--ink-body);
     }
 
@@ -1716,9 +1777,9 @@
       border: 1px solid var(--jade);
       color: var(--jade);
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 21.5px;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 5px 14px;
       cursor: pointer;
     }
 
@@ -1735,16 +1796,16 @@
     .compare-ledger th {
       text-align: left;
       font-family: var(--font-mono);
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--ink-muted);
-      padding: 12px 18px 16px 0;
+      padding: 10px 16px 14px 0;
       border-bottom: 1.5px solid var(--ink-white);
     }
 
     .compare-ledger td {
-      padding: 19px 18px 19px 0;
-      font-size: 23px;
+      padding: 16px 16px 16px 0;
+      font-size: 24px;
       color: var(--ink-body);
       border-bottom: 1px solid var(--hairline);
     }
@@ -1755,7 +1816,7 @@
       border: 1px solid var(--coral);
       background: var(--coral-soft);
       color: #ffb088;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
     }
 
@@ -1764,35 +1825,35 @@
       padding: 4px 12px;
       border: 1px solid var(--hairline-strong);
       color: var(--ink-muted);
-      font-size: 20px;
+      font-size: 22px;
     }
 
     /* SLIDE 10: WEATHER WINDOW (12-Month Strip + Range Overlap) */
     .weather-stack {
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 28px;
     }
 
     .cal-header {
       display: flex;
       justify-content: space-between;
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .cal-12 {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 8px;
     }
 
     .cal-m {
-      padding: 10px 4px;
+      padding: 8px 4px;
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 700;
       border: 1px solid var(--hairline);
       color: var(--ink-muted);
@@ -1801,11 +1862,11 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      line-height: 1.25;
+      line-height: 1.22;
     }
 
     .cal-m-en {
-      font-size: 16px;
+      font-size: 21.5px;
       opacity: 0.78;
     }
 
@@ -1824,13 +1885,13 @@
 
     .wave-row {
       display: grid;
-      grid-template-columns: 245px 1fr 365px;
-      gap: 24px;
+      grid-template-columns: 260px 1fr 390px;
+      gap: 20px;
       align-items: center;
     }
 
     .wave-lbl {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--ink-white);
     }
@@ -1876,7 +1937,7 @@
 
     .wave-val {
       font-family: var(--font-mono);
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--ink-body);
       white-space: nowrap;
@@ -1884,10 +1945,10 @@
 
     .wave-ticks {
       display: grid;
-      grid-template-columns: 245px 1fr 365px;
-      gap: 24px;
+      grid-template-columns: 260px 1fr 390px;
+      gap: 20px;
       font-family: var(--font-mono);
-      font-size: 19px;
+      font-size: 21.5px;
       color: var(--ink-muted);
     }
 
@@ -1972,7 +2033,7 @@
     }
 
     .kpi-4-sub {
-      font-size: 20px;
+      font-size: 22px;
       color: var(--ink-muted);
     }
 
@@ -2005,8 +2066,8 @@
 
     .chain-col p {
       margin: 0;
-      font-size: 21px;
-      line-height: 1.55;
+      font-size: 22px;
+      line-height: 1.5;
       color: var(--ink-body);
     }
 
@@ -2064,8 +2125,8 @@
     }
 
     .tier-body {
-      font-size: 23px;
-      line-height: 1.5;
+      font-size: 24px;
+      line-height: 1.48;
       color: var(--ink-body);
       padding-left: 29px;
     }
@@ -2073,17 +2134,17 @@
     .alerts-right {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
     }
 
     .coral-callout {
-      padding: 24px 28px;
+      padding: 20px 26px;
       border-left: 3px solid var(--coral);
       background: linear-gradient(90deg, rgba(249, 115, 22, 0.14), transparent);
     }
 
     .coral-callout h3 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: 26px;
       font-weight: 800;
       color: var(--coral);
@@ -2091,17 +2152,17 @@
 
     .coral-callout p {
       margin: 0;
-      font-size: 22px;
-      line-height: 1.58;
+      font-size: 24px;
+      line-height: 1.5;
       color: var(--ink-white);
     }
 
     /* SLIDE 14: OPPORTUNITIES-3 */
     .opp-en {
       font-family: var(--font-mono);
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--jade);
     }
 
@@ -2144,8 +2205,8 @@
 
     .th-line-desc {
       margin: 0;
-      font-size: 21px;
-      line-height: 1.5;
+      font-size: 23px;
+      line-height: 1.46;
       color: var(--ink-body);
     }
 
@@ -2181,15 +2242,15 @@
     .hud-counter-corner {
       position: fixed;
       right: 40px;
-      bottom: 24px;
+      bottom: 20px;
       z-index: 30;
       display: flex;
       align-items: center;
       gap: 10px;
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 21.5px;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--ink-muted);
       user-select: none;
     }
@@ -2199,7 +2260,7 @@
       border: none;
       color: var(--ink-muted);
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 21.5px;
       cursor: pointer;
       padding: 2px 6px;
       opacity: 0.5;
@@ -2238,8 +2299,8 @@
       border: 1px solid var(--hairline);
       color: var(--ink-white);
       font-family: var(--font-mono);
-      font-size: 14px;
-      padding: 5px 11px;
+      font-size: 21.5px;
+      padding: 4px 10px;
       cursor: pointer;
       backdrop-filter: blur(8px);
     }
@@ -2276,17 +2337,17 @@
 
     .notes-drawer-label {
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 21.5px;
       font-weight: 700;
       color: var(--jade);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       margin-bottom: 6px;
     }
 
     .notes-drawer-body {
       margin: 0;
-      font-size: 21px;
-      line-height: 1.6;
+      font-size: 24px;
+      line-height: 1.56;
       color: var(--ink-white);
       max-width: 1280px;
     }
@@ -2329,7 +2390,7 @@
     .dlg-head h1 {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: 19px;
+      font-size: 22px;
       color: var(--jade);
     }
 
@@ -2410,11 +2471,11 @@
     }
 
     .thumb-caption {
-      padding: 9px 12px;
+      padding: 8px 12px;
       background: #051214;
       border-top: 1px solid rgba(232, 241, 236, 0.12);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 21.5px;
       color: #a6c9bd;
       white-space: nowrap;
       overflow: hidden;
@@ -2429,8 +2490,8 @@
       border: 1px solid var(--hairline-strong);
       padding: 16px;
       font-family: var(--font-mono);
-      font-size: 17px;
-      line-height: 1.6;
+      font-size: 21.5px;
+      line-height: 1.55;
       resize: vertical;
     }
   </style>
@@ -2441,10 +2502,11 @@
   <canvas id="orbital-globe" aria-hidden="true"></canvas>
   <div class="orbital-vignette" aria-hidden="true"></div>
 
-  <!-- Discreet Top-Right Controls -->
+  <!-- Discreet Bottom-Left Controls -->
   <nav class="hud-top-tools" aria-label="簡報工具">
     <button id="btn-grid" type="button" class="tool-pill">總覽 [G]</button>
     <button id="btn-notes" type="button" class="tool-pill">講稿 [N]</button>
+    <button id="btn-glossary" type="button" class="tool-pill">機構全稱 [A]</button>
     <button id="btn-edit" type="button" class="tool-pill">Markdown [E]</button>
     <button id="btn-pause" type="button" class="tool-pill">Pause Globe</button>
     <button id="btn-full" type="button" class="tool-pill">全螢幕 [F]</button>
@@ -2467,7 +2529,7 @@
   <!-- Minimal Bottom Counter & 2px Jade Progress Edge -->
   <div class="hud-counter-corner">
     <button id="btn-prev" type="button" class="hud-nav-btn" aria-label="上一頁">←</button>
-    <span id="hud-counter">01 / 21</span>
+    <span id="hud-counter">01 / 22</span>
     <button id="btn-next" type="button" class="hud-nav-btn" aria-label="下一頁">→</button>
   </div>
   <div class="minimal-progress-edge" aria-hidden="true">
@@ -2477,11 +2539,22 @@
   <!-- Slide Overview Grid Modal (G) -->
   <dialog id="grid-dialog" class="orbital-dialog" aria-labelledby="grid-dlg-title" closedby="any">
     <div class="dlg-head">
-      <h1 id="grid-dlg-title">SLIDE OVERVIEW (21 SLIDES)</h1>
+      <h1 id="grid-dlg-title">SLIDE OVERVIEW (22 SLIDES)</h1>
       <form method="dialog"><button value="close" class="tool-pill" autofocus>關閉 [ESC]</button></form>
     </div>
     <div class="dlg-body">
       <div id="grid-tiles" class="grid-tiles"></div>
+    </div>
+  </dialog>
+
+  <!-- Institution & Organization Full-Name Glossary Modal (A) -->
+  <dialog id="glossary-dialog" class="orbital-dialog" aria-labelledby="glossary-dlg-title" closedby="any">
+    <div class="dlg-head">
+      <h1 id="glossary-dlg-title">機構與專業組織完整名稱對照表 [A]</h1>
+      <form method="dialog"><button value="close" class="tool-pill" autofocus>關閉 [ESC]</button></form>
+    </div>
+    <div class="dlg-body">
+      <div id="glossary-modal-grid" class="glossary-grid"></div>
     </div>
   </dialog>
 
@@ -2571,14 +2644,14 @@ eyebrow: 02 · TAIWAN OCEAN ENERGY PORTFOLIO
 # 多元海洋能佈局：從離岸風電到==黑潮與波浪==
 
 - [card: ~23 GW | 離岸風電（淺水潛力）[7,8] | 淺水（20–50 m）潛力 ~23 GW；深水浮式潛力更高，2050 目標 40–55 GW（商轉主力） | 88 | 商業化擴張 · TRL 8–9]
-- [card: ≥4.0 GW | 黑潮洋流 Kuroshio [9,10,43] | 中研院×台船打造 100 kW 雙渦輪機組，已完成高雄外海拖曳驗證，規劃 2027 春季赴臺東實海錨繫 | 70 | 實海拖測→錨繫 · TRL 6–7]
+- [card: ≥4.0 GW | 黑潮洋流 Kuroshio [9,10,43] | 中研院×台船打造 100 kW 雙渦輪機組，已完成高雄外海拖曳驗證，規劃 2027 春季赴臺東實海繫泊 | 70 | 實海拖測→繫泊 · TRL 6–7]
 - [card: 2.4 GW | 波浪能 Wave Energy [9,11,41] | 蘇澳港全台首座商港試驗場，以科×Eco Wave Power 100 kW 簽 5 年租約；工研院與成大 WaveArm 並行實測 | 72 | 商港前導試驗 · TRL 6–7]
 - [card: 2.8 GW | 溫差發電 OTEC [9] | 花東外海可開發潛力 2.8 GW；另離岸浮式光電仍處先期試驗，2026 臺荷會議已納入複合海域小組 [42] | 45 | 先期評估 · TRL 4–5]
 
 > 離岸風電為未來 15 年唯一數十 GW 商轉主力；多元深海能源分階段推進，共同命脈皆為「海底電纜」。
 
 Notes:
-這四張卡片雖然並列，但規模與成熟度截然不同：離岸風電（淺水 20–50 m 潛力約 23 GW，邁向深水浮式 2050 目標 40–55 GW）是未來 15 年唯一的數十 GW 商轉火車頭，也是支撐臺灣海事船隊與港廠量能的核心引擎。在此基礎上，黑潮洋流（≥4.0 GW 潛力）已由中研院攜手台船完成 100 kW 雙渦輪機組高雄外海拖曳驗證，規劃 2027 春季赴臺東實海錨繫測試；波浪能（2.4 GW 潛力）則由港務公司於 2025 年 8 月首度釋出蘇澳港商港試驗場，以科國際引進以色列 Eco Wave Power 簽署 5 年租約推動 100 kW 前導機組，並與工研院、成大 WaveArm 並行實測；花東 OTEC 具 2.8 GW 潛力；離岸浮式光電（FPV）雖仍處先期試驗，但在 2026 年 10 月第 11 屆臺荷能源合作會議中已正式納入複合海域能源工作小組。
+這四張卡片雖然並列，但規模與成熟度截然不同：離岸風電（淺水 20–50 m 潛力約 23 GW，邁向深水浮式 2050 目標 40–55 GW）是未來 15 年唯一的數十 GW 商轉火車頭，也是支撐臺灣海事船隊與港廠量能的核心引擎。在此基礎上，黑潮洋流（≥4.0 GW 潛力）已由中研院攜手台船完成 100 kW 雙渦輪機組高雄外海拖曳驗證，規劃 2027 春季赴臺東實海繫泊測試；波浪能（2.4 GW 潛力）則由港務公司於 2025 年 8 月首度釋出蘇澳港商港試驗場，以科國際引進以色列 Eco Wave Power 簽署 5 年租約推動 100 kW 前導機組，並與工研院、成大 WaveArm 並行實測；花東 OTEC 具 2.8 GW 潛力；離岸浮式光電（FPV）雖仍處先期試驗，但在 2026 年 10 月第 11 屆臺荷能源合作會議中已正式納入複合海域能源工作小組。
 
 ---
 
@@ -2612,7 +2685,7 @@ eyebrow: 04 · TAIWAN STRAIT · 2025 REAL-WORLD INCIDENTS
 # 不是歐洲故事：2025 臺灣海域的!!真實代價!!
 
 - [col1: DKK 300M | 大彰化 2b 輸出海纜受損（2025/08）[15,16] | 併網延宕至 2026 Q3，造成沃旭 FY2025 約 3 億丹麥克朗（~4,000 萬歐元）獲利衝擊。]
-- [col2: 7 起故障 | 臺灣通訊海纜障礙（MODA, 2026）[17,18] | 2025 年共 7 起海纜障礙，近岸以船錨勾損與漁撈人為破壞為主（含 3 起明確錨損，2 起涉權宜輪）。]
+- [col2: 7 起故障 | 臺灣通訊海纜障礙（數發部 MODA, 2026）[17,18] | 2025 年共 7 起海纜障礙，近岸以船錨勾損與漁撈人為破壞為主（含 3 起明確錨損，2 起涉權宜輪）。]
 - [col3: 0 災損 vs 解體 | 丹娜絲颱風實戰對比（2025/07）[19,20] | 屏東佳冬浮式光電試驗浮台解體 vs. 離岸風電零災損並創 229 萬瓩瞬時發電高峰。]
 
 > 大自然極端颱風與高密度近岸人為活動雙重驗收，證明臺灣海域工程容錯率極低。
@@ -2633,13 +2706,13 @@ eyebrow: 05 · DNV-ST-0359 LIFECYCLE FRAMEWORK
 - [step: 01 | 設計與路由 | Design | !!缺在地極端參數!!｜颱風漂移、強震液化與動態疲勞]
 - [step: 02 | 製造與測試 | Manufacture | ==本土量產 2027 成形==｜深水動態驗證仍待補齊]
 - [step: 03 | 安裝與試運轉 | Installation | ==淺水與 HDD 成熟==｜受限 4–10 月短氣候窗口]
-- [step: 04 | 運維與監測 | O&M | !!70% 外部盲區!!｜缺常駐搶修與跨風場備品池]
+- [step: 04 | 維運與監測 | O&M | !!70% 外部盲區!!｜缺常駐搶修與跨風場備品池]
 - [step: 05 | 除役與延壽 | Decommissioning | 25 年資產處置｜須以全週期海床與劣化履歷為據]
 
-> 依 `DNV-ST-0359 (Ed. 2025-12)` [21] 盤點：臺灣已站穩 ==02–03 製造安裝==，但 !!04 運維數據尚未回流修正 01 設計!!——後續將逐一拆解。
+> 依 `DNV-ST-0359 (Ed. 2025-12)` [21] 盤點：臺灣已站穩 ==02–03 製造安裝==，但 !!04 維運數據尚未回流修正 01 設計!!——後續將逐一拆解。
 
 Notes:
-在座各位業界前輩對 DNV-ST-0359 的五個生命週期階段都非常熟悉，規範也在去年底更新到 2025-12 版。如果我們把剛才看到的臺灣現況疊到這個框架上，會發現一個很清楚的分佈：綠色這兩塊——02 本土製造與 03 淺水安裝——國內業界這十年已經打下非常扎實的基礎；但真正引發前面 75–80% 理賠黑洞的，集中在紅色這兩端——01 前端設計缺乏臺灣極端海況的耦合參數，04 運維端則面臨 70% 外部監測盲區與搶修調度瓶頸，而且最底下這條虛線「由 04 實測數據回流修正 01 設計」目前仍是斷裂的。接下來，我會先聚焦拆解 01 的深水動態疲勞與 04 的監測盲區，再分享歐洲業界如何把這個閉環補起來。
+在座各位業界前輩對 DNV-ST-0359 的五個生命週期階段都非常熟悉，規範也在去年底更新到 2025-12 版。如果我們把剛才看到的臺灣現況疊到這個框架上，會發現一個很清楚的分佈：綠色這兩塊——02 本土製造與 03 淺水安裝——國內業界這十年已經打下非常扎實的基礎；但真正引發前面 75–80% 理賠黑洞的，集中在紅色這兩端——01 前端設計缺乏臺灣極端海況的耦合參數，04 維運端則面臨 70% 外部監測盲區與搶修調度瓶頸，而且最底下這條虛線「由 04 實測數據回流修正 01 設計」目前仍是斷裂的。接下來，我會先聚焦拆解 01 的深水動態疲勞與 04 的監測盲區，再分享歐洲業界如何把這個閉環補起來。
 
 ---
 
@@ -2651,16 +2724,16 @@ eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
 
 # 邁向浮式與洋流能：動態海纜!!四大疲勞熱點!!
 
-- [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受平台運動最大曲率；深水場址更疊加懸吊自重高張力]
+- [spot: 01 | 頂部懸掛與彎曲加勁套 | Hang-off & Bend Stiffener — 承受平台運動最大曲率；深水場址更疊加懸吊自重高張力]
 - [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — 緩衝拱受拉展平或受強流渦激振動（VIV）引發磨損滑移]
 - [spot: 03 | 海床觸底點 | Touchdown Point (TDP) — 隨漂移離床遷移、反覆拍擊海床引發彎曲疲勞與護套磨耗]
 - [spot: 04 | 終端與轉換接頭 | Subsea Termination — 海床平鋪段終端之動靜態交界，對水密與軸向張力高度敏感]
-- [drift: ~50 m | 淺水浮式（~100 m）對「漂移／水深比」最敏感（例：50 m 達水深一半）；深水洋流（數百至 1,000 m）則疊加海纜自重張力、大尺度漂移與黑潮 VIV 疲勞。]
+- [drift: ~50 m | 淺水浮式（~100 m）對「漂移／水深比」最敏感（例：50 m 達水深一半）；深水洋流（數百至 1,000 m）則疊加海纜自重張力、大尺度漂移與 VIV 疲勞。]
 
 > 無論西岸淺水浮式（~100 m）或東岸深海洋流（近千米），四大熱點皆須「繫泊—平台—海纜」耦合設計。
 
 Notes:
-邁向浮式風電與黑潮洋流能時，海纜由海床靜態埋設轉為水體懸浮的 Lazy-wave 動態構型，承受 20–30 年循環彎曲、拉張與扭轉。左側是一張 1:1 比例的概念示意圖，而非特定單一數值模擬結果：以西岸浮式風電常見的約 100 公尺水深為例，假設極端颱風導致繫泊失效、平台漂移約 50 公尺時，我們可以直觀看到海纜最終受拉構型——緩衝拱劇烈展平、觸底點離床遷移、頂端曲率與張力逼近設計極限。而對於投入花東數百至近千米深水黑潮洋流的團隊，雖然漂移佔水深比例較小，但會面臨更高懸吊自重張力、更大絕對漂移範圍與長跨距黑潮渦激振動（VIV）高週疲勞，這四大熱點與耦合設計原則完全同樣關鍵。
+邁向浮式風電與黑潮洋流能時，海纜由海床靜態埋設轉為水體懸浮的 Lazy-wave 動態構型，承受 20–30 年循環彎曲、拉張與扭轉。左側是一張 1:1 比例的概念示意圖，而非特定單一數值模擬結果：以西岸浮式風電常見的約 100 公尺水深為例，假設極端颱風導致繫泊失效、平台漂移約 50 公尺時，我們可以直觀看到海纜最終受拉構型——緩衝拱劇烈展平、觸底點離床遷移、頂端曲率與張力逼近設計極限。而對於投入花東數百至近千米深水黑潮洋流的團隊，雖然漂移佔水深比例較小，但會面臨更高懸吊自重張力、更大絕對漂移範圍與長跨距強流渦激振動（VIV）高週疲勞，這四大熱點與耦合設計原則完全同樣關鍵。
 
 ---
 
@@ -2676,7 +2749,7 @@ eyebrow: 07 · MONITORING BLIND SPOT
 - [left: 內部機制（~30%） | 電氣或熱老化、施工暗傷｜現行對策：施工風險評估、完工測試（DAC/PD）、光纖測溫（DTS）。]
 - [right: 外部與環境機制（~70%） | 海床淘刷磨損、腐蝕、船錨與漁具撞擊｜現行盲區：覆蓋率極低，往往斷電才發現。]
 
-> 解方方向：整合 ==光纖分散式聲學感測（DAS）＋ 船舶 AIS 追蹤 ＋ 定期海床調查== 主動預警攔截。
+> 解方方向：整合 ==分散式光纖聲波感測（DAS）＋ 船舶 AIS 追蹤 ＋ 定期海床調查== 主動預警攔截。
 
 Notes:
 英國與歐洲離岸海纜失效統計顯示，僅約 30% 故障源於內部電氣或熱老化（可由 DAC/PD 與 DTS 掌握）；高達 70% 源自極端環境淘刷、腐蝕、船錨與漁具撞擊等外部威脅。結合光纖 DAS 聲學感測、船舶 AIS 追蹤與海床調查才能補齊缺口。
@@ -2689,14 +2762,14 @@ veil: left
 globe: 8.0, 46.0, 0.96, 0.70, 0.50, 0.92, normal
 eyebrow: 08 · EUROPEAN OCEAN ENERGY STATUS & EXPERIENCE
 
-# 歐洲海洋能現況：從==實海驗證到系統化運維==
+# 歐洲海洋能現況：從==實海驗證到系統化維運==
 
 - [eu-item: 35+ GW | 北海離岸風電與跨國電網成熟度 | 歷經逾二十年商轉累積，建立跨國 HVDC 互聯電網、標準化港口基地與專責 O&M 供應鏈。]
 - [eu-item: EMEC / BiMEP | 歐洲實海測試場域實證典範 | 蘇格蘭 EMEC 與西班牙 BiMEP 等併網測試場，提供預核准海域、量測標準與核保可驗證實海資料。]
 - [eu-item: O&M 共治 | 海纜監測規範與共享搶修機制 | 推動光纖 DAS 預警、定期海床調查、多風場備品共享池與常駐搶修船調度制度。]
 - [photo: ./assets/eu-spain-demosath.jpg | 西班牙 BiMEP 實海場域｜Saitec DemoSATH 浮式離岸風電實測 | FIELD VISIT · SPAIN · BiMEP | hero-portrait]
 
-> 歐洲的領先不只在於單一機組製造，而在於「實海測試基礎設施＋標準化全週期運維」的長期累積。
+> 歐洲的領先不只在於單一機組製造，而在於「實海測試基礎設施＋標準化全週期維運」的長期累積。
 
 Notes:
 在比較臺灣與歐洲環境差異前，我們先看看歐洲海洋能的發展現況與實地訪視經驗。歐洲北海歷經二十多年商轉，不僅累積超過 35 GW 離岸風電，更在蘇格蘭 EMEC 建立全球指標性的波浪與潮汐併網測試場域，並形成成熟的備品共享池與常駐搶修機制。
@@ -2711,18 +2784,18 @@ eyebrow: 09 · EUROPEAN FIELD VISITS & LESSONS LEARNED
 
 # 歐洲實地訪視紀實：==現場觀察與在地借鏡==
 
-- [photo: ./assets/eu-spain-multiuse.jpg | 複合海洋能與耐蝕實海測試平台 | SPAIN · BiMEP TESTBED | span-tl]
-- [photo: ./assets/eu-norway-vessel.jpg | 挪威峽灣離岸工程船隊現地參訪 | NORWAY · OFFSHORE FLEET | span-tm]
-- [photo: ./assets/eu-norway-rig.jpg | 挪威 HERCULES 半潛式海事平台登船考察 | NORWAY · HERCULES RIG | span-portrait]
-- [photo: ./assets/eu-jicable-2023.jpg | 法國里昂 Jicable '23｜浮式風電陣列海纜國際會議發表 | FRANCE · JICABLE '23 | span-wide-bar]
+- [photo: ./assets/eu-spain-multiuse.jpg | 複合海洋能與耐蝕實海測試平台 | SPAIN · BiMEP | span-tl]
+- [photo: ./assets/eu-norway-port.jpg | 挪威 Sandnes 港｜離岸基地與高壓岸電 | NORWAY · PORT | span-tm]
+- [photo: ./assets/eu-norway-cable145kv.jpg | 145 kV 動態海纜實體斷面（雙層鎧裝） | NORWAY · ONS | span-portrait]
+- [photo: ./assets/eu-jicable-2023.jpg | 法國里昂 Jicable '23｜浮式風電陣列海纜發表 | FRANCE · JICABLE '23 | span-wide-bar]
 - [takeaway: 01 · 實海場域先行 | 西班牙 BiMEP 等預核准併網測試水域，大幅縮短開發商從模型走向實海驗證的時間與法規成本。]
-- [takeaway: 02 · 港口與船隊群聚 | 挪威峽灣運維基地緊鄰海域，整合海事平台、工程船隊與快速調度能量，顯著壓低停機天數。]
-- [takeaway: 03 · 國際交流與資料回饋 | 透過 Jicable 等國際海纜論壇及產學保險資料共享，持續將實測經驗回饋修正 DNV 等國際規範。]
+- [takeaway: 02 · 港口與岸電基地群聚 | 挪威 Sandnes 等維運母港緊鄰深水海域，整合高壓岸電、重吊碼頭與工程船隊，顯著壓低停機天數。]
+- [takeaway: 03 · 動態硬體與國際交流 | 歐洲展會直擊 145 kV 動態海纜雙層鎧裝工藝，並透過 Jicable 等論壇持續將實測資料回饋國際規範。]
 
 > 進一步拆解歐洲業界近年的實務做法：他們如何透過商業共治與工程工具化解前述海纜痛點？
 
 Notes:
-這幾張是實際赴西班牙 BiMEP 實海測試場域、挪威峽灣離岸船隊與 HERCULES 海事平台登船考察，以及赴法國里昂 Jicable '23 國際電力海纜會議發表浮式風電陣列海纜研究的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、運維母港與海事船隊高度群聚，以及透過國際技術交流與產學保險資料共享持續回饋規範。接下來，我們聚焦於歐洲業界在商業運維與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
+這幾張是實際赴西班牙 BiMEP 實海測試場域、挪威 Sandnes 離岸維運港埠與 ONS 國際海事展（145 kV 動態海纜雙層鎧裝實體斷面），以及赴法國里昂 Jicable '23 國際電力海纜會議發表浮式風電陣列海纜研究的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、維運母港與高壓岸電基礎設施群聚，以及透過動態硬體實證與國際技術交流持續回饋規範。接下來，我們聚焦於歐洲業界在商業維運與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
 
 ---
 
@@ -2741,7 +2814,7 @@ eyebrow: 10 · EUROPEAN INDUSTRIAL SOLUTIONS · REPAIR & LOGISTICS
 > 歐洲業界並非「各買一艘專用搶修船」，而是透過 ==共享分攤＋模組化機具＋通用接頭== 壓低停機與庫存成本。
 
 Notes:
-呼應前面 DNV 框架裡 04 運維端最棘手的搶修瓶頸——在座許多業界前輩對搶修船的高昂待命成本與備品庫存壓力感受最深。我們觀察歐洲業界近年非常務實的三個商業做法：第一是像 PRSI Pool 這樣由業者共組會員制共享池，分攤待命 OPEX；第二是 Prysmian 與 N-Sea 推動的「模組化搶修機具」，直接搭在現有 DP2 機會船上出動，不必苦等高日租的專用佈纜船；第三則是 TenneT 推動跨廠牌的 SMART Joint 通用接頭，搭配 2026 年北海五大電網商（TenneT、Elia、Energinet、50Hertz）備品互通聯盟，從制度面大幅壓縮 62 天的停機瓶頸。
+呼應前面 DNV 框架裡 04 維運端最棘手的搶修瓶頸——在座許多業界前輩對搶修船的高昂待命成本與備品庫存壓力感受最深。我們觀察歐洲業界近年非常務實的三個商業做法：第一是像 PRSI Pool 這樣由業者共組會員制共享池，分攤待命 OPEX；第二是 Prysmian 與 N-Sea 推動的「模組化搶修機具」，直接搭在現有 DP2 機會船上出動，不必苦等高日租的專用佈纜船；第三則是 TenneT 推動跨廠牌的 SMART Joint 通用接頭，搭配 2026 年北海五大電網商（TenneT、Elia、Energinet、50Hertz）備品互通聯盟，從制度面大幅壓縮 62 天的停機瓶頸。
 
 ---
 
@@ -2815,14 +2888,14 @@ eyebrow: 14 · NARROW WEATHER WINDOW & VESSEL LIMITS
 # 狹窄氣候窗口：冬季浪高直逼!!工作船作業極限!!
 
 - [calendar: 4-10 | 4–10 月主要可作業季 | 11–3 月東北季風受限]
-- [wave-bar: 1.09 | 1.97 | 西岸年均有效波高 [24] | 1.09 – 1.97 m | jade]
+- [wave-bar: 1.09 | 1.97 | 西岸年均示性波高 [24] | 1.09 – 1.97 m | jade]
 - [wave-bar: 1.50 | 2.50 | Jack-up 自升式船上限 | 1.50 – 2.50 m | white]
 - [wave-bar: 1.47 | 2.61 | 西岸冬季平均浪高 [24] | 1.47 – 2.61 m（重疊並超限） | coral]
 
 > 職安署（OSHA）停工紅線 [25]：海上颱風警報全面停工；10 分鐘平均風速 !!>15 m/s!! 或能見度 !!<100 m!! 停止人員轉乘。
 
 Notes:
-臺灣主要海上氣候窗口僅每年 4–10 月。依據 2020–2024 浮標觀測統計，西岸冬季平均有效波高（1.47–2.61 m）直接重疊甚至突破自升式平台船 Jack-up 的作業極限（1.5–2.5 m），加上職安署風速 >15 m/s 停工紅線，冬季一旦斷纜往往枯等數月。
+臺灣主要海上氣候窗口僅每年 4–10 月。依據 2020–2024 浮標觀測統計，西岸冬季平均示性波高（1.47–2.61 m）直接重疊甚至突破自升式平台船 Jack-up 的作業極限（1.5–2.5 m），加上職安署風速 >15 m/s 停工紅線，冬季一旦斷纜往往枯等數月。
 
 ---
 
@@ -2836,7 +2909,7 @@ eyebrow: 15 · DYNAMIC SEABED HAZARDS
 
 - [seabed: liquefaction | >10 m | 地震土壤液化 [26,27] | 彰化外海局部可液化土層 >10 m，強震時土壤瞬間喪失支撐力導致海纜錯位。]
 - [seabed: scour | 1.0–1.5D | 基礎劇烈淘刷 | 強流沖刷海床；彰濱氣象塔即便有拋石防護，半年內高程仍持續變動（設計須預留 1.0–1.5D 淘刷深度）。]
-- [seabed: freespan | Free Span | 砂波移動懸空 | 移動沙丘使原埋設海纜於波谷裸露形成無支撐自由跨距，引發渦激振動疲勞。]
+- [seabed: freespan | Free Span | 砂波移動懸空 | 移動海底砂波使原埋設海纜於波谷裸露形成無支撐自由跨距，引發渦激振動疲勞。]
 
 > 海床並非靜態岩盤，必須以全生命週期動態海床監測與防護取代「一次性埋深」思維。
 
@@ -2853,14 +2926,14 @@ eyebrow: 16 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
 
-- [kpi: 31+ 艘 | CR 入級風電工作船與主力船隊 [28] | 環海翡翠・東方海威・大三商領航]
+- [kpi: 31+ 艘 | 中國驗船中心（CR）入級工作船 [28] | 環海翡翠・東方海威・大三商領航]
 - [kpi: 2027 | 本土高壓海纜量產 [29] | 華新-NKT 高雄港廠 2025/12 開幕]
 - [kpi: 900 m | 黑潮深海繫泊實測（中山/成大）[10] | 臺大 TaidaFloat・船舶中心 DeltaFloat [30]]
 - [kpi: MV/HV | 災後現場快速診斷能量 | 具備現場耐壓與局部放電（PD）檢測能力]
 - [chain: 學研前瞻開發 | 臺大 TaidaFloat（縮減 29% 錨碇半徑）[30]、船舶中心 DeltaFloat（ABS AIP）、中山/成大 900 m 黑潮繫泊 [10]]
 - [chain: 海纜製造與 EPC | 華新-NKT 高雄港廠合一（2027 量產）[29]；東方風能（DFO）承攬臺澎金馬四號海纜統包 [31]]
 - [chain: 主力海事船隊 | 環海翡翠輪 HLV、奧黛麗絲號探勘船、大三商領航 SOV、東方海威輪 CLV]
-- [chain: 檢測與運維 | 逐步建置颱風災後現場 MV/HV 耐壓與局部放電（PD）快速診斷能量]
+- [chain: 檢測與維運 | 逐步建置颱風災後現場 MV/HV 耐壓與局部放電（PD）快速診斷能量]
 
 > 十年離岸風電練兵已建立亞太少見的本土船隊、港埠製造與深水學研實測能量。
 
@@ -2898,14 +2971,14 @@ eyebrow: 18 · NEXT-DECADE MARITIME OPPORTUNITIES
 
 # 下一個十年商機：轉向==全生命週期海事服務==
 
-- [opp: SMART O&M | 智慧監測與機會性運維 | 結合臺灣 ICT 優勢發展光纖 DAS + AIS + AI 預警補齊 70% 外部盲區；混濁水體磁力計 ROV／USV 與數位分身短氣候窗口排程。]
+- [opp: SMART O&M | 智慧監測與機會性維運 | 結合臺灣 ICT 優勢發展光纖 DAS + AIS + AI 預警補齊 70% 外部盲區；混濁水體磁力計 ROV／USV 與數位分身短氣候窗口排程。]
 - [opp: LAST-MILE REPAIR | 本土搶修與高階人才服務 | 借鏡歐洲 PRSI 共享池、模組化機具與通用接頭，建置區域備品池與常駐調度；透過 MTIC 與大專培育高毛利認證接續（Jointing）與 DP 人才。]
 - [opp: APAC EXPORT | 深水驗證與亞太輸出聯盟 | 將浮式風電與 900 m 黑潮繫泊實測資料移轉至動態海纜驗證，建立「抗颱／耐震」在地標準，整廠服務輸出亞太。]
 
 > ==能解決臺灣海峽極端環境難題的團隊，就能定義標準、輸出整個亞太海洋能源市場。==
 
 Notes:
-回扣開頭的 DNV-ST-0359 全生命週期框架：臺灣過去十年已把 02 製造與 03 淺水安裝做得很扎實，下一個十年的三大高毛利藍海，正是向 04 智慧運維搶修與 01 在地標準設計兩端延伸——結合 ICT 發展 DAS+AIS+AI 智慧監測與混濁水體 ROV／USV；借鏡歐洲 PRSI 共享池、模組化裝備與通用接頭思維，建立區域搶修調度與 MTIC 高階接續技師培育；並以抗颱耐震與 900 m 深水實測資料建立亞太輸出標準。
+回扣開頭的 DNV-ST-0359 全生命週期框架：臺灣過去十年已把 02 製造與 03 淺水安裝做得很扎實，下一個十年的三大高毛利藍海，正是向 04 智慧維運搶修與 01 在地標準設計兩端延伸——結合 ICT 發展 DAS+AIS+AI 智慧監測與混濁水體 ROV／USV；借鏡歐洲 PRSI 共享池、模組化裝備與通用接頭思維，建立區域搶修調度與 MTIC 高階接續技師培育；並以抗颱耐震與 900 m 深水實測資料建立亞太輸出標準。
 
 ---
 
@@ -2927,10 +3000,39 @@ contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
 - [line: 01 高風險資產 | 海纜以 9% 成本引發 75–80% 理賠，浮式與深水系統更引入動態疲勞與 50 m 漂移耦合風險。]
 - [line: 02 極端環境組合 | 颱風、強震液化、流動海床與 4–10 月狹窄氣候窗口並存，絕無法照抄歐洲北海標準。]
 - [line: 03 最後一哩整備 | 借鏡歐洲共享池與模組化機具，盤活本土船隊與港廠能量，補齊深水搶修與認證接續拼圖。]
-- [line: 04 產學研行動 | 鎖定動態海纜驗證、海床防護、機會性運維與 70% 外部威脅智慧監測，打造亞太海事中樞。]
+- [line: 04 產學研行動 | 鎖定動態海纜驗證、海床防護、機會性維運與 70% 外部威脅智慧監測，打造亞太海事中樞。]
 
 Notes:
 最後以四個記憶錨點作結：75–80% 理賠佔比、Apr–Oct 氣候窗口、>10 m 液化層、≈70% 外部損傷盲區。歐洲的共享搶修與商業共治值得借鏡，而國際標準來到臺灣更須經過在地極端環境驗證；臺大 SMSLab 期待與各位業界前輩及學界先進攜手合作，謝謝大家！
+
+---
+
+layout: glossary
+theme: sea
+veil: none
+globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.14, slow
+eyebrow: 20 · INSTITUTIONS & ORGANIZATIONS
+
+# 機構與專業組織完整名稱對照表
+
+- [org: MODA | 數位發展部 | Ministry of Digital Affairs, Taiwan]
+- [org: OSHA | 勞動部職業安全衛生署 | Occupational Safety and Health Administration, MOL]
+- [org: CR | 財團法人中國驗船中心 | CR Classification Society]
+- [org: 船舶中心（SOIC） | 財團法人船舶暨海洋產業研發中心 | Ship and Ocean Industries R&D Center]
+- [org: MTIC | 臺灣海洋科技產業創新專區 | Maritime Technology Innovation Center]
+- [org: 中研院 / 工研院 | 中央研究院 ／ 工業技術研究院 | Academia Sinica / ITRI]
+- [org: 臺大 SMSLab | 國立臺灣大學工科海洋系 船舶與海洋結構實驗室 | NTU ESOE Ship & Marine Structures Lab]
+- [org: 成大 / 中山 | 國立成功大學 ／ 國立中山大學 | NCKU / NSYSU]
+- [org: 台船 / DFO | 台灣國際造船 ／ 東方風能科技 | CSBC Corp. / Dong Fang Offshore]
+- [org: DNV / ABS | 挪威船級社 ／ 美國船級社 | Det Norske Veritas / American Bureau of Shipping]
+- [org: EMEC / BiMEP | 歐洲海洋能中心（蘇格蘭）／ 比斯開灣海洋能源平台（西班牙） | European Marine Energy Centre / Biscay Marine Energy Platform]
+- [org: ORE Catapult | 英國離岸再生能源推動中心 | Offshore Renewable Energy Catapult]
+- [org: FWJIP / CBRA | Carbon Trust 浮式風電聯合產業計畫 ／ 海纜埋深風險評估指引 | Floating Wind JIP / Cable Burial Risk Assessment]
+- [org: PRSI Pool / TSO | 北海管纜搶修共享聯盟 ／ 輸電系統營運商 | Pipeline Repair & Subsea Intervention Pool / Transmission System Operator]
+- [org: KIS-ORCA | 歐洲離岸再生能源與海纜漁航資訊平台 | Kingfisher Information Service – Offshore Renewable & Cable Awareness]
+
+Notes:
+本頁提供簡報中各國內外公部門、研究機構、船級社與國際產業聯盟之完整中英文官方名稱對照，方便與會先進查閱。
 
 ---
 
@@ -2938,7 +3040,7 @@ layout: references
 theme: deep
 veil: none
 globe: 121.0, 23.6, 3.8, 0.50, 0.50, 0.12, slow
-eyebrow: 20 · REFERENCES & PRIMARY SOURCES
+eyebrow: 21 · REFERENCES & PRIMARY SOURCES
 
 # 參考文獻與資料來源
 
@@ -4249,18 +4351,18 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         }));
         svg.appendChild(svgNode('polygon', { points: '151,4 143,18 159,18', fill: loopColor }));
         svg.appendChild(svgNode('rect', {
-          x: isBrokenLoop ? 256 : 326,
-          y: 36,
-          width: isBrokenLoop ? 600 : 460,
-          height: 40,
+          x: isBrokenLoop ? 231 : 316,
+          y: 34,
+          width: isBrokenLoop ? 650 : 480,
+          height: 44,
           fill: '#0b2421',
           stroke: loopColor
         }));
         const lbl = svgNode('text', {
           x: 556,
-          y: 62,
+          y: 63,
           fill: isBrokenLoop ? '#ff7a59' : '#f4f7f6',
-          'font-size': '21',
+          'font-size': '22',
           'font-weight': '700',
           'text-anchor': 'middle'
         });
@@ -4300,9 +4402,9 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         const hudBar = el('div', 'lazywave-hud');
         const hudMetrics = el('div', 'lazywave-hud-metrics');
         const mCtx = el('span');
-        mCtx.append(document.createTextNode('概念示意｜例：'), el('strong', '', '水深 ~100 m'), document.createTextNode(' · '), el('strong', '', '假設漂移 ~50 m'));
+        mCtx.append(document.createTextNode('示意｜'), el('strong', '', '水深 ~100 m'), document.createTextNode(' · '), el('strong', '', '漂移 ~50 m'));
         hudMetrics.append(mCtx);
-        const hudStatus = el('span', 'lazywave-hud-badge', '正常 Lazy-Wave 構型');
+        const hudStatus = el('span', 'lazywave-hud-badge', '正常構型');
         hudBar.append(hudMetrics, hudStatus);
         svgBox.appendChild(hudBar);
 
@@ -4329,7 +4431,7 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
 
         // 1:1 Engineering Scale Grid (25 m = 50 px)
         const gridG = svgNode('g', { opacity: '0.24' });
-        [162, 212, 262].forEach((gy) => gridG.appendChild(svgNode('line', { x1: 68, y1: gy, x2: 738, y2: gy, stroke: '#7fd1b9', 'stroke-width': '0.7', 'stroke-dasharray': '3 6' })));
+        [162, 212, 262].forEach((gy) => gridG.appendChild(svgNode('line', { x1: 82, y1: gy, x2: 738, y2: gy, stroke: '#7fd1b9', 'stroke-width': '0.7', 'stroke-dasharray': '3 6' })));
         [220, 320, 528].forEach((gx) => gridG.appendChild(svgNode('line', { x1: gx, y1: 112, x2: gx, y2: 312, stroke: '#7fd1b9', 'stroke-width': '0.7', 'stroke-dasharray': '3 6' })));
         gridG.append(
           svgNode('line', { x1: X_EQ, y1: 16, x2: X_EQ, y2: 312, stroke: '#e8f1ec', 'stroke-width': '0.9', 'stroke-dasharray': '4 5' }),
@@ -4347,13 +4449,13 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         svg.append(waterFill, waveLine);
 
         // Wave/Current Direction Indicator
-        const windLbl = svgNode('text', { x: 76, y: 34, fill: '#a6c9bd', 'font-size': '13.5', 'font-weight': '600', 'font-family': 'IBM Plex Mono, monospace' });
-        windLbl.textContent = '波流方向 ━━▶';
+        const windLbl = svgNode('text', { x: 82, y: 31, fill: '#a6c9bd', 'font-size': '21.5', 'font-weight': '700', 'font-family': 'IBM Plex Mono, monospace' });
+        windLbl.textContent = '波流 ━━▶';
         svg.appendChild(windLbl);
 
         // Subsurface Current Streaks
         const subParticles = Array.from({ length: 15 }, (_, i) => {
-          const x = 75 + ((i * 44) % 645);
+          const x = 85 + ((i * 44) % 635);
           const y = 132 + ((i * 41) % 162);
           const len = 14 + (i % 3) * 8;
           const line = svgNode('line', { x1: x, y1: y, x2: x + len, y2: y, stroke: 'rgba(127,209,185,0.22)', 'stroke-width': '1.4', 'stroke-linecap': 'round' });
@@ -4361,76 +4463,76 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
           return { el: line, x, y, len, speed: 0.42 + (i % 4) * 0.2 };
         });
 
-        // Vertical 100 m Depth Scale Ruler (Left Edge)
-        const rulerG = svgNode('g', { 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13', fill: '#a6c9bd' });
+        // Vertical 100 m Depth Scale Ruler (Left Edge, >= 16pt / 21.5px)
+        const rulerG = svgNode('g', { 'font-family': 'IBM Plex Mono, monospace', 'font-size': '21.5', fill: '#a6c9bd' });
         rulerG.append(
-          svgNode('line', { x1: 58, y1: Y_SURF, x2: 58, y2: Y_BED, stroke: '#7fd1b9', 'stroke-width': '1.6' }),
-          svgNode('line', { x1: 52, y1: Y_SURF, x2: 64, y2: Y_SURF, stroke: '#7fd1b9', 'stroke-width': '1.6' }),
-          svgNode('line', { x1: 54, y1: 212, x2: 62, y2: 212, stroke: '#7fd1b9', 'stroke-width': '1.2' }),
-          svgNode('line', { x1: 52, y1: Y_BED, x2: 64, y2: Y_BED, stroke: '#7fd1b9', 'stroke-width': '1.6' })
+          svgNode('line', { x1: 76, y1: Y_SURF, x2: 76, y2: Y_BED, stroke: '#7fd1b9', 'stroke-width': '1.8' }),
+          svgNode('line', { x1: 70, y1: Y_SURF, x2: 82, y2: Y_SURF, stroke: '#7fd1b9', 'stroke-width': '1.8' }),
+          svgNode('line', { x1: 72, y1: 212, x2: 80, y2: 212, stroke: '#7fd1b9', 'stroke-width': '1.4' }),
+          svgNode('line', { x1: 70, y1: Y_BED, x2: 82, y2: Y_BED, stroke: '#7fd1b9', 'stroke-width': '1.8' })
         );
-        [['0m', 116], ['50m', 216], ['100m', 316]].forEach(([txt, yy]) => {
-          const t = svgNode('text', { x: 48, y: yy, 'text-anchor': 'end' });
+        [['0m', 119], ['100m', 319]].forEach(([txt, yy]) => {
+          const t = svgNode('text', { x: 66, y: yy, 'text-anchor': 'end', 'font-weight': '600' });
           t.textContent = txt;
           rulerG.appendChild(t);
         });
-        rulerG.appendChild(svgNode('rect', { x: 5, y: 150, width: 46, height: 46, rx: 3, fill: '#0b2421', stroke: '#7fd1b9', 'stroke-opacity': '0.6' }));
-        const rT1 = svgNode('text', { x: 28, y: 170, 'text-anchor': 'middle', fill: '#7fd1b9', 'font-weight': '700', 'font-size': '13' });
+        rulerG.appendChild(svgNode('rect', { x: 4, y: 176, width: 64, height: 60, rx: 3, fill: '#0b2421', stroke: '#7fd1b9', 'stroke-opacity': '0.65' }));
+        const rT1 = svgNode('text', { x: 36, y: 201, 'text-anchor': 'middle', fill: '#7fd1b9', 'font-weight': '700', 'font-size': '21.5' });
         rT1.textContent = '水深';
-        const rT2 = svgNode('text', { x: 28, y: 188, 'text-anchor': 'middle', fill: '#e8f1ec', 'font-weight': '800', 'font-size': '13' });
+        const rT2 = svgNode('text', { x: 36, y: 227, 'text-anchor': 'middle', fill: '#e8f1ec', 'font-weight': '800', 'font-size': '21.5' });
         rT2.textContent = '100m';
         rulerG.append(rT1, rT2);
         svg.appendChild(rulerG);
 
         // Seabed Stratum (-100 m conceptual reference; no instantaneous seabed laydown counter)
         svg.append(
-          svgNode('rect', { x: 64, y: Y_BED, width: 676, height: 64, fill: `url(#${uid}-sp)` }),
-          svgNode('line', { x1: 64, y1: Y_BED, x2: 740, y2: Y_BED, stroke: 'rgba(232,241,236,0.55)', 'stroke-width': '2' })
+          svgNode('rect', { x: 80, y: Y_BED, width: 660, height: 64, fill: `url(#${uid}-sp)` }),
+          svgNode('line', { x1: 80, y1: Y_BED, x2: 740, y2: Y_BED, stroke: 'rgba(232,241,236,0.55)', 'stroke-width': '2' })
         );
-        const bedNote = svgNode('text', { x: 734, y: 366, 'text-anchor': 'end', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13', fill: '#a6c9bd' });
-        bedNote.textContent = '海床 Seabed（示意案例：水深 ~100 m，1:1 比例）';
+        const bedNote = svgNode('text', { x: 734, y: 364, 'text-anchor': 'end', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '21.5', fill: '#a6c9bd' });
+        bedNote.textContent = '海床（例：~100 m · 1:1）';
         svg.appendChild(bedNote);
 
         // Ghost Reference Platform Outline at 0 m
         const ghostPlatform = svgNode('g', { opacity: '0', transform: `translate(${X_EQ}, ${Y_SURF})` });
         ghostPlatform.append(
-          svgNode('path', { d: 'M -38,-14 L 38,-14 L 34,14 L -34,14 Z', fill: 'none', stroke: 'rgba(232,241,236,0.42)', 'stroke-width': '1.5', 'stroke-dasharray': '4 4' }),
-          svgNode('line', { x1: -22, y1: -22, x2: 22, y2: -22, stroke: 'rgba(232,241,236,0.32)', 'stroke-width': '1.5', 'stroke-dasharray': '4 4' })
+          svgNode('path', { d: 'M -46,-16 L 46,-16 L 40,14 L -40,14 Z', fill: 'none', stroke: 'rgba(232,241,236,0.42)', 'stroke-width': '1.5', 'stroke-dasharray': '4 4' }),
+          svgNode('line', { x1: -26, y1: -24, x2: 26, y2: -24, stroke: 'rgba(232,241,236,0.32)', 'stroke-width': '1.5', 'stroke-dasharray': '4 4' })
         );
-        const ghostLbl = svgNode('text', { x: 0, y: 30, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '12.5', fill: 'rgba(232,241,236,0.65)' });
-        ghostLbl.textContent = '原位 0 m';
+        const ghostLbl = svgNode('text', { x: 0, y: 38, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '21.5', fill: 'rgba(232,241,236,0.68)' });
+        ghostLbl.textContent = '原位';
         ghostPlatform.appendChild(ghostLbl);
         svg.appendChild(ghostPlatform);
 
         // Top Conceptual Example Dimension Bar (No instantaneous ticking numbers)
-        const dimAnchorL = svgNode('line', { x1: X_EQ, y1: 14, x2: X_EQ, y2: 32, stroke: '#a6c9bd', 'stroke-width': '1.4' });
-        const dimAnchorR = svgNode('line', { x1: X_EQ, y1: 14, x2: X_EQ, y2: 32, stroke: '#ff7a59', 'stroke-width': '1.6' });
-        const dimSpan = svgNode('line', { x1: X_EQ, y1: 23, x2: X_EQ, y2: 23, stroke: '#ff7a59', 'stroke-width': '2.4' });
+        const dimAnchorL = svgNode('line', { x1: X_EQ, y1: 12, x2: X_EQ, y2: 34, stroke: '#a6c9bd', 'stroke-width': '1.5' });
+        const dimAnchorR = svgNode('line', { x1: X_EQ, y1: 12, x2: X_EQ, y2: 34, stroke: '#ff7a59', 'stroke-width': '1.8' });
+        const dimSpan = svgNode('line', { x1: X_EQ, y1: 23, x2: X_EQ, y2: 23, stroke: '#ff7a59', 'stroke-width': '2.6' });
         const dimArrow = svgNode('polygon', { points: `${X_EQ},23 ${X_EQ - 9},18 ${X_EQ - 9},28`, fill: '#ff7a59', opacity: '0' });
-        const dimPill = svgNode('rect', { x: 184, y: 7, width: 282, height: 32, rx: 3, fill: '#0b2421', stroke: '#7fd1b9', 'stroke-width': '1.3' });
-        const dimLabel = svgNode('text', { x: 325, y: 28, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13.5', 'font-weight': '700', fill: '#7fd1b9' });
-        dimLabel.textContent = '正常繫泊構型（概念示意）';
+        const dimPill = svgNode('rect', { x: 196, y: 5, width: 270, height: 36, rx: 3, fill: '#0b2421', stroke: '#7fd1b9', 'stroke-width': '1.4' });
+        const dimLabel = svgNode('text', { x: 331, y: 30, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '21.5', 'font-weight': '700', fill: '#7fd1b9' });
+        dimLabel.textContent = '正常構型（示意）';
         svg.append(dimAnchorL, dimAnchorR, dimSpan, dimArrow, dimPill, dimLabel);
 
         // Windward Upstream Mooring Line (Anchor at x=376)
         const mooringAnchorSeg = svgNode('path', { fill: 'none', stroke: 'rgba(232,241,236,0.45)', 'stroke-width': '1.9', 'stroke-dasharray': '5 5' });
         const mooringUpperSeg = svgNode('path', { fill: 'none', stroke: 'rgba(255,122,89,0.85)', 'stroke-width': '1.9', 'stroke-dasharray': '4 4', opacity: '0' });
         svg.append(mooringAnchorSeg, mooringUpperSeg, svgNode('polygon', { points: `${X_ANCHOR},304 ${X_ANCHOR - 6},316 ${X_ANCHOR + 6},316`, fill: '#a6c9bd' }));
-        const anchLbl = svgNode('text', { x: X_ANCHOR, y: 335, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '12.5', fill: '#a6c9bd' });
-        anchLbl.textContent = '迎風側錨點';
+        const anchLbl = svgNode('text', { x: X_ANCHOR, y: 344, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '21.5', fill: '#a6c9bd' });
+        anchLbl.textContent = '錨點';
         svg.appendChild(anchLbl);
 
         // Mooring Snap Flash Marker
         const snapMarker = svgNode('g', { opacity: '0' });
         snapMarker.append(
-          svgNode('circle', { cx: 0, cy: 0, r: 14, fill: 'rgba(255,122,89,0.45)', class: 'snap-pulse-ring' }),
-          svgNode('circle', { cx: 0, cy: 0, r: 9.5, fill: '#ff7a59' })
+          svgNode('circle', { cx: 0, cy: 0, r: 17, fill: 'rgba(255,122,89,0.45)', class: 'snap-pulse-ring' }),
+          svgNode('circle', { cx: 0, cy: 0, r: 12, fill: '#ff7a59' })
         );
-        const snapX = svgNode('text', { x: 0, y: 4.5, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '900', fill: '#071311' });
+        const snapX = svgNode('text', { x: 0, y: 7, 'text-anchor': 'middle', 'font-size': '21.5', 'font-weight': '900', fill: '#071311' });
         snapX.textContent = '✕';
-        snapMarker.append(snapX, svgNode('rect', { x: -58, y: -38, width: 116, height: 24, rx: 3, fill: '#071311', stroke: '#ff7a59', 'stroke-width': '1.3' }));
-        const snapTxt = svgNode('text', { x: 0, y: -21, 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700', fill: '#ff7a59' });
-        snapTxt.textContent = '繫泊線斷裂！';
+        snapMarker.append(snapX, svgNode('rect', { x: -64, y: -50, width: 128, height: 32, rx: 3, fill: '#071311', stroke: '#ff7a59', 'stroke-width': '1.4' }));
+        const snapTxt = svgNode('text', { x: 0, y: -27, 'text-anchor': 'middle', 'font-size': '21.5', 'font-weight': '700', fill: '#ff7a59' });
+        snapTxt.textContent = '繫泊斷裂';
         snapMarker.appendChild(snapTxt);
         svg.appendChild(snapMarker);
 
@@ -4452,42 +4554,42 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
 
         // Conceptual Final-Configuration Callout
         const tensionAlert = svgNode('g', { opacity: '0' });
-        tensionAlert.appendChild(svgNode('rect', { x: 82, y: 128, width: 286, height: 50, rx: 4, fill: 'rgba(7,19,17,0.94)', stroke: '#ff7a59', 'stroke-width': '1.5' }));
-        const ta1 = svgNode('text', { x: 225, y: 149, 'text-anchor': 'middle', 'font-size': '14', 'font-weight': '800', fill: '#ff7a59' });
-        ta1.textContent = '▲ 例：漂移 ~50 m 最終構型示意';
-        const ta2 = svgNode('text', { x: 225, y: 168, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '600', fill: '#e8f1ec' });
-        ta2.textContent = '緩衝拱展平・觸底點遷移・曲率逼近設計極限';
+        tensionAlert.appendChild(svgNode('rect', { x: 86, y: 120, width: 300, height: 66, rx: 4, fill: 'rgba(7,19,17,0.94)', stroke: '#ff7a59', 'stroke-width': '1.6' }));
+        const ta1 = svgNode('text', { x: 236, y: 147, 'text-anchor': 'middle', 'font-size': '21.5', 'font-weight': '800', fill: '#ff7a59' });
+        ta1.textContent = '▲ ~50 m 最終構型示意';
+        const ta2 = svgNode('text', { x: 236, y: 175, 'text-anchor': 'middle', 'font-size': '21.5', 'font-weight': '600', fill: '#e8f1ec' });
+        ta2.textContent = '緩衝拱展平・觸底點遷移';
         tensionAlert.append(ta1, ta2);
         svg.appendChild(tensionAlert);
 
         // Generalized Concept-Neutral Engineering Floating Platform + Hang-off Bend Stiffener
         const platformGroup = svgNode('g');
         platformGroup.append(
-          svgNode('rect', { x: -28, y: -23, width: 56, height: 8, rx: 1.5, fill: 'rgba(127,209,185,0.14)', stroke: 'rgba(232,241,236,0.55)', 'stroke-width': '1.4' }),
-          svgNode('path', { d: 'M -40,-15 L 40,-15 L 35,13 L -35,13 Z', fill: '#0b2421', stroke: '#e8f1ec', 'stroke-width': '2', 'stroke-linejoin': 'round' }),
-          svgNode('line', { x1: -37, y1: 2, x2: 37, y2: 2, stroke: 'rgba(127,209,185,0.45)', 'stroke-width': '1.2', 'stroke-dasharray': '4 3' }),
-          svgNode('circle', { cx: -36, cy: 8, r: 2.8, fill: '#a6c9bd', stroke: '#071311', 'stroke-width': '1' }),
-          svgNode('polygon', { points: '-13,13 -3,13 -6,23 -10,23', fill: '#ff7a59', stroke: '#071311', 'stroke-width': '1' })
+          svgNode('rect', { x: -32, y: -25, width: 64, height: 9, rx: 1.5, fill: 'rgba(127,209,185,0.14)', stroke: 'rgba(232,241,236,0.55)', 'stroke-width': '1.4' }),
+          svgNode('path', { d: 'M -52,-16 L 52,-16 L 46,15 L -46,15 Z', fill: '#0b2421', stroke: '#e8f1ec', 'stroke-width': '2', 'stroke-linejoin': 'round' }),
+          svgNode('line', { x1: -48, y1: 4, x2: 48, y2: 4, stroke: 'rgba(127,209,185,0.45)', 'stroke-width': '1.2', 'stroke-dasharray': '4 3' }),
+          svgNode('circle', { cx: -46, cy: 9, r: 3, fill: '#a6c9bd', stroke: '#071311', 'stroke-width': '1' }),
+          svgNode('polygon', { points: '-14,15 -2,15 -6,25 -10,25', fill: '#ff7a59', stroke: '#071311', 'stroke-width': '1' })
         );
-        const platLbl = svgNode('text', { x: 0, y: -2, 'text-anchor': 'middle', 'font-family': 'Inter Tight, sans-serif', 'font-size': '14', 'font-weight': '800', 'letter-spacing': '0.03em', fill: '#e8f1ec' });
+        const platLbl = svgNode('text', { x: 0, y: 4, 'text-anchor': 'middle', 'font-family': 'Inter Tight, sans-serif', 'font-size': '21.5', 'font-weight': '800', fill: '#e8f1ec' });
         platLbl.textContent = 'Platform';
         platformGroup.appendChild(platLbl);
         svg.appendChild(platformGroup);
 
-        // 4 Tracking Coral Fatigue Hotspot Badges
+        // 4 Tracking Coral Fatigue Hotspot Badges (>= 16pt / 21.5px)
         const hotspotDefs = [
-          { n: '01', l: 'Hang-off', dx: 18, dy: 5, anchor: 'start' },
-          { n: '02', l: 'Buoyancy', dx: 0, dy: -22, anchor: 'middle' },
-          { n: '03', l: 'Touchdown', dx: 16, dy: -16, anchor: 'start' },
-          { n: '04', l: 'Termination', dx: 0, dy: -22, anchor: 'middle' }
+          { n: '01', l: 'Hang-off', dx: 22, dy: 7, anchor: 'start' },
+          { n: '02', l: 'Buoyancy', dx: 0, dy: -26, anchor: 'middle' },
+          { n: '03', l: 'TDP', dx: 20, dy: -18, anchor: 'start' },
+          { n: '04', l: 'Term.', dx: 0, dy: -24, anchor: 'middle' }
         ];
         const hotspotEls = hotspotDefs.map((h) => {
           const g = svgNode('g');
-          const pulse = svgNode('circle', { cx: 0, cy: 0, r: 15, fill: 'rgba(255,122,89,0.45)', class: 'coral-pulse-ring' });
-          const core = svgNode('circle', { cx: 0, cy: 0, r: 11, fill: '#ff7a59' });
-          const nt = svgNode('text', { x: 0, y: 4.5, fill: '#071311', 'font-size': '12.5', 'font-weight': '800', 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace' });
+          const pulse = svgNode('circle', { cx: 0, cy: 0, r: 19, fill: 'rgba(255,122,89,0.45)', class: 'coral-pulse-ring' });
+          const core = svgNode('circle', { cx: 0, cy: 0, r: 15, fill: '#ff7a59' });
+          const nt = svgNode('text', { x: 0, y: 7, fill: '#071311', 'font-size': '21.5', 'font-weight': '800', 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace' });
           nt.textContent = h.n;
-          const lt = svgNode('text', { x: h.dx, y: h.dy, fill: '#e8f1ec', 'font-size': '14.5', 'font-weight': '700', 'text-anchor': h.anchor });
+          const lt = svgNode('text', { x: h.dx, y: h.dy, fill: '#e8f1ec', 'font-size': '21.5', 'font-weight': '700', 'text-anchor': h.anchor });
           lt.textContent = h.l;
           g.append(pulse, core, nt, lt);
           svg.appendChild(g);
@@ -4618,14 +4720,14 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
 
           // 1. Ocean Surface
           let wd = '';
-          for (let x = 64; x <= 740; x += 12) {
+          for (let x = 80; x <= 740; x += 12) {
             const y = waveElev(x, waveT, targetStorm);
-            wd += (x === 64 ? `M ${x},${y.toFixed(1)}` : ` L ${x},${y.toFixed(1)}`);
+            wd += (x === 80 ? `M ${x},${y.toFixed(1)}` : ` L ${x},${y.toFixed(1)}`);
           }
           waveLine.setAttribute('d', wd);
           waveLine.setAttribute('stroke', driftFrac > 0.35 ? '#ff9d7a' : '#7fd1b9');
-          waterFill.setAttribute('d', `${wd} L 740,${Y_BED} L 64,${Y_BED} Z`);
-          windLbl.textContent = targetStorm > 0.45 ? '極端颱風波流 ━━▶' : '波流方向 ━━▶';
+          waterFill.setAttribute('d', `${wd} L 740,${Y_BED} L 80,${Y_BED} Z`);
+          windLbl.textContent = targetStorm > 0.45 ? '颱風波流 ━━▶' : '波流 ━━▶';
           windLbl.setAttribute('fill', targetStorm > 0.45 ? '#ff7a59' : '#a6c9bd');
 
           // 2. Subsurface Current Particles
@@ -4663,32 +4765,32 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
           dimPill.setAttribute('stroke', broken || isCrit ? '#ff7a59' : '#7fd1b9');
           dimLabel.setAttribute('fill', broken || isCrit ? '#ff7a59' : '#7fd1b9');
           if (driftFrac > 0.80) {
-            dimLabel.textContent = '例：漂移 ~50 m 最終構型示意';
+            dimLabel.textContent = '例：~50 m 最終構型';
           } else if (broken) {
-            dimLabel.textContent = '繫泊失效後構型演變示意';
+            dimLabel.textContent = '繫泊失效構型演變';
           } else if (targetStorm > 0.45) {
-            dimLabel.textContent = '極端海況荷載示意｜迎風側繫泊受拉';
+            dimLabel.textContent = '極端海況受拉示意';
           } else {
-            dimLabel.textContent = '正常繫泊構型（概念示意）';
+            dimLabel.textContent = '正常構型（示意）';
           }
 
           if (driftFrac > 0.80) {
-            hudStatus.textContent = '例：~50 m 最終構型示意';
+            hudStatus.textContent = '例：~50 m 最終構型';
             hudStatus.className = 'lazywave-hud-badge is-alert';
           } else if (broken) {
-            hudStatus.textContent = '繫泊失效 → 構型過渡';
+            hudStatus.textContent = '構型過渡示意';
             hudStatus.className = 'lazywave-hud-badge is-alert';
           } else {
-            hudStatus.textContent = '正常 Lazy-Wave 構型';
+            hudStatus.textContent = '正常構型';
             hudStatus.className = 'lazywave-hud-badge';
           }
           timelineFill.setAttribute('fill', broken ? '#ff7a59' : '#7fd1b9');
 
-          // 4. Windward Mooring Line (Anchor at x=376 -> Platform fairlead lug (-36, 8))
+          // 4. Windward Mooring Line (Anchor at x=376 -> Platform fairlead lug (-46, 9))
           const cosP = Math.cos(pitchRad);
           const sinP = Math.sin(pitchRad);
-          const fairX = px + (-36 * cosP - 8 * sinP);
-          const fairY = py + (-36 * sinP + 8 * cosP);
+          const fairX = px + (-46 * cosP - 9 * sinP);
+          const fairY = py + (-46 * sinP + 9 * cosP);
           if (!broken) {
             const midX = (X_ANCHOR + fairX) * 0.5 - 6;
             const midY = (Y_BED + fairY) * 0.5 + 26 * (1 - targetStorm * 0.55);
@@ -4707,8 +4809,8 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
           }
 
           // 5. Coupled Lazy-Wave + 100 m Flat Seabed Section (Curved, arc-length conserved, never straight!)
-          const hangX = px + (-8 * cosP - 22 * sinP);
-          const hangY = py + (-8 * sinP + 22 * cosP);
+          const hangX = px + (-8 * cosP - 25 * sinP);
+          const hangY = py + (-8 * sinP + 25 * cosP);
 
           const vib = driftFrac > 0.78 ? Math.sin(waveT * 24) * 1.6 * (driftFrac - 0.75) : 0;
           const oscSagY = 6.5 * (1 - driftFrac * 0.72) * Math.sin(waveT * 2.15 - 0.7);
@@ -4935,9 +5037,9 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         });
 
         const ticksRow = el('div', 'wave-ticks');
-        ticksRow.appendChild(el('div', '', '有效波高 Hs (m)'));
+        ticksRow.appendChild(el('div', '', '示性波高 Hs (m)'));
         const tInner = el('div', 'wave-ticks-inner');
-        ['0.0m', '0.5m', '1.0m', '1.5m', '2.0m', '2.5m 上限', '3.0m'].forEach((t) => tInner.appendChild(el('span', '', t)));
+        ['0.0m', '0.5m', '1.0m', '1.5m', '2.0m', '2.5m', '3.0m'].forEach((t) => tInner.appendChild(el('span', '', t)));
         ticksRow.append(tInner, el('div', 'hl-coral', '▲ >2.5m 無法作業區'));
         rowsBox.appendChild(ticksRow);
 
@@ -5072,6 +5174,25 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         layout.append(cb, lines, foot);
         hero.appendChild(layout);
         stage.append(head, hero);
+        return;
+      }
+
+      if (L === 'glossary') {
+        const { head, hero, foot } = buildSlideShell(slide);
+        const grid = el('div', 'glossary-grid');
+        getDirectives(slide.body).filter((d) => d.type === 'org').forEach((d) => {
+          const [abbr, zh, en] = d.parts;
+          const item = el('div', 'glossary-item');
+          const hd = el('div', 'glossary-head');
+          hd.append(el('span', 'glossary-abbr', abbr), el('span', 'glossary-zh', zh || ''));
+          item.appendChild(hd);
+          if (en) item.appendChild(el('div', 'glossary-en', en));
+          grid.appendChild(item);
+        });
+        hero.style.justifyContent = 'flex-start';
+        hero.appendChild(grid);
+        stage.append(head, hero);
+        if (foot) stage.appendChild(foot);
         return;
       }
 
@@ -5239,31 +5360,98 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         svg.appendChild(svgNode('rect', { x: 0, y: 46, width: 380, height: 96, fill: 'rgba(249,115,22,0.13)' }));
         svg.appendChild(svgNode('line', { x1: 0, y1: 46, x2: 380, y2: 46, stroke: '#f97316', 'stroke-width': '2' }));
         svg.appendChild(svgNode('path', { d: 'M 24,116 Q 52,98 80,116 T 136,116 T 192,116', fill: 'none', stroke: '#f97316', 'stroke-width': '2.4' }));
-        svg.appendChild(svgNode('circle', { cx: 245, cy: 84, r: 10, fill: '#f4f7f6' }));
-        svg.appendChild(svgNode('line', { x1: 245, y1: 56, x2: 245, y2: 114, stroke: '#f97316', 'stroke-width': '2', 'stroke-dasharray': '4 4' }));
-        const t = svgNode('text', { x: 266, y: 90, fill: '#f4f7f6', 'font-size': '18', 'font-weight': '700' });
-        t.textContent = '>10 m 液化層';
+        svg.appendChild(svgNode('circle', { cx: 222, cy: 84, r: 10, fill: '#f4f7f6' }));
+        svg.appendChild(svgNode('line', { x1: 222, y1: 56, x2: 222, y2: 114, stroke: '#f97316', 'stroke-width': '2', 'stroke-dasharray': '4 4' }));
+        const t = svgNode('text', { x: 240, y: 91, fill: '#f4f7f6', 'font-size': '21.5', 'font-weight': '700' });
+        t.textContent = '>10m 液化層';
         svg.appendChild(t);
       } else if (kind === 'scour') {
-        svg.appendChild(svgNode('path', { d: 'M 0,60 L 110,60 Q 190,136 270,60 L 380,60 L 380,155 L 0,155 Z', fill: 'rgba(148,171,168,0.14)' }));
-        svg.appendChild(svgNode('path', { d: 'M 0,60 L 110,60 Q 190,136 270,60 L 380,60', fill: 'none', stroke: '#f97316', 'stroke-width': '2.5' }));
-        svg.appendChild(svgNode('rect', { x: 173, y: 14, width: 34, height: 132, fill: '#f4f7f6' }));
-        const t = svgNode('text', { x: 222, y: 106, fill: '#f97316', 'font-size': '18', 'font-weight': '700' });
+        svg.appendChild(svgNode('path', { d: 'M 0,60 L 100,60 Q 178,136 256,60 L 380,60 L 380,155 L 0,155 Z', fill: 'rgba(148,171,168,0.14)' }));
+        svg.appendChild(svgNode('path', { d: 'M 0,60 L 100,60 Q 178,136 256,60 L 380,60', fill: 'none', stroke: '#f97316', 'stroke-width': '2.5' }));
+        svg.appendChild(svgNode('rect', { x: 161, y: 14, width: 34, height: 132, fill: '#f4f7f6' }));
+        const t = svgNode('text', { x: 208, y: 110, fill: '#f97316', 'font-size': '21.5', 'font-weight': '700' });
         t.textContent = '淘刷 1.0–1.5D';
         svg.appendChild(t);
       } else {
         svg.appendChild(svgNode('path', { d: 'M 0,66 Q 60,34 115,76 Q 190,136 265,76 Q 320,34 380,66 L 380,155 L 0,155 Z', fill: 'rgba(45,212,191,0.13)' }));
         svg.appendChild(svgNode('path', { d: 'M 0,66 Q 60,34 115,76 Q 190,136 265,76 Q 320,34 380,66', fill: 'none', stroke: '#94aba8', 'stroke-width': '2' }));
         svg.appendChild(svgNode('line', { x1: 18, y1: 76, x2: 362, y2: 76, stroke: '#f97316', 'stroke-width': '4.5', class: 'viv-cable' }));
-        const t = svgNode('text', { x: 190, y: 108, fill: '#f97316', 'font-size': '18', 'font-weight': '700', 'text-anchor': 'middle' });
+        const t = svgNode('text', { x: 190, y: 112, fill: '#f97316', 'font-size': '21.5', 'font-weight': '700', 'text-anchor': 'middle' });
         t.textContent = 'Free Span 懸空裸露';
         svg.appendChild(t);
       }
       return svg;
     }
 
+    // Authoritative Institution & Organization Full-Name Registry (Tooltips + [A] Glossary Modal)
+    const INSTITUTION_GLOSSARY = [
+      ['MODA', '數位發展部', 'Ministry of Digital Affairs, Taiwan'],
+      ['OSHA', '勞動部職業安全衛生署', 'Occupational Safety and Health Administration, MOL'],
+      ['CR', '財團法人中國驗船中心', 'CR Classification Society'],
+      ['船舶中心', '財團法人船舶暨海洋產業研發中心（SOIC）', 'Ship and Ocean Industries R&D Center'],
+      ['MTIC', '臺灣海洋科技產業創新專區', 'Maritime Technology Innovation Center'],
+      ['中研院', '中央研究院', 'Academia Sinica'],
+      ['工研院', '財團法人工業技術研究院（ITRI）', 'Industrial Technology Research Institute'],
+      ['SMSLab', '國立臺灣大學工科海洋系 船舶與海洋結構實驗室', 'NTU ESOE Ship & Marine Structures Lab'],
+      ['成大', '國立成功大學（NCKU）', 'National Cheng Kung University'],
+      ['中山', '國立中山大學（NSYSU）', 'National Sun Yat-sen University'],
+      ['台船', '台灣國際造船股份有限公司（CSBC）', 'CSBC Corporation, Taiwan'],
+      ['DFO', '東方風能科技股份有限公司', 'Dong Fang Offshore'],
+      ['DNV', '挪威船級社', 'Det Norske Veritas'],
+      ['ABS', '美國船級社', 'American Bureau of Shipping'],
+      ['EMEC', '歐洲海洋能中心（蘇格蘭）', 'European Marine Energy Centre'],
+      ['BiMEP', '比斯開灣海洋能源平台（西班牙）', 'Biscay Marine Energy Platform'],
+      ['ORE Catapult', '英國離岸再生能源推動中心', 'Offshore Renewable Energy Catapult'],
+      ['FWJIP', 'Carbon Trust 浮式風電聯合產業計畫', 'Floating Wind Joint Industry Programme'],
+      ['CBRA', '海纜埋深風險評估指引（Carbon Trust OWA）', 'Cable Burial Risk Assessment'],
+      ['PRSI Pool', '北海管纜搶修與水下干預共享聯盟', 'Pipeline Repair & Subsea Intervention Pool'],
+      ['PRSI POOL', '北海管纜搶修與水下干預共享聯盟', 'Pipeline Repair & Subsea Intervention Pool'],
+      ['KIS-ORCA', '歐洲離岸再生能源與海纜漁航資訊平台', 'Kingfisher Information Service – Offshore Renewable & Cable Awareness'],
+      ['TSO', '輸電系統營運商（如 TenneT、Elia、Energinet、50Hertz）', 'Transmission System Operator']
+    ];
+    const INST_MAP = new Map(INSTITUTION_GLOSSARY.map(([k, zh, en]) => [k, `${zh}（${en}）`]));
+    const INST_RE = /(ORE Catapult|PRSI Pool|PRSI POOL|KIS-ORCA|SMSLab|BiMEP|FWJIP|MODA|OSHA|EMEC|MTIC|CBRA|船舶中心|中研院|工研院|DNV|ABS|DFO|TSO|台船|成大|中山|\bCR\b)/g;
+
+    function annotateInstitutions(root, onOpenGlossary) {
+      if (!root || root.classList.contains('thumb-stage-mini')) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        const p = n.parentElement;
+        if (!p || p.closest('svg, button, code, a, abbr, .glossary-grid, .references-grid, .slide-eyebrow')) continue;
+        if (INST_RE.test(n.nodeValue)) textNodes.push(n);
+        INST_RE.lastIndex = 0;
+      }
+      for (const node of textNodes) {
+        const val = node.nodeValue;
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        let m;
+        INST_RE.lastIndex = 0;
+        while ((m = INST_RE.exec(val)) !== null) {
+          if (m.index > last) frag.appendChild(document.createTextNode(val.slice(last, m.index)));
+          const tok = m[0];
+          const full = INST_MAP.get(tok);
+          if (full) {
+            const abbr = document.createElement('abbr');
+            abbr.className = 'inst-abbr';
+            abbr.title = full;
+            abbr.textContent = tok;
+            abbr.addEventListener('click', (ev) => { ev.stopPropagation(); onOpenGlossary(); });
+            frag.appendChild(abbr);
+          } else {
+            frag.appendChild(document.createTextNode(tok));
+          }
+          last = INST_RE.lastIndex;
+        }
+        if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    }
+
     /* ==========================================================================
-       PART C: Presentation Controller (16:9 Scaling, Hash #/1..#/15, Controls)
+       PART C: Presentation Controller (16:9 Scaling, Hash #/1..#/22, Controls)
        ========================================================================== */
     class WindGlobeDeckController {
       constructor() {
@@ -5276,6 +5464,8 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         this.gridDialog = document.getElementById('grid-dialog');
         this.gridTiles = document.getElementById('grid-tiles');
         this.editDialog = document.getElementById('edit-dialog');
+        this.glossaryDialog = document.getElementById('glossary-dialog');
+        this.glossaryModalGrid = document.getElementById('glossary-modal-grid');
         this.mdTextarea = document.getElementById('md-textarea');
         this.btnPrev = document.getElementById('btn-prev');
         this.btnNext = document.getElementById('btn-next');
@@ -5345,6 +5535,7 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         document.body.dataset.veil = veil;
 
         renderSlide(slide, this.stage, this.globe);
+        annotateInstitutions(this.stage, () => this.openGlossary());
         animateSlideCounters(this.stage);
         this.globe.setTheme(theme);
         this.globe.setTarget(slide.meta.globe);
@@ -5397,6 +5588,24 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         });
       }
 
+      openGlossary() {
+        if (!this.glossaryModalGrid.childElementCount) {
+          const seen = new Set();
+          INSTITUTION_GLOSSARY.forEach(([abbr, zh, en]) => {
+            const key = abbr.toUpperCase();
+            if (seen.has(key)) return;
+            seen.add(key);
+            const item = el('div', 'glossary-item');
+            const hd = el('div', 'glossary-head');
+            hd.append(el('span', 'glossary-abbr', abbr), el('span', 'glossary-zh', zh));
+            item.append(hd, el('div', 'glossary-en', en));
+            this.glossaryModalGrid.appendChild(item);
+          });
+          this.glossaryDialog.addEventListener('click', (e) => { if (e.target === this.glossaryDialog) this.glossaryDialog.close(); });
+        }
+        this.glossaryDialog.showModal();
+      }
+
       openEditor() {
         this.mdTextarea.value = this.rawMd;
         this.editDialog.showModal();
@@ -5412,6 +5621,7 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         document.getElementById('btn-notes').addEventListener('click', () => this.toggleNotes());
         document.getElementById('btn-close-notes').addEventListener('click', () => this.notesDrawer.classList.remove('is-open'));
         document.getElementById('btn-grid').addEventListener('click', () => this.openGrid());
+        document.getElementById('btn-glossary').addEventListener('click', () => this.openGlossary());
         document.getElementById('btn-edit').addEventListener('click', () => this.openEditor());
         this.btnPause.addEventListener('click', () => {
           this.globe.togglePause();
@@ -5443,7 +5653,7 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
 
         window.addEventListener('keydown', (e) => {
           const lb = document.getElementById('photo-lightbox');
-          if (this.gridDialog.open || this.editDialog.open || lb?.open) return;
+          if (this.gridDialog.open || this.editDialog.open || this.glossaryDialog?.open || lb?.open) return;
           if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
 
           switch (e.key) {
@@ -5455,6 +5665,8 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
             case 'End': e.preventDefault(); this.goTo(this.slides.length - 1); break;
             case 'n': case 'N': case 's': case 'S':
               e.preventDefault(); this.toggleNotes(); break;
+            case 'a': case 'A':
+              e.preventDefault(); this.openGlossary(); break;
             case 'g': case 'G':
               e.preventDefault(); this.openGrid(); break;
             case 'e': case 'E':
