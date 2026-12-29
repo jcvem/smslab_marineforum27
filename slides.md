@@ -51,15 +51,15 @@ eyebrow: 02 · TAIWAN OCEAN ENERGY PORTFOLIO
 
 # 多元海洋能佈局：從離岸風電到==黑潮與波浪==
 
-- [card: ~23 GW | 離岸風電（淺水潛力）[7,8] | 淺水（20–50 m）潛力 ~23 GW；深水潛力更高，2050 目標 40–55 GW | 88 | 商業化擴張 · TRL 8–9]
-- [card: ≥4.0 GW | 黑潮洋流 Kuroshio [9,10] | 穩定基載電力潛力；完成 20–50 kW 實測，100 kW 推進中 | 68 | 實海測試 · TRL 6–7]
-- [card: 2.4 GW | 波浪能 Wave Energy [9,11] | 工研院點吸收式實測、成大 WaveArm 岸基擺臂機組研發 | 66 | 實海測試 · TRL 6–7]
-- [card: 2.8 GW | 溫差發電 OTEC [9] | 花東外海可開發潛力 2.8 GW（另離岸光電仍屬先期試驗，尚無官方 GW 潛力） | 45 | 先期評估 · TRL 4–5]
+- [card: ~23 GW | 離岸風電（淺水潛力）[7,8] | 淺水（20–50 m）潛力 ~23 GW；深水浮式潛力更高，2050 目標 40–55 GW（商轉主力） | 88 | 商業化擴張 · TRL 8–9]
+- [card: ≥4.0 GW | 黑潮洋流 Kuroshio [9,10,43] | 中研院×台船打造 100 kW 雙渦輪機組，已完成高雄外海拖曳驗證，規劃 2027 春季赴臺東實海錨繫 | 70 | 實海拖測→錨繫 · TRL 6–7]
+- [card: 2.4 GW | 波浪能 Wave Energy [9,11,41] | 蘇澳港全台首座商港試驗場（以科×Eco Wave Power 100 kW 簽 5 年租約）；工研院與成大 WaveArm 並行實測 | 72 | 商港前導試驗 · TRL 6–7]
+- [card: 2.8 GW | 溫差發電 OTEC [9] | 花東外海可開發潛力 2.8 GW（另離岸浮式光電仍處先期試驗，2026 臺荷會議已納入複合海域小組 [42]） | 45 | 先期評估 · TRL 4–5]
 
-> 四大海洋再生能源路徑分階段推進，而將深海電力送回陸地的共同命脈皆為「海底電纜」。
+> 離岸風電為未來 15 年唯一數十 GW 商轉主力；多元深海能源分階段推進，共同命脈皆為「海底電纜」。
 
 Notes:
-除離岸風電邁向深水浮式（淺水 20–50 m 潛力約 23 GW，2050 目標 40–55 GW）外，臺灣東岸黑潮具備 4.0 GW 可開發潛力（正推進 100 kW 測試），波浪能（2.4 GW 潛力）與花東 OTEC 溫差發電（2.8 GW 潛力）亦持續推進；離岸浮式光電則仍處先期試驗階段。
+這四張卡片雖然並列，但規模與成熟度截然不同：離岸風電（淺水 20–50 m 潛力約 23 GW，邁向深水浮式 2050 目標 40–55 GW）是未來 15 年唯一的數十 GW 商轉火車頭，也是支撐臺灣海事船隊與港廠量能的核心引擎。在此基礎上，黑潮洋流（≥4.0 GW 潛力）已由中研院攜手台船完成 100 kW 雙渦輪機組高雄外海拖曳驗證，規劃 2027 春季赴臺東實海錨繫測試；波浪能（2.4 GW 潛力）則由港務公司於 2025 年 8 月首度釋出蘇澳港商港試驗場，以科國際引進以色列 Eco Wave Power 簽署 5 年租約推動 100 kW 前導機組，並與工研院、成大 WaveArm 並行實測；花東 OTEC 具 2.8 GW 潛力；離岸浮式光電（FPV）雖仍處先期試驗，但在 2026 年 10 月第 11 屆臺荷能源合作會議中已正式納入複合海域能源工作小組。
 
 ---
 
@@ -173,9 +173,9 @@ eyebrow: 08 · EUROPEAN OCEAN ENERGY STATUS & EXPERIENCE
 # 歐洲海洋能現況：從==實海驗證到系統化運維==
 
 - [eu-item: 35+ GW | 北海離岸風電與跨國電網成熟度 | 歷經逾二十年商轉累積，建立跨國 HVDC 互聯電網、標準化港口基地與專責 O&M 供應鏈。]
-- [eu-item: EMEC | 蘇格蘭歐洲海洋能中心實證典範 | 全球首座併網型波浪與潮汐實海測試場域，提供預核准海域、量測標準與保險可驗證資料。]
+- [eu-item: EMEC / BiMEP | 歐洲實海測試場域實證典範 | 蘇格蘭 EMEC 與西班牙 BiMEP 等併網測試場，提供預核准海域、量測標準與核保可驗證實海資料。]
 - [eu-item: O&M 共治 | 海纜監測規範與共享搶修機制 | 推動光纖 DAS 預警、定期海床調查、多風場備品共享池與常駐搶修船調度制度。]
-- [photo: ./assets/eu-visit-1.jpg | 歐洲實地訪視照片 01｜請放入港口、測試場域或風場現場照片 | FIELD VISIT 01 · EUROPE]
+- [photo: ./assets/eu-spain-demosath.jpg | 西班牙 BiMEP 實海場域｜Saitec DemoSATH 浮式離岸風電實測 | FIELD VISIT · SPAIN · BiMEP | hero-portrait]
 
 > 歐洲的領先不只在於單一機組製造，而在於「實海測試基礎設施＋標準化全週期運維」的長期累積。
 
@@ -192,16 +192,18 @@ eyebrow: 09 · EUROPEAN FIELD VISITS & LESSONS LEARNED
 
 # 歐洲實地訪視紀實：==現場觀察與在地借鏡==
 
-- [photo: ./assets/eu-visit-2.jpg | 歐洲實地訪視照片 02｜可替換為海事港口、船機或動態海纜展示照片 | FIELD VISIT 02 · PORT & VESSEL]
-- [photo: ./assets/eu-visit-3.jpg | 歐洲實地訪視照片 03｜可替換為海洋能測試中心、實驗室或技術交流現場 | FIELD VISIT 03 · TESTBED & O&M]
-- [takeaway: 01 · 實海場域先行 | 預先核准併網測試水域大幅縮短開發商從模型走向實海驗證的時間與法規成本。]
-- [takeaway: 02 · 港口與船隊群聚 | 運維母港緊鄰風場並整合接續技師、備品庫與快速轉乘碼頭，顯著壓低停機天數。]
-- [takeaway: 03 · 資料回饋設計 | 開發商、保險業與學研共享海纜失效與海床資料，持續回饋修正 DNV 等國際規範。]
+- [photo: ./assets/eu-spain-multiuse.jpg | 複合海洋能與耐蝕實海測試平台 | SPAIN · BiMEP TESTBED | span-tl]
+- [photo: ./assets/eu-norway-vessel.jpg | 挪威峽灣離岸工程船隊現地參訪 | NORWAY · OFFSHORE FLEET | span-tm]
+- [photo: ./assets/eu-norway-rig.jpg | 挪威 HERCULES 半潛式海事平台登船考察 | NORWAY · HERCULES RIG | span-portrait]
+- [photo: ./assets/eu-jicable-2023.jpg | 法國里昂 Jicable '23｜浮式風電陣列海纜國際會議發表 | FRANCE · JICABLE '23 | span-wide-bar]
+- [takeaway: 01 · 實海場域先行 | 西班牙 BiMEP 等預核准併網測試水域，大幅縮短開發商從模型走向實海驗證的時間與法規成本。]
+- [takeaway: 02 · 港口與船隊群聚 | 挪威峽灣運維基地緊鄰海域，整合海事平台、工程船隊與快速調度能量，顯著壓低停機天數。]
+- [takeaway: 03 · 國際交流與資料回饋 | 透過 Jicable 等國際海纜論壇及產學保險資料共享，持續將實測經驗回饋修正 DNV 等國際規範。]
 
 > 進一步拆解歐洲業界近年的實務做法：他們如何透過商業共治與工程工具化解前述海纜痛點？
 
 Notes:
-這兩張是實際赴歐洲訪視港口、船隊與測試場域的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、運維母港與搶修團隊高度群聚，以及產官學與保險業共享失效資料。接下來，我們聚焦於歐洲業界在商業運維與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
+這幾張是實際赴西班牙 BiMEP 實海測試場域、挪威峽灣離岸船隊與 HERCULES 海事平台登船考察，以及赴法國里昂 Jicable '23 國際電力海纜會議發表浮式風電陣列海纜研究的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、運維母港與海事船隊高度群聚，以及透過國際技術交流與產學保險資料共享持續回饋規範。接下來，我們聚焦於歐洲業界在商業運維與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
 
 ---
 
@@ -461,3 +463,6 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
 38. **Carbon Trust OWA** — Probabilistic Cable Burial Risk Assessment: [Cable Burial Risk Assessment (CBRA) Guidance](https://www.carbontrust.com/our-work-and-impact/guides-reports-and-tools/cable-burial-risk-assessment-cbra-guidance)
 39. **ESCA / Seafish** — Offshore Renewable & Subsea Cable Awareness Charts: [KIS-ORCA Official Portal](https://kis-orca.org/)
 40. **Carbon Trust FWJIP & ORE Catapult FOW CoE** — 132 kV Dynamic Cable Qualification, Wet Storage & Quick-Connect: [Floating Wind JIP](https://www.carbontrust.com/our-projects/floating-wind-joint-industry-programme) ｜ [FOW CoE](https://fowcoe.co.uk/)
+41. **CNA (Aug 2025) & Eco Wave Power (Dec 2025 / Mar 2026)** — Suao Port First Commercial Port Wave Energy Test Zone (Zones A–C; I-Ke International × Eco Wave Power 100 kW 5-Year Lease): [中央社：蘇澳港波浪發電試驗全台商港首例](https://www.cna.com.tw/news/ahel/202508150240.aspx)
+42. **MOEA Energy Administration (Oct 2026)** — 11th Taiwan–Netherlands Energy & Innovation Cooperation Meeting (Multi-Use Offshore Energy & Floating Solar PV Working Group): [經濟部新聞稿：第11屆臺荷能源與創新領域合作會議](https://www.moea.gov.tw/MNS/populace/news/WHandNews.aspx?id=124228)
+43. **Academia Sinica (Mar 2024) & 2025–2026 Sea-Trial Progress** — 100 kW Dual-Turbine Floating Kuroshio Prototype with CSBC (Kaohsiung Towing Verification & 2027 Taitung Mooring Trial): [中研院攜手台船簽署海洋能技術合作備忘錄](https://www.sinica.edu.tw/News_Content/55/2529)
