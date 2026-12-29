@@ -1438,24 +1438,67 @@
       margin-top: 22px;
     }
 
-    /* SLIDE 7: DYNAMIC CABLE HOTSPOTS (Technical Lazy-Wave SVG + 4 Pulsing Rings) */
+    /* SLIDE 7: DYNAMIC CABLE HOTSPOTS (True 1:1 Scale 100m Depth vs 50m Drift SVG) */
     .hotspots-split {
       display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
-      gap: 48px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
       align-items: center;
       height: 100%;
     }
 
     .lazywave-svg-stage {
-      border-top: 1px solid var(--hairline);
+      border: 1px solid var(--hairline-strong);
+      background: rgba(7, 19, 17, 0.82);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .lazywave-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 16px;
       border-bottom: 1px solid var(--hairline);
-      padding: 12px 0;
+      background: rgba(11, 36, 33, 0.72);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+
+    .lazywave-hud-metrics {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lazywave-hud-metrics strong {
+      color: var(--ink-white);
+      font-weight: 700;
+    }
+
+    .lazywave-hud-badge {
+      padding: 3px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid var(--jade);
+      background: var(--jade-soft);
+      color: var(--jade);
+      white-space: nowrap;
+    }
+
+    .lazywave-hud-badge.is-alert {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: var(--coral);
     }
 
     .lazywave-svg-stage svg {
       width: 100%;
-      height: 420px;
+      height: 410px;
       display: block;
     }
 
@@ -1463,7 +1506,13 @@
       .coral-pulse-ring {
         transform-box: fill-box;
         transform-origin: center;
-        animation: coral-pulse 2.1s ease-out infinite;
+        animation: coral-pulse 2.0s ease-out infinite;
+      }
+
+      .snap-pulse-ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: coral-pulse 0.85s ease-out infinite;
       }
     }
 
@@ -1482,13 +1531,13 @@
     .hotspots-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .hotspot-row {
       display: grid;
-      grid-template-columns: 40px 1fr;
-      gap: 14px;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
       align-items: baseline;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--hairline);
@@ -1507,40 +1556,57 @@
     }
 
     .hotspot-title {
-      font-size: 22px;
+      font-size: 21.5px;
       font-weight: 800;
       color: var(--ink-white);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       line-height: 1.25;
     }
 
     .hotspot-sub {
-      font-size: 19px;
+      font-size: 18.5px;
       color: var(--ink-body);
-      line-height: 1.36;
+      line-height: 1.38;
     }
 
     .drift-50m-banner {
       margin-top: 4px;
-      padding: 12px 20px;
+      padding: 14px 18px;
       border-left: 3px solid var(--coral);
       background: var(--coral-soft);
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
+    }
+
+    .drift-50m-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
     }
 
     .drift-50m-num {
       font-family: var(--font-mono);
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 800;
+      line-height: 1;
       color: var(--coral);
       white-space: nowrap;
     }
 
+    .drift-50m-ratio {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 5px;
+      white-space: nowrap;
+    }
+
     .drift-50m-txt {
-      font-size: 19px;
-      line-height: 1.38;
+      font-size: 18px;
+      line-height: 1.42;
       color: var(--ink-white);
     }
 
@@ -2556,16 +2622,16 @@ eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
 
 # 邁向浮式與洋流能：動態海纜!!四大疲勞熱點!!
 
-- [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受浮台運動最大曲率與應力集中]
-- [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — Lazy-wave 緩衝拱段夾具邊緣磨損與滑移]
-- [spot: 03 | 海床觸底點 | Touchdown Point (TDP) — 反覆拍擊摩擦海床引發彎曲疲勞與護套磨耗]
-- [spot: 04 | 終端與轉換接頭 | Subsea Termination — 動靜態交界接頭對水密與機械拉伸極度敏感]
-- [drift: ~50 m | 極端颱風下若繫泊線連續斷裂，特定浮台模擬瞬時漂移可達約 50 公尺，直接扯斷動態海纜！]
+- [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受浮台運動與漂移時最大曲率與應力集中]
+- [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — Lazy-wave 緩衝拱受拉展平時之夾具磨損與滑移]
+- [spot: 03 | 海床觸底點 | Touchdown Point (TDP) — 隨漂移離床遷移、反覆拍擊摩擦海床引發彎曲疲勞]
+- [spot: 04 | 終端與轉換接頭 | Subsea Termination — 海床平鋪段終端之動靜態交界，對水密與張力極為敏感]
+- [drift: ~50 m | 水深僅約 100 m 時，極端颱風繫泊斷裂可致平台瞬時漂移達 50 m（水深 50%），觸底點大幅離床、動態海纜曲率與張力過載瀕臨扯斷！]
 
-> 懸浮於水體中的動態海纜需承受 20–30 年循環彎曲、拉張與扭轉，須採繫泊與海纜耦合設計。
+> 僅 100 m 水深卻須面對 50 m 極端漂移——動態海纜承受 20–30 年循環荷載，須採繫泊與海纜耦合設計。
 
 Notes:
-邁向深水浮式風電與黑潮洋流能時，海纜由海床靜態埋設轉為水體懸浮的 Lazy-wave 動態構型，承受 20–30 年循環彎曲與扭轉。除四大疲勞熱點外，極端颱風下若繫泊線連續斷裂導致浮台瞬時漂移達數十公尺（視水深與浮台構型可達約 50 m），將直接扯斷動態海纜。
+邁向浮式風電與黑潮洋流能時，海纜由海床靜態埋設轉為水體懸浮的 Lazy-wave 動態構型，承受 20–30 年循環彎曲、拉張與扭轉。左側 1:1 等比例示意圖顯示：在約 100 公尺水深、海纜總長約 200 餘公尺（其中約 100 公尺平鋪於海床）的情境下，即便浮台俯仰角維持在 15 度以內的穩定範圍，極端颱風若引發迎風側繫泊線斷裂，平台仍可能順波流瞬時漂移達約 50 公尺——相當於水深的一半。此時海床觸底點（TDP）被迫大幅離床遷移，Lazy-wave 緩衝拱劇烈展平，頂部防彎曲加強件與觸底區曲率與張力暴增，因此必須採「繫泊—浮台—海纜」全耦合設計。
 
 ---
 
@@ -4126,285 +4192,535 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
       }
 
       if (L === 'dynamic-hotspots') {
-        let typhoonDrift = false;
-        const simToggle = el('button', 'orbital-pan-btn', '海況模擬：正常波浪 ⇄ 颱風斷纜 (~50 m)');
+        const isThumb = stage.classList.contains('thumb-stage-mini');
+        const modes = ['auto', 'break', 'normal'];
+        let modeIdx = 0;
+        const simToggle = el('button', 'orbital-pan-btn', '海況模擬：自動循環演示（點擊切換）');
         simToggle.type = 'button';
 
         const { head, hero, foot } = buildSlideShell(slide, simToggle);
         const split = el('div', 'hotspots-split');
 
-        // Live Coupled 60fps Hydrodynamic WEC + Lazy-Wave Dynamic Cable Simulation SVG
-        const svgBox = el('div', 'lazywave-svg-stage');
-        const svg = svgNode('svg', { viewBox: '0 0 680 440' });
+        // True 1:1 Scale (2.0 px = 1 m): 100 m water depth = 200 px, 100 m flat seabed = 200 px, +50 m drift = +100 px
+        const PX_PER_M = 2.0;
+        const Y_SURF = 112;
+        const Y_BED = 312;
+        const X_TERM = 120;
+        const X_TDP_EQ = 320;
+        const X_EQ = 478;
+        const X_ANCHOR = 376;
+        const DRIFT_50M_PX = 50 * PX_PER_M; // 100 px
+        const CYCLE_DUR = 11.2;
 
-        // Gradient for water column
+        const svgBox = el('div', 'lazywave-svg-stage');
+        const hudBar = el('div', 'lazywave-hud');
+        const hudMetrics = el('div', 'lazywave-hud-metrics');
+        const mDepth = el('span');
+        mDepth.append(document.createTextNode('水深 '), el('strong', '', '100 m'));
+        const mDrift = el('span');
+        const hudDriftVal = el('strong', 'hl-jade', '+0.0 m');
+        mDrift.append(document.createTextNode('平台漂移 '), hudDriftVal);
+        hudMetrics.append(mDepth, mDrift);
+        const hudStatus = el('span', 'lazywave-hud-badge', 'Lazy-Wave 安全裕度');
+        hudBar.append(hudMetrics, hudStatus);
+        svgBox.appendChild(hudBar);
+
+        const uid = `lw${Math.random().toString(36).slice(2, 7)}`;
+        const svg = svgNode('svg', { viewBox: '0 0 760 390', 'aria-label': '100公尺水深與50公尺漂移之動態海纜耦合動畫' });
+
+        // Defs (unique IDs so Overview Grid thumbnails never collide with active stage)
         const defs = svgNode('defs');
-        const wGrad = svgNode('linearGradient', { id: 'lw-water-grad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+        const wGrad = svgNode('linearGradient', { id: `${uid}-wg`, x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
         wGrad.append(
-          svgNode('stop', { offset: '0%', 'stop-color': '#2dd4bf', 'stop-opacity': '0.16' }),
-          svgNode('stop', { offset: '100%', 'stop-color': '#061618', 'stop-opacity': '0.02' })
+          svgNode('stop', { offset: '0%', 'stop-color': '#2dd4bf', 'stop-opacity': '0.18' }),
+          svgNode('stop', { offset: '58%', 'stop-color': '#0b2a29', 'stop-opacity': '0.28' }),
+          svgNode('stop', { offset: '100%', 'stop-color': '#040d0c', 'stop-opacity': '0.55' })
         );
-        defs.appendChild(wGrad);
+        const dGrad = svgNode('linearGradient', { id: `${uid}-dg`, x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+        dGrad.append(
+          svgNode('stop', { offset: '0%', 'stop-color': '#ff7a59', 'stop-opacity': '0.07' }),
+          svgNode('stop', { offset: '100%', 'stop-color': '#ff7a59', 'stop-opacity': '0.26' })
+        );
+        const sPat = svgNode('pattern', { id: `${uid}-sp`, width: 12, height: 12, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+        sPat.appendChild(svgNode('line', { x1: 0, y1: 0, x2: 0, y2: 12, stroke: 'rgba(166,201,189,0.14)', 'stroke-width': '1.5' }));
+        defs.append(wGrad, dGrad, sPat);
         svg.appendChild(defs);
 
-        // Dynamic ocean water fill + surface wave line
-        const waterFill = svgNode('path', { fill: 'url(#lw-water-grad)' });
-        const waveLine = svgNode('path', { fill: 'none', stroke: '#2dd4bf', 'stroke-width': '2.4', 'stroke-linecap': 'round' });
+        // 1:1 Engineering Scale Grid (25 m = 50 px)
+        const gridG = svgNode('g', { opacity: '0.24' });
+        [162, 212, 262].forEach((gy) => gridG.appendChild(svgNode('line', { x1: 68, y1: gy, x2: 738, y2: gy, stroke: '#7fd1b9', 'stroke-width': '0.7', 'stroke-dasharray': '3 6' })));
+        [220, 320, 528].forEach((gx) => gridG.appendChild(svgNode('line', { x1: gx, y1: 112, x2: gx, y2: 312, stroke: '#7fd1b9', 'stroke-width': '0.7', 'stroke-dasharray': '3 6' })));
+        gridG.append(
+          svgNode('line', { x1: X_EQ, y1: 16, x2: X_EQ, y2: 312, stroke: '#e8f1ec', 'stroke-width': '0.9', 'stroke-dasharray': '4 5' }),
+          svgNode('line', { x1: X_EQ + DRIFT_50M_PX, y1: 16, x2: X_EQ + DRIFT_50M_PX, y2: 312, stroke: '#ff7a59', 'stroke-width': '1.1', 'stroke-dasharray': '4 5' })
+        );
+        svg.appendChild(gridG);
+
+        // Shaded +50 m Drift Corridor
+        const driftCorridor = svgNode('rect', { x: X_EQ, y: Y_SURF, width: 0, height: Y_BED - Y_SURF, fill: `url(#${uid}-dg)` });
+        svg.appendChild(driftCorridor);
+
+        // Dynamic Water Column & Wave Surface
+        const waterFill = svgNode('path', { fill: `url(#${uid}-wg)` });
+        const waveLine = svgNode('path', { fill: 'none', stroke: '#7fd1b9', 'stroke-width': '2.4', 'stroke-linecap': 'round' });
         svg.append(waterFill, waveLine);
 
-        // Subtle underwater current streaks inside water column
-        const subParticles = Array.from({ length: 14 }, (_, i) => {
-          const x = 35 + ((i * 49) % 610);
-          const y = 128 + ((i * 53) % 230);
-          const len = 16 + (i % 3) * 10;
-          const line = svgNode('line', {
-            x1: x, y1: y, x2: x + len, y2: y,
-            stroke: 'rgba(52, 211, 153, 0.25)', 'stroke-width': '1.4', 'stroke-linecap': 'round'
-          });
+        // Wave/Current Direction Indicator
+        const windLbl = svgNode('text', { x: 76, y: 34, fill: '#a6c9bd', 'font-size': '13.5', 'font-weight': '600', 'font-family': 'IBM Plex Mono, monospace' });
+        windLbl.textContent = '波流方向 ━━▶';
+        svg.appendChild(windLbl);
+
+        // Subsurface Current Streaks
+        const subParticles = Array.from({ length: 15 }, (_, i) => {
+          const x = 75 + ((i * 44) % 645);
+          const y = 132 + ((i * 41) % 162);
+          const len = 14 + (i % 3) * 8;
+          const line = svgNode('line', { x1: x, y1: y, x2: x + len, y2: y, stroke: 'rgba(127,209,185,0.22)', 'stroke-width': '1.4', 'stroke-linecap': 'round' });
           svg.appendChild(line);
-          return { el: line, x, y, len, speed: 0.45 + (i % 4) * 0.22 };
+          return { el: line, x, y, len, speed: 0.42 + (i % 4) * 0.2 };
         });
 
-        // Seabed stratum
-        svg.appendChild(svgNode('rect', { x: 20, y: 382, width: 640, height: 42, fill: 'rgba(148,171,168,0.08)' }));
-        svg.appendChild(svgNode('line', { x1: 20, y1: 382, x2: 660, y2: 382, stroke: 'rgba(244,247,246,0.45)', 'stroke-width': '2' }));
-
-        // Dynamic mooring line (normal catenary or snapped in typhoon mode)
-        const mooringPath = svgNode('path', {
-          fill: 'none', stroke: 'rgba(244,247,246,0.38)', 'stroke-dasharray': '6 6', 'stroke-width': '1.8'
+        // Vertical 100 m Depth Scale Ruler (Left Edge)
+        const rulerG = svgNode('g', { 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13', fill: '#a6c9bd' });
+        rulerG.append(
+          svgNode('line', { x1: 58, y1: Y_SURF, x2: 58, y2: Y_BED, stroke: '#7fd1b9', 'stroke-width': '1.6' }),
+          svgNode('line', { x1: 52, y1: Y_SURF, x2: 64, y2: Y_SURF, stroke: '#7fd1b9', 'stroke-width': '1.6' }),
+          svgNode('line', { x1: 54, y1: 212, x2: 62, y2: 212, stroke: '#7fd1b9', 'stroke-width': '1.2' }),
+          svgNode('line', { x1: 52, y1: Y_BED, x2: 64, y2: Y_BED, stroke: '#7fd1b9', 'stroke-width': '1.6' })
+        );
+        [['0m', 116], ['50m', 216], ['100m', 316]].forEach(([txt, yy]) => {
+          const t = svgNode('text', { x: 48, y: yy, 'text-anchor': 'end' });
+          t.textContent = txt;
+          rulerG.appendChild(t);
         });
-        svg.appendChild(mooringPath);
+        rulerG.appendChild(svgNode('rect', { x: 5, y: 150, width: 46, height: 46, rx: 3, fill: '#0b2421', stroke: '#7fd1b9', 'stroke-opacity': '0.6' }));
+        const rT1 = svgNode('text', { x: 28, y: 170, 'text-anchor': 'middle', fill: '#7fd1b9', 'font-weight': '700', 'font-size': '13' });
+        rT1.textContent = '水深';
+        const rT2 = svgNode('text', { x: 28, y: 188, 'text-anchor': 'middle', fill: '#e8f1ec', 'font-weight': '800', 'font-size': '13' });
+        rT2.textContent = '100m';
+        rulerG.append(rT1, rT2);
+        svg.appendChild(rulerG);
 
-        // ~50m drift vector indicator
-        const driftGroup = svgNode('g', { opacity: '0.85' });
-        const driftLine = svgNode('line', { x1: 204, y1: 54, x2: 306, y2: 54, stroke: '#f97316', 'stroke-width': '2.2', 'stroke-dasharray': '5 5' });
-        const driftArrow = svgNode('polygon', { points: '313,54 299,47 299,61', fill: '#f97316' });
-        const driftTxt = svgNode('text', { x: 206, y: 39, fill: '#f97316', 'font-size': '19', 'font-weight': '700' });
-        driftTxt.textContent = '斷纜瞬時漂移 ~50 m';
-        driftGroup.append(driftLine, driftArrow, driftTxt);
-        svg.appendChild(driftGroup);
+        // Seabed Stratum (-100 m)
+        svg.append(
+          svgNode('rect', { x: 64, y: Y_BED, width: 676, height: 64, fill: `url(#${uid}-sp)` }),
+          svgNode('line', { x1: 64, y1: Y_BED, x2: 740, y2: Y_BED, stroke: 'rgba(232,241,236,0.55)', 'stroke-width': '2' })
+        );
+        const bedNote = svgNode('text', { x: 734, y: 368, 'text-anchor': 'end', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13', fill: '#a6c9bd' });
+        bedNote.textContent = '海床 Seabed (-100 m) · 1:1 等比例尺';
+        svg.appendChild(bedNote);
 
-        // Coupled Lazy-Wave dynamic cable + glow + bend stiffener
-        const cableGlow = svgNode('path', { fill: 'none', stroke: 'rgba(45,212,191,0.28)', 'stroke-width': '10', 'stroke-linecap': 'round' });
-        const cablePath = svgNode('path', { fill: 'none', stroke: '#f4f7f6', 'stroke-width': '4.4', 'stroke-linecap': 'round' });
-        svg.append(cableGlow, cablePath);
+        // Live Seabed Flat-Laydown Dimension Bracket (100 m at rest -> peels dynamically during drift)
+        const bedDimL = svgNode('line', { x1: X_TERM, y1: 327, x2: X_TERM, y2: 342, stroke: '#7fd1b9', 'stroke-width': '1.4' });
+        const bedDimR = svgNode('line', { x1: X_TDP_EQ, y1: 327, x2: X_TDP_EQ, y2: 342, stroke: '#7fd1b9', 'stroke-width': '1.4' });
+        const bedDimLine = svgNode('line', { x1: X_TERM, y1: 335, x2: X_TDP_EQ, y2: 335, stroke: '#7fd1b9', 'stroke-width': '1.6' });
+        const bedDimLbl = svgNode('text', { x: (X_TERM + X_TDP_EQ) * 0.5, y: 358, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13', 'font-weight': '700', fill: '#7fd1b9' });
+        bedDimLbl.textContent = '海床平鋪段 100 m';
+        svg.append(bedDimL, bedDimR, bedDimLine, bedDimLbl);
 
-        // 4 Jade Buoyancy Modules attached dynamically along the arch
+        // Ghost Reference Platform Outline at 0 m
+        const ghostPlatform = svgNode('g', { opacity: '0', transform: `translate(${X_EQ}, ${Y_SURF})` });
+        ghostPlatform.append(
+          svgNode('path', { d: 'M -38,-14 L 38,-14 L 34,14 L -34,14 Z', fill: 'none', stroke: 'rgba(232,241,236,0.42)', 'stroke-width': '1.5', 'stroke-dasharray': '4 4' }),
+          svgNode('line', { x1: -22, y1: -22, x2: 22, y2: -22, stroke: 'rgba(232,241,236,0.32)', 'stroke-width': '1.5', 'stroke-dasharray': '4 4' })
+        );
+        const ghostLbl = svgNode('text', { x: 0, y: 30, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '12.5', fill: 'rgba(232,241,236,0.65)' });
+        ghostLbl.textContent = '原位 0 m';
+        ghostPlatform.appendChild(ghostLbl);
+        svg.appendChild(ghostPlatform);
+
+        // Top Live 50 m Drift Dimension Bar
+        const dimAnchorL = svgNode('line', { x1: X_EQ, y1: 14, x2: X_EQ, y2: 32, stroke: '#a6c9bd', 'stroke-width': '1.4' });
+        const dimAnchorR = svgNode('line', { x1: X_EQ, y1: 14, x2: X_EQ, y2: 32, stroke: '#ff7a59', 'stroke-width': '1.6' });
+        const dimSpan = svgNode('line', { x1: X_EQ, y1: 23, x2: X_EQ, y2: 23, stroke: '#ff7a59', 'stroke-width': '2.4' });
+        const dimArrow = svgNode('polygon', { points: `${X_EQ},23 ${X_EQ - 9},18 ${X_EQ - 9},28`, fill: '#ff7a59', opacity: '0' });
+        const dimPill = svgNode('rect', { x: 184, y: 7, width: 282, height: 32, rx: 3, fill: '#0b2421', stroke: '#7fd1b9', 'stroke-width': '1.3' });
+        const dimLabel = svgNode('text', { x: 325, y: 28, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13.5', 'font-weight': '700', fill: '#7fd1b9' });
+        dimLabel.textContent = '正常繫泊｜偏移 < 4 m（水深 100 m）';
+        svg.append(dimAnchorL, dimAnchorR, dimSpan, dimArrow, dimPill, dimLabel);
+
+        // Windward Upstream Mooring Line (Anchor at x=376)
+        const mooringAnchorSeg = svgNode('path', { fill: 'none', stroke: 'rgba(232,241,236,0.45)', 'stroke-width': '1.9', 'stroke-dasharray': '5 5' });
+        const mooringUpperSeg = svgNode('path', { fill: 'none', stroke: 'rgba(255,122,89,0.85)', 'stroke-width': '1.9', 'stroke-dasharray': '4 4', opacity: '0' });
+        svg.append(mooringAnchorSeg, mooringUpperSeg, svgNode('polygon', { points: `${X_ANCHOR},304 ${X_ANCHOR - 6},316 ${X_ANCHOR + 6},316`, fill: '#a6c9bd' }));
+        const anchLbl = svgNode('text', { x: X_ANCHOR, y: 335, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '12.5', fill: '#a6c9bd' });
+        anchLbl.textContent = '迎風側錨點';
+        svg.appendChild(anchLbl);
+
+        // Mooring Snap Flash Marker
+        const snapMarker = svgNode('g', { opacity: '0' });
+        snapMarker.append(
+          svgNode('circle', { cx: 0, cy: 0, r: 14, fill: 'rgba(255,122,89,0.45)', class: 'snap-pulse-ring' }),
+          svgNode('circle', { cx: 0, cy: 0, r: 9.5, fill: '#ff7a59' })
+        );
+        const snapX = svgNode('text', { x: 0, y: 4.5, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '900', fill: '#071311' });
+        snapX.textContent = '✕';
+        snapMarker.append(snapX, svgNode('rect', { x: -58, y: -38, width: 116, height: 24, rx: 3, fill: '#071311', stroke: '#ff7a59', 'stroke-width': '1.3' }));
+        const snapTxt = svgNode('text', { x: 0, y: -21, 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700', fill: '#ff7a59' });
+        snapTxt.textContent = '繫泊線斷裂！';
+        snapMarker.appendChild(snapTxt);
+        svg.appendChild(snapMarker);
+
+        // Healthy Equilibrium Lazy-Wave Ghost + Live Dynamic Subsea Cable
+        const cableGhost = svgNode('path', { fill: 'none', stroke: 'rgba(127,209,185,0.28)', 'stroke-width': '2', 'stroke-dasharray': '5 5', opacity: '0' });
+        const cableGlow = svgNode('path', { fill: 'none', stroke: 'rgba(127,209,185,0.28)', 'stroke-width': '10', 'stroke-linecap': 'round' });
+        const cablePath = svgNode('path', { fill: 'none', stroke: '#e8f1ec', 'stroke-width': '4.4', 'stroke-linecap': 'round' });
+        svg.append(cableGhost, cableGlow, cablePath);
+
+        // 4 Jade Buoyancy Modules
         const buoyNodes = Array.from({ length: 4 }, () => {
-          const r = svgNode('rect', { x: -8, y: -6, width: 16, height: 12, rx: 3, fill: '#2dd4bf', stroke: '#061618', 'stroke-width': '1.2' });
+          const r = svgNode('rect', { x: -7.5, y: -5.5, width: 15, height: 11, rx: 2.5, fill: '#7fd1b9', stroke: '#071311', 'stroke-width': '1.2' });
           svg.appendChild(r);
           return r;
         });
 
-        // Subsea Termination Joint
-        svg.appendChild(svgNode('rect', { x: 595, y: 371, width: 34, height: 22, fill: '#94aba8' }));
+        // Subsea Termination Joint (04)
+        svg.appendChild(svgNode('rect', { x: X_TERM - 17, y: Y_BED - 10, width: 34, height: 20, rx: 2, fill: '#a6c9bd', stroke: '#071311', 'stroke-width': '1.4' }));
 
-        // 3-DOF Floating WEC / Offshore Platform Group
-        const wecGroup = svgNode('g');
-        // Submerged spar / damper plate + main floating buoy hull + WEC PTO column
-        wecGroup.append(
-          svgNode('rect', { x: -42, y: -16, width: 84, height: 30, rx: 4, fill: 'rgba(11,34,38,0.92)', stroke: '#f4f7f6', 'stroke-width': '2.2' }),
-          svgNode('rect', { x: -16, y: 14, width: 32, height: 16, fill: 'rgba(45,212,191,0.25)', stroke: '#2dd4bf', 'stroke-width': '1.6' }),
-          svgNode('line', { x1: 0, y1: -50, x2: 0, y2: -16, stroke: '#f4f7f6', 'stroke-width': '3.4' }),
-          svgNode('circle', { cx: 0, cy: -52, r: 4.5, fill: '#2dd4bf' })
+        // Tension & Curvature Alert Callout
+        const tensionAlert = svgNode('g', { opacity: '0' });
+        tensionAlert.appendChild(svgNode('rect', { x: 82, y: 128, width: 282, height: 50, rx: 4, fill: 'rgba(7,19,17,0.94)', stroke: '#ff7a59', 'stroke-width': '1.5' }));
+        const ta1 = svgNode('text', { x: 223, y: 149, 'text-anchor': 'middle', 'font-size': '14', 'font-weight': '800', fill: '#ff7a59' });
+        ta1.textContent = '▲ 緩衝拱劇烈拉伸・觸底點離床遷移！';
+        const ta2 = svgNode('text', { x: 223, y: 168, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '600', fill: '#e8f1ec' });
+        ta2.textContent = '50 m 漂移 (=50% 水深) → 頂端曲率與張力暴增';
+        tensionAlert.append(ta1, ta2);
+        svg.appendChild(tensionAlert);
+
+        // Generalized Concept-Neutral Engineering Floating Platform + Hang-off Bend Stiffener
+        const platformGroup = svgNode('g');
+        platformGroup.append(
+          svgNode('rect', { x: -28, y: -23, width: 56, height: 8, rx: 1.5, fill: 'rgba(127,209,185,0.14)', stroke: 'rgba(232,241,236,0.55)', 'stroke-width': '1.4' }),
+          svgNode('path', { d: 'M -40,-15 L 40,-15 L 35,13 L -35,13 Z', fill: '#0b2421', stroke: '#e8f1ec', 'stroke-width': '2', 'stroke-linejoin': 'round' }),
+          svgNode('line', { x1: -37, y1: 2, x2: 37, y2: 2, stroke: 'rgba(127,209,185,0.45)', 'stroke-width': '1.2', 'stroke-dasharray': '4 3' }),
+          svgNode('circle', { cx: -36, cy: 8, r: 2.8, fill: '#a6c9bd', stroke: '#071311', 'stroke-width': '1' }),
+          svgNode('polygon', { points: '-13,13 -3,13 -6,23 -10,23', fill: '#ff7a59', stroke: '#071311', 'stroke-width': '1' })
         );
-        const wecLbl = svgNode('text', { x: 0, y: 5, fill: '#f4f7f6', 'font-size': '14', 'font-weight': '800', 'text-anchor': 'middle' });
-        wecLbl.textContent = 'WEC / 浮台';
-        wecGroup.appendChild(wecLbl);
-        svg.appendChild(wecGroup);
+        const platLbl = svgNode('text', { x: 0, y: -2, 'text-anchor': 'middle', 'font-family': 'Inter Tight, sans-serif', 'font-size': '14', 'font-weight': '800', 'letter-spacing': '0.03em', fill: '#e8f1ec' });
+        platLbl.textContent = 'Platform';
+        platformGroup.appendChild(platLbl);
+        svg.appendChild(platformGroup);
 
-        // 4 Tracking Coral Hotspot Rings (01 Hang-off, 02 Buoyancy, 03 Touchdown, 04 Termination)
+        // 4 Tracking Coral Fatigue Hotspot Badges
         const hotspotDefs = [
-          { n: '01', l: 'Hang-off', dx: 22, dy: 6, anchor: 'start' },
-          { n: '02', l: 'Buoyancy', dx: 0, dy: -26, anchor: 'middle' },
-          { n: '03', l: 'Touchdown', dx: 0, dy: 34, anchor: 'middle' },
-          { n: '04', l: 'Termination', dx: 14, dy: -26, anchor: 'end' }
+          { n: '01', l: 'Hang-off', dx: 18, dy: 5, anchor: 'start' },
+          { n: '02', l: 'Buoyancy', dx: 0, dy: -22, anchor: 'middle' },
+          { n: '03', l: 'Touchdown', dx: 16, dy: -16, anchor: 'start' },
+          { n: '04', l: 'Termination', dx: 0, dy: -22, anchor: 'middle' }
         ];
         const hotspotEls = hotspotDefs.map((h) => {
           const g = svgNode('g');
-          const pulse = svgNode('circle', { cx: 0, cy: 0, r: 17, fill: 'rgba(249,115,22,0.45)', class: 'coral-pulse-ring' });
-          const core = svgNode('circle', { cx: 0, cy: 0, r: 12.5, fill: '#f97316' });
-          const nt = svgNode('text', { x: 0, y: 5, fill: '#061618', 'font-size': '14', 'font-weight': '800', 'text-anchor': 'middle' });
+          const pulse = svgNode('circle', { cx: 0, cy: 0, r: 15, fill: 'rgba(255,122,89,0.45)', class: 'coral-pulse-ring' });
+          const core = svgNode('circle', { cx: 0, cy: 0, r: 11, fill: '#ff7a59' });
+          const nt = svgNode('text', { x: 0, y: 4.5, fill: '#071311', 'font-size': '12.5', 'font-weight': '800', 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace' });
           nt.textContent = h.n;
-          const lt = svgNode('text', { x: h.dx, y: h.dy, fill: '#f4f7f6', 'font-size': '18', 'font-weight': '700', 'text-anchor': h.anchor });
+          const lt = svgNode('text', { x: h.dx, y: h.dy, fill: '#e8f1ec', 'font-size': '14.5', 'font-weight': '700', 'text-anchor': h.anchor });
           lt.textContent = h.l;
           g.append(pulse, core, nt, lt);
           svg.appendChild(g);
-          return g;
+          return { g, pulse };
         });
 
+        // Bottom Cycle Progress Bar
+        svg.appendChild(svgNode('rect', { x: 64, y: 381, width: 676, height: 4, fill: 'rgba(232,241,236,0.12)' }));
+        const timelineFill = svgNode('rect', { x: 64, y: 381, width: 0, height: 4, fill: '#7fd1b9' });
+        svg.appendChild(timelineFill);
         svgBox.appendChild(svg);
 
-        // Coupled Hydrodynamic Time-Domain Loop
-        let simT = 0;
-        let driftLerp = 0;
-        let simRaf = null;
+        // Physics & Kinematics Helpers
+        function cubicPoint(p0, c1, c2, p3, u) {
+          const m = 1 - u;
+          return [
+            m * m * m * p0[0] + 3 * m * m * u * c1[0] + 3 * m * u * u * c2[0] + u * u * u * p3[0],
+            m * m * m * p0[1] + 3 * m * m * u * c1[1] + 3 * m * u * u * c2[1] + u * u * u * p3[1]
+          ];
+        }
+
+        function buildLazyCable(hangX, hangY, sagX, sagY, archX, archY, tdpX, driftF) {
+          const c1 = [hangX - 6 - driftF * 18, hangY + 78 - driftF * 20];
+          const c2 = [sagX + 20 + driftF * 14, sagY + 2];
+          const c3 = [sagX - 18 - driftF * 12, sagY - 2];
+          const c4 = [archX + 18 + driftF * 12, archY + 2];
+          const c5 = [archX - 24 - driftF * 16, archY - 2];
+          const c6 = [tdpX + 34 + driftF * 28, Y_BED];
+          const d =
+            `M ${hangX.toFixed(1)},${hangY.toFixed(1)} ` +
+            `C ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${sagX.toFixed(1)},${sagY.toFixed(1)} ` +
+            `C ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c4[0].toFixed(1)},${c4[1].toFixed(1)} ${archX.toFixed(1)},${archY.toFixed(1)} ` +
+            `C ${c5[0].toFixed(1)},${c5[1].toFixed(1)} ${c6[0].toFixed(1)},${c6[1].toFixed(1)} ${tdpX.toFixed(1)},${Y_BED} ` +
+            `L ${X_TERM},${Y_BED}`;
+          return { d, c3, c4, c5, c6 };
+        }
+
+        const refCable = buildLazyCable(X_EQ - 8, Y_SURF + 22, 428, 276, 376, 224, X_TDP_EQ, 0);
+        cableGhost.setAttribute('d', refCable.d);
+
+        function waveElev(x, t, storm) {
+          const a1 = 4.5 + 7.2 * storm;
+          const a2 = 1.8 + 3.0 * storm;
+          return Y_SURF + a1 * Math.sin(x * 0.023 - t * 2.15) + a2 * Math.sin(x * 0.043 - t * 3.1 + 0.7);
+        }
+
+        function waveSlope(x, t, storm) {
+          const a1 = 4.5 + 7.2 * storm;
+          const a2 = 1.8 + 3.0 * storm;
+          return a1 * 0.023 * Math.cos(x * 0.023 - t * 2.15) + a2 * 0.043 * Math.cos(x * 0.043 - t * 3.1 + 0.7);
+        }
+
+        const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+        const easeInOutQuad = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+
+        let cycleT = 0;
+        let waveT = 0;
+        let driftFrac = isThumb ? 0.85 : 0;
+        let snapIntensity = 0;
         let lastSimTs = 0;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         simToggle.addEventListener('click', () => {
-          typhoonDrift = !typhoonDrift;
-          simToggle.style.borderColor = typhoonDrift ? 'var(--coral)' : 'var(--jade)';
-          simToggle.style.color = typhoonDrift ? 'var(--coral)' : 'var(--jade)';
-          simToggle.textContent = typhoonDrift
-            ? '海況模擬：颱風斷纜漂移中（點擊復位）'
-            : '海況模擬：正常波浪 ⇄ 颱風斷纜 (~50 m)';
-          if (reducedMotion || globe.isPaused) updateWecSimulation(0);
+          modeIdx = (modeIdx + 1) % modes.length;
+          const m = modes[modeIdx];
+          if (m === 'auto') {
+            cycleT = 0;
+            simToggle.style.borderColor = 'var(--jade)';
+            simToggle.style.color = 'var(--jade)';
+            simToggle.textContent = '海況模擬：自動循環演示（點擊切換）';
+          } else if (m === 'break') {
+            simToggle.style.borderColor = 'var(--coral)';
+            simToggle.style.color = 'var(--coral)';
+            simToggle.textContent = '海況模擬：鎖定斷纜 +50 m（點擊切換）';
+          } else {
+            simToggle.style.borderColor = 'var(--jade)';
+            simToggle.style.color = 'var(--jade)';
+            simToggle.textContent = '海況模擬：鎖定正常海況（點擊切換）';
+          }
+          if (reducedMotion || globe.isPaused) updatePlatformSim(0);
         });
 
-        function waveElev(x, t, stormBoost) {
-          const a1 = 10.5 * stormBoost;
-          const a2 = 4.2 * stormBoost;
-          return 84 + a1 * Math.sin(x * 0.021 - t * 1.95) + a2 * Math.sin(x * 0.038 - t * 2.75 + 0.8);
-        }
+        function updatePlatformSim(dt, forcePeak = false) {
+          const mode = forcePeak ? 'break' : modes[modeIdx];
+          let targetStorm = 0;
+          let broken = false;
 
-        function waveSlope(x, t, stormBoost) {
-          const a1 = 10.5 * stormBoost;
-          const a2 = 4.2 * stormBoost;
-          return a1 * 0.021 * Math.cos(x * 0.021 - t * 1.95) + a2 * 0.038 * Math.cos(x * 0.038 - t * 2.75 + 0.8);
-        }
-
-        function cubicPoint(p0, c1, c2, p3, u) {
-          const m = 1 - u;
-          const x = m * m * m * p0[0] + 3 * m * m * u * c1[0] + 3 * m * u * u * c2[0] + u * u * u * p3[0];
-          const y = m * m * m * p0[1] + 3 * m * m * u * c1[1] + 3 * m * u * u * c2[1] + u * u * u * p3[1];
-          return [x, y];
-        }
-
-        function updateWecSimulation(dt) {
-          const targetDrift = typhoonDrift ? 1 : 0;
-          driftLerp += (targetDrift - driftLerp) * Math.min(1, (dt || 0.016) * 2.8);
-          const stormBoost = 1 + driftLerp * 0.65;
-          simT += dt * (1 + driftLerp * 0.35);
-
-          // 1. Update traveling ocean wave surface & translucent fill
-          let waveD = '';
-          for (let x = 20; x <= 660; x += 12) {
-            const y = waveElev(x, simT, stormBoost);
-            waveD += (x === 20 ? `M ${x},${y.toFixed(1)}` : ` L ${x},${y.toFixed(1)}`);
+          if (forcePeak) {
+            targetStorm = 1.0;
+            driftFrac = 1.0;
+            broken = true;
+            snapIntensity = 0;
+            timelineFill.setAttribute('width', '676');
+          } else if (mode === 'auto') {
+            cycleT = (cycleT + dt) % CYCLE_DUR;
+            timelineFill.setAttribute('width', ((cycleT / CYCLE_DUR) * 676).toFixed(1));
+            if (cycleT < 2.8) {
+              targetStorm = 0.08; driftFrac = 0; broken = false; snapIntensity = 0;
+            } else if (cycleT < 3.8) {
+              const p = (cycleT - 2.8) / 1.0;
+              targetStorm = 0.08 + 0.92 * p; driftFrac = 0.04 * p; broken = false; snapIntensity = 0;
+            } else if (cycleT < 6.8) {
+              targetStorm = 1.0; broken = true;
+              snapIntensity = Math.max(0, 1 - (cycleT - 3.8) / 1.4);
+              const p = Math.min(1, Math.max(0, (cycleT - 3.85) / 2.55));
+              driftFrac = 0.04 + 0.96 * easeOutCubic(p);
+            } else if (cycleT < 9.6) {
+              targetStorm = 1.0; broken = true; snapIntensity = 0; driftFrac = 1.0;
+            } else {
+              const p = (cycleT - 9.6) / 1.6;
+              targetStorm = 1.0 - 0.92 * easeInOutQuad(p);
+              driftFrac = 1.0 - easeInOutQuad(p);
+              broken = p < 0.35; snapIntensity = 0;
+            }
+          } else if (mode === 'normal') {
+            targetStorm = 0.1;
+            driftFrac += (0 - driftFrac) * Math.min(1, (dt || 0.016) * 3.5);
+            broken = false; snapIntensity = 0;
+            timelineFill.setAttribute('width', '0');
+          } else {
+            targetStorm = 1.0;
+            driftFrac += (1 - driftFrac) * Math.min(1, (dt || 0.016) * 2.6);
+            broken = true; snapIntensity = driftFrac < 0.45 ? 1 : 0;
+            timelineFill.setAttribute('width', '676');
           }
-          waveLine.setAttribute('d', waveD);
-          waterFill.setAttribute('d', `${waveD} L 660,382 L 20,382 Z`);
 
-          // 2. Drift subtle underwater current streaks
+          waveT += dt * (1 + targetStorm * 0.48);
+
+          // 1. Ocean Surface
+          let wd = '';
+          for (let x = 64; x <= 740; x += 12) {
+            const y = waveElev(x, waveT, targetStorm);
+            wd += (x === 64 ? `M ${x},${y.toFixed(1)}` : ` L ${x},${y.toFixed(1)}`);
+          }
+          waveLine.setAttribute('d', wd);
+          waveLine.setAttribute('stroke', driftFrac > 0.35 ? '#ff9d7a' : '#7fd1b9');
+          waterFill.setAttribute('d', `${wd} L 740,${Y_BED} L 64,${Y_BED} Z`);
+          windLbl.textContent = targetStorm > 0.45 ? '極端颱風波流 ━━▶' : '波流方向 ━━▶';
+          windLbl.setAttribute('fill', targetStorm > 0.45 ? '#ff7a59' : '#a6c9bd');
+
+          // 2. Subsurface Current Particles
           for (const sp of subParticles) {
-            sp.x += sp.speed * (1 + driftLerp * 0.9) * (dt * 60);
-            if (sp.x > 645) sp.x = 25;
+            sp.x += sp.speed * (1 + targetStorm * 1.9) * (dt * 60);
+            if (sp.x > 728) sp.x = 70;
             sp.el.setAttribute('x1', sp.x.toFixed(1));
-            sp.el.setAttribute('x2', (sp.x + sp.len).toFixed(1));
+            sp.el.setAttribute('x2', (sp.x + sp.len * (1 + targetStorm * 0.5)).toFixed(1));
+            sp.el.setAttribute('stroke', driftFrac > 0.4 ? 'rgba(255,122,89,0.28)' : 'rgba(127,209,185,0.22)');
           }
 
-          // 3. Coupled 3-DOF WEC / Floating Platform Motion (Heave + Surge + Pitch)
-          const basePx = 148 + driftLerp * 92;
-          const surge = 11 * stormBoost * Math.cos(basePx * 0.021 - simT * 1.95);
-          const px = basePx + surge;
-          const py = waveElev(px, simT, stormBoost);
-          const pitchRad = Math.atan(waveSlope(px, simT, stormBoost)) * 0.95;
-          const pitchDeg = (pitchRad * 180) / Math.PI;
-          wecGroup.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${pitchDeg.toFixed(2)})`);
+          // 3. Platform 3-DOF Motion + +50 m Rightward Drift (Pitch strictly capped < 15 deg -> max +/-12 deg!)
+          const MAX_PITCH_DEG = 12;
+          const waveSurge = (3.4 + 3.0 * targetStorm) * Math.cos(X_EQ * 0.023 - waveT * 2.15);
+          const px = X_EQ + driftFrac * DRIFT_50M_PX + waveSurge;
+          const py = waveElev(px, waveT, targetStorm);
+          const meanHeelDeg = 2.6 * targetStorm;
+          const rawPitchDeg = ((Math.atan(waveSlope(px, waveT, targetStorm)) * 180) / Math.PI) * (0.24 + 0.14 * targetStorm) + meanHeelDeg;
+          const pitchDeg = Math.max(-MAX_PITCH_DEG, Math.min(MAX_PITCH_DEG, rawPitchDeg));
+          const pitchRad = (pitchDeg * Math.PI) / 180;
+          platformGroup.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${pitchDeg.toFixed(2)})`);
 
-          // Shift drift callout gently right during typhoon drift so WEC mast stays clear
-          driftGroup.setAttribute('transform', `translate(${(driftLerp * 92).toFixed(1)}, 0)`);
+          const liveOffsetPx = Math.max(0, px - X_EQ);
+          const liveDriftM = liveOffsetPx / PX_PER_M;
+          driftCorridor.setAttribute('width', liveOffsetPx.toFixed(1));
+          ghostPlatform.setAttribute('opacity', Math.min(0.85, driftFrac * 1.4).toFixed(2));
 
-          // 4. Mooring Line (catenary from seabed anchor to left fairlead, or snapped in typhoon mode)
+          const rightX = Math.max(X_EQ, px);
+          dimAnchorR.setAttribute('x1', rightX.toFixed(1));
+          dimAnchorR.setAttribute('x2', rightX.toFixed(1));
+          dimSpan.setAttribute('x2', rightX.toFixed(1));
+          dimArrow.setAttribute('points', `${rightX.toFixed(1)},23 ${(rightX - 9).toFixed(1)},18 ${(rightX - 9).toFixed(1)},28`);
+          dimArrow.setAttribute('opacity', liveOffsetPx > 14 ? '1' : '0');
+
+          const isCrit = driftFrac > 0.55;
+          dimPill.setAttribute('stroke', broken || isCrit ? '#ff7a59' : '#7fd1b9');
+          dimLabel.setAttribute('fill', broken || isCrit ? '#ff7a59' : '#7fd1b9');
+          if (driftFrac > 0.85) {
+            dimLabel.textContent = `瞬時漂移 +${liveDriftM.toFixed(0)} m（達 100 m 水深 50%！）`;
+          } else if (broken) {
+            dimLabel.textContent = `繫泊斷裂漂移中：+${liveDriftM.toFixed(1)} m / 100 m`;
+          } else if (targetStorm > 0.45) {
+            dimLabel.textContent = '極端颱風湧浪衝擊｜迎風側繫泊過載';
+          } else {
+            dimLabel.textContent = `正常繫泊｜偏移 ${liveDriftM.toFixed(1)} m（水深 100 m）`;
+          }
+
+          hudDriftVal.textContent = `+${liveDriftM.toFixed(1)} m`;
+          hudDriftVal.className = isCrit || broken ? 'hl-coral' : 'hl-jade';
+          if (driftFrac > 0.8) {
+            hudStatus.textContent = '▲ 曲率過載 · 高張力風險';
+            hudStatus.className = 'lazywave-hud-badge is-alert';
+          } else if (broken) {
+            hudStatus.textContent = '✕ 繫泊斷裂 · 失控漂移';
+            hudStatus.className = 'lazywave-hud-badge is-alert';
+          } else {
+            hudStatus.textContent = 'Lazy-Wave 安全裕度';
+            hudStatus.className = 'lazywave-hud-badge';
+          }
+          timelineFill.setAttribute('fill', broken ? '#ff7a59' : '#7fd1b9');
+
+          // 4. Windward Mooring Line (Anchor at x=376 -> Platform fairlead lug (-36, 8))
           const cosP = Math.cos(pitchRad);
           const sinP = Math.sin(pitchRad);
-          const fairX = px + (-34 * cosP - 14 * sinP);
-          const fairY = py + (-34 * sinP + 14 * cosP);
-          if (driftLerp > 0.35) {
-            // Snapped mooring line recoil
-            mooringPath.setAttribute('d', `M 32,382 Q 68,366 104,352`);
-            mooringPath.setAttribute('stroke', 'rgba(249,115,22,0.75)');
+          const fairX = px + (-36 * cosP - 8 * sinP);
+          const fairY = py + (-36 * sinP + 8 * cosP);
+          if (!broken) {
+            const midX = (X_ANCHOR + fairX) * 0.5 - 6;
+            const midY = (Y_BED + fairY) * 0.5 + 26 * (1 - targetStorm * 0.55);
+            mooringAnchorSeg.setAttribute('d', `M ${X_ANCHOR},${Y_BED} Q ${midX.toFixed(1)},${midY.toFixed(1)} ${fairX.toFixed(1)},${fairY.toFixed(1)}`);
+            mooringAnchorSeg.setAttribute('stroke', targetStorm > 0.5 ? 'rgba(255,122,89,0.85)' : 'rgba(232,241,236,0.45)');
+            mooringUpperSeg.setAttribute('opacity', '0');
+            snapMarker.setAttribute('opacity', '0');
           } else {
-            const mx = (32 + fairX) * 0.5 - 12;
-            const my = (382 + fairY) * 0.5 + 34;
-            mooringPath.setAttribute('d', `M 32,382 Q ${mx.toFixed(1)},${my.toFixed(1)} ${fairX.toFixed(1)},${fairY.toFixed(1)}`);
-            mooringPath.setAttribute('stroke', 'rgba(244,247,246,0.38)');
+            const drop = Math.min(1, driftFrac * 1.4);
+            mooringAnchorSeg.setAttribute('d', `M ${X_ANCHOR},${Y_BED} Q ${(X_ANCHOR + 20 + drop * 10).toFixed(1)},${(268 + drop * 40).toFixed(1)} ${(X_ANCHOR + 40 + drop * 16).toFixed(1)},${(238 + drop * 70).toFixed(1)}`);
+            mooringAnchorSeg.setAttribute('stroke', 'rgba(255,122,89,0.52)');
+            mooringUpperSeg.setAttribute('opacity', '0.85');
+            mooringUpperSeg.setAttribute('d', `M ${fairX.toFixed(1)},${fairY.toFixed(1)} Q ${(fairX - 16).toFixed(1)},${(fairY + 24).toFixed(1)} ${(fairX - 8).toFixed(1)},${(fairY + 48).toFixed(1)}`);
+            snapMarker.setAttribute('transform', `translate(${(X_EQ - 54).toFixed(1)}, ${(Y_SURF + 78).toFixed(1)})`);
+            snapMarker.setAttribute('opacity', snapIntensity.toFixed(2));
           }
 
-          // 5. Coupled Lazy-Wave Dynamic Subsea Cable Kinematics
-          // P0: Hang-off beneath pitching hull
-          const hangX = px + (14 * cosP - 28 * sinP);
-          const hangY = py + (14 * sinP + 28 * cosP);
+          // 5. Coupled Lazy-Wave + 100 m Flat Seabed Section (Curved, arc-length conserved, never straight!)
+          const hangX = px + (-8 * cosP - 22 * sinP);
+          const hangY = py + (-8 * sinP + 22 * cosP);
 
-          // Phase-lagged sag bend & buoyant hog arch (flattens under typhoon drift tension!)
-          const sagOscY = 12 * stormBoost * Math.sin(simT * 1.95 - 0.75);
-          const sagOscX = 9 * stormBoost * Math.cos(simT * 1.95 - 0.75);
-          const sagX = 255 + sagOscX + driftLerp * 68;
-          const sagY = 318 + sagOscY - driftLerp * 58;
+          const vib = driftFrac > 0.78 ? Math.sin(waveT * 24) * 1.6 * (driftFrac - 0.75) : 0;
+          const oscSagY = 6.5 * (1 - driftFrac * 0.72) * Math.sin(waveT * 2.15 - 0.7);
+          const oscArchY = 5.0 * (1 - driftFrac * 0.72) * Math.sin(waveT * 2.15 - 1.3);
 
-          const archOscY = 8 * stormBoost * Math.sin(simT * 1.95 - 1.35);
-          const archOscX = 7 * stormBoost * Math.cos(simT * 1.95 - 1.35);
-          const archX = 392 + archOscX + driftLerp * 46;
-          const archY = 218 + archOscY + driftLerp * 48;
+          const sagX = 428 + driftFrac * 62;
+          const sagY = 276 + oscSagY - driftFrac * 24 + vib;
+          const archX = 376 + driftFrac * 40;
+          const archY = 224 + oscArchY + driftFrac * 14 - vib;
+          const tdpX = X_TDP_EQ - 5 * Math.sin(waveT * 2.15 - 1.8) - driftFrac * 62;
+          const seabedM = Math.max(0, (tdpX - X_TERM) / PX_PER_M);
 
-          // Sliding Touchdown Point (TDP) along seabed
-          const tdpX = 512 + 12 * Math.sin(simT * 1.95 - 1.9) + driftLerp * 34;
-          const tdpY = 382;
+          bedDimR.setAttribute('x1', tdpX.toFixed(1));
+          bedDimR.setAttribute('x2', tdpX.toFixed(1));
+          bedDimLine.setAttribute('x2', tdpX.toFixed(1));
+          bedDimLbl.setAttribute('x', ((X_TERM + tdpX) * 0.5).toFixed(1));
+          bedDimLbl.textContent = driftFrac > 0.15
+            ? `海床平鋪段 ${seabedM.toFixed(0)} m（已離床 ${(100 - seabedM).toFixed(0)} m）`
+            : '海床平鋪段 100 m';
+          const bedCol = driftFrac > 0.5 ? '#ffb48a' : '#7fd1b9';
+          bedDimR.setAttribute('stroke', bedCol);
+          bedDimLine.setAttribute('stroke', bedCol);
+          bedDimLbl.setAttribute('fill', bedCol);
 
-          // Assemble smooth two-arc Lazy-Wave + seabed static run
-          const c1 = [hangX + 10, hangY + 115 - driftLerp * 30];
-          const c2 = [sagX - 58, sagY];
-          const c3 = [sagX + 58, sagY];
-          const c4 = [archX - 52, archY];
-          const c5 = [archX + 56, archY];
-          const c6 = [tdpX - 52, tdpY];
+          const cab = buildLazyCable(hangX, hangY, sagX, sagY, archX, archY, tdpX, driftFrac);
+          cablePath.setAttribute('d', cab.d);
+          cableGlow.setAttribute('d', cab.d);
+          cableGhost.setAttribute('opacity', Math.max(0, (driftFrac - 0.15) * 1.1).toFixed(2));
 
-          const cableD =
-            `M ${hangX.toFixed(1)},${hangY.toFixed(1)} ` +
-            `C ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${sagX.toFixed(1)},${sagY.toFixed(1)} ` +
-            `C ${c3[0].toFixed(1)},${c3[1].toFixed(1)} ${c4[0].toFixed(1)},${c4[1].toFixed(1)} ${archX.toFixed(1)},${archY.toFixed(1)} ` +
-            `C ${c5[0].toFixed(1)},${c5[1].toFixed(1)} ${c6[0].toFixed(1)},${c6[1].toFixed(1)} ${tdpX.toFixed(1)},${tdpY} ` +
-            `L 618,${tdpY}`;
+          if (driftFrac > 0.65) {
+            cablePath.setAttribute('stroke', '#ff7a59');
+            cableGlow.setAttribute('stroke', 'rgba(255,122,89,0.46)');
+          } else if (driftFrac > 0.28) {
+            cablePath.setAttribute('stroke', '#ffb48a');
+            cableGlow.setAttribute('stroke', 'rgba(255,122,89,0.28)');
+          } else {
+            cablePath.setAttribute('stroke', '#e8f1ec');
+            cableGlow.setAttribute('stroke', 'rgba(127,209,185,0.28)');
+          }
+          tensionAlert.setAttribute('opacity', Math.max(0, Math.min(1, (driftFrac - 0.60) / 0.25)).toFixed(2));
 
-          cablePath.setAttribute('d', cableD);
-          cableGlow.setAttribute('d', cableD);
-          cablePath.setAttribute('stroke', driftLerp > 0.45 ? '#ffb088' : '#f4f7f6');
-          cableGlow.setAttribute('stroke', driftLerp > 0.45 ? 'rgba(249,115,22,0.42)' : 'rgba(45,212,191,0.28)');
-
-          // Position 4 Jade Buoyancy Modules right along the live hog-bend curve
-          const archUs = [
-            { seg: 1, u: 0.72 },
-            { seg: 1, u: 0.90 },
-            { seg: 2, u: 0.08 },
-            { seg: 2, u: 0.25 }
-          ];
-          archUs.forEach((spec, i) => {
+          // 6. Buoyancy Modules along arch
+          [
+            { seg: 1, u: 0.68 }, { seg: 1, u: 0.88 },
+            { seg: 2, u: 0.10 }, { seg: 2, u: 0.28 }
+          ].forEach((spec, i) => {
             const pA = spec.seg === 1
-              ? cubicPoint([sagX, sagY], c3, c4, [archX, archY], spec.u)
-              : cubicPoint([archX, archY], c5, c6, [tdpX, tdpY], spec.u);
+              ? cubicPoint([sagX, sagY], cab.c3, cab.c4, [archX, archY], spec.u)
+              : cubicPoint([archX, archY], cab.c5, cab.c6, [tdpX, Y_BED], spec.u);
             const pB = spec.seg === 1
-              ? cubicPoint([sagX, sagY], c3, c4, [archX, archY], Math.min(1, spec.u + 0.03))
-              : cubicPoint([archX, archY], c5, c6, [tdpX, tdpY], Math.min(1, spec.u + 0.03));
+              ? cubicPoint([sagX, sagY], cab.c3, cab.c4, [archX, archY], Math.min(1, spec.u + 0.03))
+              : cubicPoint([archX, archY], cab.c5, cab.c6, [tdpX, Y_BED], Math.min(1, spec.u + 0.03));
             const ang = (Math.atan2(pB[1] - pA[1], pB[0] - pA[0]) * 180) / Math.PI;
             buoyNodes[i].setAttribute('transform', `translate(${pA[0].toFixed(1)}, ${pA[1].toFixed(1)}) rotate(${ang.toFixed(1)})`);
+            buoyNodes[i].setAttribute('fill', driftFrac > 0.65 ? '#ff9d7a' : '#7fd1b9');
           });
 
-          // Track all 4 pulsing coral fatigue hotspot badges onto their moving cable points
-          const hsCoords = [
-            [hangX + 2, hangY + 12],
+          // 7. 4 Tracking Coral Hotspot Badges
+          [
+            [hangX - 2, hangY + 10],
             [archX, archY],
-            [tdpX, tdpY],
-            [612, 382]
-          ];
-          hotspotEls.forEach((g, idx) => {
-            g.setAttribute('transform', `translate(${hsCoords[idx][0].toFixed(1)}, ${hsCoords[idx][1].toFixed(1)})`);
+            [tdpX, Y_BED],
+            [X_TERM, Y_BED]
+          ].forEach((pt, idx) => {
+            hotspotEls[idx].g.setAttribute('transform', `translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)})`);
+            hotspotEls[idx].pulse.setAttribute('fill', driftFrac > 0.6 ? 'rgba(255,75,43,0.68)' : 'rgba(255,122,89,0.42)');
           });
         }
 
         function simLoop(ts) {
-          if (!svg.isConnected) return; // Auto-cleanup when navigating away
+          if (!svg.isConnected) return;
           const dt = lastSimTs ? Math.min((ts - lastSimTs) / 1000, 0.05) : 0.016;
           lastSimTs = ts;
-          if (!globe.isPaused) {
-            updateWecSimulation(dt);
-          }
-          simRaf = requestAnimationFrame(simLoop);
+          if (!globe.isPaused) updatePlatformSim(dt);
+          requestAnimationFrame(simLoop);
         }
 
-        updateWecSimulation(0.016);
-        if (!reducedMotion) {
-          simRaf = requestAnimationFrame(simLoop);
+        if (isThumb || reducedMotion) {
+          updatePlatformSim(0.016, true);
+        } else {
+          updatePlatformSim(0.016);
+          requestAnimationFrame(simLoop);
         }
 
         const right = el('div', 'hotspots-list');
@@ -4421,7 +4737,9 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         const drift = dirs.find((d) => d.type === 'drift');
         if (drift) {
           const db = el('div', 'drift-50m-banner');
-          db.append(makeCountableEl('div', 'drift-50m-num', drift.parts[0]), el('div', 'drift-50m-txt', drift.parts[1]));
+          const mCol = el('div', 'drift-50m-metric');
+          mCol.append(makeCountableEl('div', 'drift-50m-num', drift.parts[0]), el('div', 'drift-50m-ratio', 'vs. 100 m 水深'));
+          db.append(mCol, el('div', 'drift-50m-txt', drift.parts[1]));
           right.appendChild(db);
         }
 
