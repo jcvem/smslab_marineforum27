@@ -1831,142 +1831,28 @@
       font-size: 22px;
     }
 
-    /* SLIDE 10: WEATHER WINDOW (12-Month Strip + Range Overlap) */
+    /* SLIDE 15: WEATHER WINDOW (Unified 12-Month Seasonal Hs Envelope + Jack-up Limit) */
     .weather-stack {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      justify-content: center;
+      height: 100%;
     }
 
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 10px;
+    .weather-chart-svg {
+      width: 100%;
+      height: 500px;
+      display: block;
     }
 
-    .cal-12 {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .cal-m {
-      padding: 8px 4px;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 22px;
-      font-weight: 700;
-      border: 1px solid var(--hairline);
-      color: var(--ink-muted);
-      background: rgba(244, 247, 246, 0.03);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      line-height: 1.22;
-    }
-
-    .cal-m-en {
-      font-size: 21.5px;
-      opacity: 0.78;
-    }
-
-    .cal-m.is-jade {
-      background: rgba(45, 212, 191, 0.22);
-      border-color: var(--jade);
-      color: var(--ink-white);
-    }
-
-    .wave-overlap-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      padding-top: 12px;
-    }
-
-    .wave-row {
-      display: grid;
-      grid-template-columns: 260px 1fr 390px;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .wave-lbl {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--ink-white);
-    }
-
-    .wave-axis-track {
-      position: relative;
-      height: 34px;
-      background: rgba(244, 247, 246, 0.05);
-      border-left: 1px solid var(--hairline-strong);
-      border-right: 1px solid var(--hairline-strong);
-    }
-
-    .wave-limit-zone {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 83.33%;
-      right: 0;
-      background: rgba(239, 68, 68, 0.22);
-      border-left: 2px dashed var(--coral);
-    }
-
-    .wave-span-bar {
-      position: absolute;
-      top: 5px;
-      bottom: 5px;
-      transform-origin: left center;
-      animation: sweep-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .wave-span-bar.mode-jade {
-      background: var(--jade);
-    }
-
-    .wave-span-bar.mode-white {
-      background: rgba(244, 247, 246, 0.55);
-      border: 1.5px solid var(--ink-white);
-    }
-
-    .wave-span-bar.mode-coral {
-      background: var(--coral);
-    }
-
-    .wave-val {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--ink-body);
-      white-space: nowrap;
-    }
-
-    .wave-ticks {
-      display: grid;
-      grid-template-columns: 260px 1fr 390px;
-      gap: 20px;
-      font-family: var(--font-mono);
-      font-size: 21.5px;
-      color: var(--ink-muted);
-    }
-
-    .wave-ticks-inner {
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* SLIDE 11: MOBILE SEABED (3 Technical Cross-Section SVGs) */
+    /* SLIDE 16: MOBILE SEABED (3 Engineering Cross-Section SVGs) */
     .seabed-svg-box {
       width: 100%;
-      height: 170px;
+      height: 215px;
       border-top: 1px solid var(--hairline);
       border-bottom: 1px solid var(--hairline);
-      margin: 6px 0;
+      margin: 4px 0;
+      background: rgba(11, 36, 33, 0.32);
     }
 
     .seabed-svg-box svg {
@@ -2789,17 +2675,17 @@ eyebrow: 09 · EUROPEAN FIELD VISITS & LESSONS LEARNED
 # 歐洲實地訪視紀實：==現場觀察與在地借鏡==
 
 - [photo: ./assets/eu-spain-multiuse.jpg | 複合海洋能與耐蝕實海測試平台 | SPAIN · BiMEP | span-tl]
-- [photo: ./assets/eu-norway-port.jpg | 挪威 Sandnes 港｜離岸基地與高壓岸電 | NORWAY · PORT | span-tm]
+- [photo: ./assets/eu-norway-port.jpg | 挪威 Sandnes 港｜專案動員碼頭與岸電設施 | NORWAY · PORT | span-tm]
 - [photo: ./assets/eu-jicable-cable145kv.jpg | 145 kV 動態海纜實體斷面（雙層鎧裝） | FRANCE · JICABLE '23 | span-portrait]
 - [photo: ./assets/eu-jicable-2023.jpg | 法國里昂 Jicable '23｜浮式風電陣列海纜發表 | FRANCE · JICABLE '23 | span-wide-bar]
 - [takeaway: 01 · 實海場域先行 | 西班牙 BiMEP 預核准併網水域，大幅縮短從模型走向實海驗證之時程與法規成本。]
-- [takeaway: 02 · 港口與岸電群聚 | 挪威 Sandnes 母港緊鄰深水海域，整合高壓岸電、重吊碼頭與船隊，顯著壓低停機。]
+- [takeaway: 02 · 港口與岸電群聚 | 挪威 Sandnes 等港區緊鄰深水海域，整合岸電設施、重吊碼頭與專案動員，顯著壓低停機。]
 - [takeaway: 03 · 動態硬體與國際交流 | 於 Jicable '23 直擊 145 kV 動態海纜雙層鎧裝工藝，並發表浮式陣列海纜研究、回饋規範。]
 
 > 進一步拆解歐洲業界近年的實務做法：他們如何透過商業共治與工程工具化解前述海纜痛點？
 
 Notes:
-這幾張是實際赴西班牙 BiMEP 實海測試場域、挪威 Sandnes 離岸維運港埠，以及法國里昂 Jicable '23 國際電力海纜會議（展場 145 kV 動態海纜雙層鎧裝實體斷面與浮式風電陣列海纜研究發表）的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、維運母港與高壓岸電基礎設施群聚，以及透過動態硬體實證與國際技術交流持續回饋規範。接下來，我們聚焦於歐洲業界在商業維運與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
+這幾張是實際赴西班牙 BiMEP 實海測試場域、挪威 Sandnes 港專案動員碼頭與岸電設施，以及法國里昂 Jicable '23 國際電力海纜會議（展場 145 kV 動態海纜雙層鎧裝實體斷面與浮式風電陣列海纜研究發表）的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、港埠岸電與重吊動員基礎設施群聚，以及透過動態硬體實證與國際技術交流持續回饋規範。接下來，我們聚焦於歐洲業界在商業維運與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
 
 ---
 
@@ -2930,7 +2816,7 @@ eyebrow: 16 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
 
-- [kpi: 31+ 艘 | 中國驗船中心（CR）入級船隊 [28] | 臺灣本土離岸工作船量能]
+- [kpi: 31+ 艘 | 財團法人驗船中心（CR）入級船隊 [28] | 臺灣本土離岸工作船量能]
 - [kpi: 2027 | 本土高壓海纜量產 [29] | 高雄港廠合一 2025/12 開幕]
 - [kpi: 900 m | 黑潮深海繫泊實測 [10] | 國內浮式平台自主設計並行]
 - [kpi: MV/HV | 災後現場快速診斷 | 本土耐壓與局部放電檢測能量]
@@ -3075,7 +2961,7 @@ eyebrow: APPENDIX · INSTITUTIONS & ORGANIZATIONS
 
 - [org: MODA | 數位發展部 | Ministry of Digital Affairs, Taiwan]
 - [org: OSHA | 勞動部職業安全衛生署 | Occupational Safety and Health Administration, MOL]
-- [org: CR | 財團法人中國驗船中心 | CR Classification Society]
+- [org: CR | 財團法人驗船中心 | CR Classification Society]
 - [org: 船舶中心（SOIC） | 財團法人船舶暨海洋產業研發中心 | Ship and Ocean Industries R&D Center]
 - [org: MTIC | 臺灣海洋科技產業創新專區 | Maritime Technology Innovation Center]
 - [org: 中研院 / 工研院 | 中央研究院 ／ 工業技術研究院 | Academia Sinica / ITRI]
@@ -5000,54 +4886,205 @@ Notes:
 
       if (L === 'weather-overlap') {
         const { head, hero, foot } = buildSlideShell(slide);
-        const dirs = getDirectives(slide.body);
         const stack = el('div', 'weather-stack');
+        const svg = svgNode('svg', { viewBox: '0 0 1440 500', class: 'weather-chart-svg' });
 
-        const calD = dirs.find((d) => d.type === 'calendar');
-        const calBox = el('div');
-        const calHead = el('div', 'cal-header');
-        calHead.append(
-          el('span', 'hl-jade', `■ ${calD ? calD.parts[1] : '4–10 月可作業季'}`),
-          el('span', '', `□ ${calD ? calD.parts[2] : '11–3 月東北季風受限'}`)
-        );
-        const cal12 = el('div', 'cal-12');
-        [['JAN','1月'],['FEB','2月'],['MAR','3月'],['APR','4月'],['MAY','5月'],['JUN','6月'],['JUL','7月'],['AUG','8月'],['SEP','9月'],['OCT','10月'],['NOV','11月'],['DEC','12月']]
-          .forEach(([en, zh], i) => {
-            const ok = i + 1 >= 4 && i + 1 <= 10;
-            const cell = el('div', `cal-m${ok ? ' is-jade' : ''}`);
-            cell.append(el('span', 'cal-m-en', en), el('span', '', zh));
-            cal12.appendChild(cell);
+        // Unified Jan-Dec geometry: 12 months x 90px = 1080px (x = 92..1172), Y: 0..3.0 m (y = 384..54, 110px/m)
+        const X0 = 92;
+        const MW = 90;
+        const X1 = X0 + 12 * MW; // 1172
+        const Y0 = 384;
+        const Y3 = 54;
+        const yOf = (hs) => Y0 - hs * 110;
+
+        // Defs: gradients + subtle hatch pattern for Jack-up limit band
+        const defs = svgNode('defs');
+        const envGrad = svgNode('linearGradient', { id: 'hs-season-grad', x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+        [
+          ['0%', '#ae3a21', '0.50'],
+          ['22%', '#ae3a21', '0.44'],
+          ['28%', '#0a6054', '0.38'],
+          ['78%', '#0a6054', '0.38'],
+          ['84%', '#ae3a21', '0.44'],
+          ['100%', '#ae3a21', '0.50']
+        ].forEach(([off, col, op]) => envGrad.appendChild(svgNode('stop', { offset: off, 'stop-color': col, 'stop-opacity': op })));
+
+        const strokeGrad = svgNode('linearGradient', { id: 'hs-stroke-grad', x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+        [
+          ['0%', '#ae3a21'],
+          ['23%', '#ae3a21'],
+          ['28%', '#0a6054'],
+          ['78%', '#0a6054'],
+          ['84%', '#ae3a21'],
+          ['100%', '#ae3a21']
+        ].forEach(([off, col]) => strokeGrad.appendChild(svgNode('stop', { offset: off, 'stop-color': col })));
+
+        const hatch = svgNode('pattern', { id: 'jackup-hatch', width: '10', height: '10', patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+        hatch.appendChild(svgNode('line', { x1: 0, y1: 0, x2: 0, y2: 10, stroke: 'rgba(7,19,17,0.14)', 'stroke-width': '2' }));
+        defs.append(envGrad, strokeGrad, hatch);
+        svg.appendChild(defs);
+
+        const addTxt = (x, y, txt, opts = {}) => {
+          const t = svgNode('text', {
+            x, y,
+            fill: opts.fill || '#071311',
+            'font-size': opts.size || '21.5',
+            'font-weight': opts.weight || '700',
+            'font-family': opts.mono ? 'IBM Plex Mono, Noto Sans TC, monospace' : 'Noto Sans TC, sans-serif',
+            'text-anchor': opts.anchor || 'start'
           });
-        calBox.append(calHead, cal12);
-        stack.appendChild(calBox);
+          t.textContent = txt;
+          svg.appendChild(t);
+          return t;
+        };
 
-        const rowsBox = el('div', 'wave-overlap-rows');
-        dirs.filter((d) => d.type === 'wave-bar').forEach((d) => {
-          const [minS, maxS, lbl, valTxt, mode] = d.parts;
-          const minV = parseFloat(minS);
-          const maxV = parseFloat(maxS);
-          const r = el('div', 'wave-row');
-          r.appendChild(el('div', 'wave-lbl', lbl));
+        // Top Legend Header (y = 26)
+        svg.appendChild(svgNode('rect', { x: X0, y: 10, width: 16, height: 16, fill: '#0a6054' }));
+        addTxt(X0 + 24, 26, '4–10 月主要可作業窗口', { fill: '#0a6054', size: '22', weight: '800' });
+        addTxt(X0 + 340, 26, '季節波高趨勢示意（依文獻 [24] 統計區間）', { fill: '#385e57', size: '21.5', weight: '600' });
+        svg.appendChild(svgNode('rect', { x: X1 - 246, y: 10, width: 16, height: 16, fill: 'rgba(174,58,33,0.22)', stroke: '#ae3a21', 'stroke-width': '1.5' }));
+        addTxt(X1 - 222, 26, '11–3 月東北季風受限', { fill: '#ae3a21', size: '22', weight: '800' });
 
-          const track = el('div', 'wave-axis-track');
-          track.appendChild(el('div', 'wave-limit-zone'));
-          const bar = el('div', `wave-span-bar mode-${mode || 'jade'}`);
-          bar.style.left = `${(minV / 3.0) * 100}%`;
-          bar.style.width = `${((maxV - minV) / 3.0) * 100}%`;
-          track.appendChild(bar);
+        // Seasonal Vertical Background Bands
+        // Jan-Mar winter (x = 92..362) & Nov-Dec winter (x = 992..1172)
+        svg.appendChild(svgNode('rect', { x: X0, y: Y3, width: 3 * MW, height: Y0 - Y3, fill: 'rgba(174,58,33,0.06)' }));
+        svg.appendChild(svgNode('rect', { x: X0 + 10 * MW, y: Y3, width: 2 * MW, height: Y0 - Y3, fill: 'rgba(174,58,33,0.06)' }));
+        // Apr-Oct main operational window (x = 362..992)
+        svg.appendChild(svgNode('rect', { x: X0 + 3 * MW, y: Y3, width: 7 * MW, height: Y0 - Y3, fill: 'rgba(10,96,84,0.08)' }));
+        // Jul-Sep typhoon interruption sub-zone (x = 632..902)
+        svg.appendChild(svgNode('rect', { x: X0 + 6 * MW, y: yOf(1.5), width: 3 * MW, height: Y0 - yOf(1.5), fill: 'rgba(174,58,33,0.05)', stroke: 'rgba(174,58,33,0.38)', 'stroke-width': '1.5', 'stroke-dasharray': '5 5' }));
 
-          r.append(track, el('div', `wave-val${mode === 'coral' ? ' hl-coral' : ''}`, valTxt));
-          rowsBox.appendChild(r);
+        // Horizontal Threshold Bands
+        // >2.5 m No-Go Zone (y = 54..109)
+        svg.appendChild(svgNode('rect', { x: X0, y: Y3, width: X1 - X0, height: yOf(2.5) - Y3, fill: 'rgba(174,58,33,0.16)' }));
+        // Jack-up Limit Band 1.50 - 2.50 m (y = 109..219)
+        svg.appendChild(svgNode('rect', { x: X0, y: yOf(2.5), width: X1 - X0, height: yOf(1.5) - yOf(2.5), fill: 'url(#jackup-hatch)' }));
+
+        // Horizontal Y-Axis Gridlines & Ticks
+        [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0].forEach((val) => {
+          const y = yOf(val);
+          const isLim25 = val === 2.5;
+          const isLim15 = val === 1.5;
+          svg.appendChild(svgNode('line', {
+            x1: X0, y1: y, x2: X1, y2: y,
+            stroke: isLim25 ? '#ae3a21' : isLim15 ? '#071311' : 'rgba(7,19,17,0.16)',
+            'stroke-width': isLim25 ? '2.4' : isLim15 ? '1.8' : '1',
+            'stroke-dasharray': isLim25 ? '8 5' : isLim15 ? '5 5' : 'none'
+          }));
+          addTxt(X0 - 14, y + 7, `${val.toFixed(1)}m`, {
+            fill: isLim25 ? '#ae3a21' : '#385e57',
+            size: '21.5',
+            weight: isLim25 ? '800' : '600',
+            mono: true,
+            anchor: 'end'
+          });
         });
 
-        const ticksRow = el('div', 'wave-ticks');
-        ticksRow.appendChild(el('div', '', '示性波高 Hs (m)'));
-        const tInner = el('div', 'wave-ticks-inner');
-        ['0.0m', '0.5m', '1.0m', '1.5m', '2.0m', '2.5m', '3.0m'].forEach((t) => tInner.appendChild(el('span', '', t)));
-        ticksRow.append(tInner, el('div', 'hl-coral', '▲ >2.5m 無法作業區'));
-        rowsBox.appendChild(ticksRow);
+        // Vertical Month Separators
+        for (let i = 0; i <= 12; i++) {
+          const x = X0 + i * MW;
+          const isWinEdge = i === 3 || i === 10;
+          svg.appendChild(svgNode('line', {
+            x1: x, y1: Y3, x2: x, y2: Y0,
+            stroke: isWinEdge ? '#0a6054' : 'rgba(7,19,17,0.10)',
+            'stroke-width': isWinEdge ? '2' : '1',
+            'stroke-dasharray': isWinEdge ? '6 4' : 'none'
+          }));
+        }
 
-        stack.appendChild(rowsBox);
+        // Smooth Seasonal Hs Envelope (faithful to Ref [24]: Winter mean 1.47-2.61 m, Annual mean 1.09-1.97 m)
+        const upperPts = [
+          [X0, yOf(2.54)],
+          [X0 + 0.5 * MW, yOf(2.61)], [X0 + 1.5 * MW, yOf(2.44)], [X0 + 2.5 * MW, yOf(1.98)],
+          [X0 + 3.5 * MW, yOf(1.56)], [X0 + 4.5 * MW, yOf(1.36)], [X0 + 5.5 * MW, yOf(1.28)],
+          [X0 + 6.5 * MW, yOf(1.32)], [X0 + 7.5 * MW, yOf(1.38)], [X0 + 8.5 * MW, yOf(1.52)],
+          [X0 + 9.5 * MW, yOf(1.92)], [X0 + 10.5 * MW, yOf(2.40)], [X0 + 11.5 * MW, yOf(2.61)],
+          [X1, yOf(2.54)]
+        ];
+        const lowerPts = [
+          [X0, yOf(1.47)],
+          [X0 + 0.5 * MW, yOf(1.47)], [X0 + 1.5 * MW, yOf(1.36)], [X0 + 2.5 * MW, yOf(1.10)],
+          [X0 + 3.5 * MW, yOf(0.86)], [X0 + 4.5 * MW, yOf(0.74)], [X0 + 5.5 * MW, yOf(0.70)],
+          [X0 + 6.5 * MW, yOf(0.72)], [X0 + 7.5 * MW, yOf(0.76)], [X0 + 8.5 * MW, yOf(0.88)],
+          [X0 + 9.5 * MW, yOf(1.14)], [X0 + 10.5 * MW, yOf(1.38)], [X0 + 11.5 * MW, yOf(1.47)],
+          [X1, yOf(1.47)]
+        ];
+
+        const smoothPath = (pts) => {
+          let d = `M ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const p0 = pts[Math.max(0, i - 1)];
+            const p1 = pts[i];
+            const p2 = pts[i + 1];
+            const p3 = pts[Math.min(pts.length - 1, i + 2)];
+            const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+            const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+            const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+            const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+            d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+          }
+          return d;
+        };
+
+        const upD = smoothPath(upperPts);
+        const revLo = lowerPts.slice().reverse();
+        const loRevD = smoothPath(revLo).replace(/^M/, 'L');
+        svg.appendChild(svgNode('path', { d: `${upD} ${loRevD} Z`, fill: 'url(#hs-season-grad)' }));
+        svg.appendChild(svgNode('path', { d: upD, fill: 'none', stroke: 'url(#hs-stroke-grad)', 'stroke-width': '3.2' }));
+        svg.appendChild(svgNode('path', { d: smoothPath(lowerPts), fill: 'none', stroke: 'url(#hs-stroke-grad)', 'stroke-width': '2', 'stroke-opacity': '0.78' }));
+
+        // Peak Breach Markers (2.61 m in Jan & Dec piercing >2.5 m limit)
+        [X0 + 0.5 * MW, X0 + 11.5 * MW].forEach((px) => {
+          svg.appendChild(svgNode('circle', { cx: px, cy: yOf(2.61), r: 6.5, fill: '#ae3a21', stroke: '#d5ebe1', 'stroke-width': '2' }));
+        });
+
+        // In-Chart Callouts (Zero overlap with curve!)
+        // Left-top winter callout
+        svg.appendChild(svgNode('rect', { x: 256, y: 62, width: 326, height: 38, rx: 4, fill: 'rgba(213,235,225,0.94)', stroke: '#ae3a21', 'stroke-width': '1.6' }));
+        addTxt(419, 88, '冬季平均 1.47–2.61 m [24]', { fill: '#ae3a21', size: '21.5', weight: '800', anchor: 'middle' });
+        svg.appendChild(svgNode('line', { x1: 256, y1: 82, x2: X0 + 0.5 * MW + 10, y2: yOf(2.61), stroke: '#ae3a21', 'stroke-width': '1.8' }));
+
+        // Typhoon risk note inside Jul-Sep sub-zone (bottom clear area y=342..372)
+        addTxt(X0 + 7.5 * MW, 362, '7–9 月颱風短中斷風險', { fill: '#ae3a21', size: '21.5', weight: '700', anchor: 'middle' });
+
+        // Right-side Direct Reference Labels (x = 1192..1440)
+        // >2.5 m No-Go
+        addTxt(X1 + 18, 88, '▲ >2.5m 無法作業', { fill: '#ae3a21', size: '22', weight: '800' });
+
+        // Jack-up Limit Band bracket (1.50 - 2.50 m)
+        svg.appendChild(svgNode('path', { d: `M ${X1 + 6},${yOf(2.5) + 4} L ${X1 + 14},${yOf(2.5) + 4} L ${X1 + 14},${yOf(1.5) - 4} L ${X1 + 6},${yOf(1.5) - 4}`, fill: 'none', stroke: '#071311', 'stroke-width': '2' }));
+        addTxt(X1 + 24, 158, 'Jack-up 上限帶', { fill: '#071311', size: '22', weight: '800' });
+        addTxt(X1 + 24, 186, '1.50 – 2.50 m', { fill: '#385e57', size: '21.5', weight: '700', mono: true });
+
+        // Annual Mean Hs bracket (1.09 - 1.97 m)
+        svg.appendChild(svgNode('path', { d: `M ${X1 + 6},${yOf(1.97)} L ${X1 + 14},${yOf(1.97)} L ${X1 + 14},${yOf(1.09)} L ${X1 + 6},${yOf(1.09)}`, fill: 'none', stroke: '#0a6054', 'stroke-width': '2.4' }));
+        addTxt(X1 + 24, 256, '西岸年均 [24]', { fill: '#0a6054', size: '22', weight: '800' });
+        addTxt(X1 + 24, 284, '1.09 – 1.97 m', { fill: '#0a6054', size: '21.5', weight: '700', mono: true });
+
+        // Y-axis title label
+        addTxt(X0 - 14, 42, 'Hs', { fill: '#385e57', size: '21.5', weight: '800', mono: true, anchor: 'end' });
+
+        // Bottom Unified 12-Month Strip (aligned pixel-for-pixel under the 12 columns!)
+        const months = [['JAN','1月'],['FEB','2月'],['MAR','3月'],['APR','4月'],['MAY','5月'],['JUN','6月'],['JUL','7月'],['AUG','8月'],['SEP','9月'],['OCT','10月'],['NOV','11月'],['DEC','12月']];
+        months.forEach(([en, zh], i) => {
+          const ok = i + 1 >= 4 && i + 1 <= 10;
+          const bx = X0 + i * MW + 3;
+          const bw = MW - 6;
+          svg.appendChild(svgNode('rect', {
+            x: bx, y: 398, width: bw, height: 68, rx: 3,
+            fill: ok ? '#0a6054' : 'rgba(7,19,17,0.05)',
+            stroke: ok ? '#0a6054' : 'rgba(7,19,17,0.22)',
+            'stroke-width': '1.4'
+          }));
+          addTxt(bx + bw / 2, 426, en, { fill: ok ? 'rgba(244,248,246,0.82)' : '#385e57', size: '21.5', weight: '600', mono: true, anchor: 'middle' });
+          addTxt(bx + bw / 2, 454, zh, { fill: ok ? '#f4f8f6' : '#071311', size: '22', weight: '800', anchor: 'middle' });
+        });
+
+        // Bottom-right axis note
+        addTxt(X1 + 24, 438, '作業窗口 vs.', { fill: '#385e57', size: '21.5', weight: '700' });
+        addTxt(X1 + 24, 464, '季風波高對照', { fill: '#385e57', size: '21.5', weight: '700' });
+
+        stack.appendChild(svg);
         hero.appendChild(stack);
         stage.append(head, hero);
         if (foot) stage.appendChild(foot);
@@ -5359,30 +5396,119 @@ Notes:
     }
 
     function buildSeabedSvg(kind) {
-      const svg = svgNode('svg', { viewBox: '0 0 380 160' });
+      const svg = svgNode('svg', { viewBox: '0 0 420 205' });
+      const addT = (x, y, txt, fill = '#e8f1ec', anchor = 'start', weight = '700') => {
+        const t = svgNode('text', { x, y, fill, 'font-size': '21.5', 'font-weight': weight, 'text-anchor': anchor });
+        t.textContent = txt;
+        svg.appendChild(t);
+        return t;
+      };
+
       if (kind === 'liquefaction') {
-        svg.appendChild(svgNode('rect', { x: 0, y: 46, width: 380, height: 96, fill: 'rgba(249,115,22,0.13)' }));
-        svg.appendChild(svgNode('line', { x1: 0, y1: 46, x2: 380, y2: 46, stroke: '#f97316', 'stroke-width': '2' }));
-        svg.appendChild(svgNode('path', { d: 'M 24,116 Q 52,98 80,116 T 136,116 T 192,116', fill: 'none', stroke: '#f97316', 'stroke-width': '2.4' }));
-        svg.appendChild(svgNode('circle', { cx: 222, cy: 84, r: 10, fill: '#f4f7f6' }));
-        svg.appendChild(svgNode('line', { x1: 222, y1: 56, x2: 222, y2: 114, stroke: '#f97316', 'stroke-width': '2', 'stroke-dasharray': '4 4' }));
-        const t = svgNode('text', { x: 240, y: 91, fill: '#f4f7f6', 'font-size': '21.5', 'font-weight': '700' });
-        t.textContent = '>10m 液化層';
-        svg.appendChild(t);
+        // Water column + original seabed line
+        svg.appendChild(svgNode('rect', { x: 0, y: 0, width: 420, height: 42, fill: 'rgba(127,209,185,0.06)' }));
+        // Liquefiable sand layer (>10 m)
+        svg.appendChild(svgNode('rect', { x: 0, y: 42, width: 420, height: 118, fill: 'rgba(255,122,89,0.16)' }));
+        // Firm substratum
+        svg.appendChild(svgNode('rect', { x: 0, y: 160, width: 420, height: 45, fill: 'rgba(148,171,168,0.14)' }));
+        svg.appendChild(svgNode('line', { x1: 0, y1: 42, x2: 420, y2: 42, stroke: '#7fd1b9', 'stroke-width': '2', 'stroke-dasharray': '6 4' }));
+        svg.appendChild(svgNode('line', { x1: 0, y1: 160, x2: 420, y2: 160, stroke: 'rgba(232,241,236,0.35)', 'stroke-width': '1.6' }));
+
+        // Pore-water bubbles / suspended sand particles inside liquefied layer
+        [[36,68],[68,128],[96,82],[152,138],[214,126],[238,76],[54,96],[172,110]].forEach(([bx, by]) => {
+          svg.appendChild(svgNode('circle', { cx: bx, cy: by, r: 3.2, fill: 'none', stroke: 'rgba(255,160,122,0.55)', 'stroke-width': '1.4' }));
+        });
+
+        // Before: ghost buried cable at original burial depth
+        svg.appendChild(svgNode('circle', { cx: 118, cy: 114, r: 12, fill: 'none', stroke: '#a6c9bd', 'stroke-width': '2.2', 'stroke-dasharray': '4 3' }));
+        addT(20, 121, '原埋深', '#a6c9bd', 'start', '600');
+
+        // Displacement trajectory arrow (buoyancy uplift / lateral shift)
+        svg.appendChild(svgNode('path', { d: 'M 129,105 Q 152,82 174,70', fill: 'none', stroke: '#ff7a59', 'stroke-width': '2.8' }));
+        svg.appendChild(svgNode('polygon', { points: '179,67 167,67 173,77', fill: '#ff7a59' }));
+
+        // After: displaced subsea cable cross-section (armor ring + 3 copper cores)
+        svg.appendChild(svgNode('circle', { cx: 192, cy: 62, r: 13, fill: '#ff7a59', stroke: '#e8f1ec', 'stroke-width': '2' }));
+        [[-4,-3],[4,-3],[0,4]].forEach(([dx, dy]) => {
+          svg.appendChild(svgNode('circle', { cx: 192 + dx, cy: 62 + dy, r: 2.6, fill: '#071311' }));
+        });
+        addT(142, 30, '失穩錯位', '#ff7a59', 'start', '800');
+
+        // >10 m liquefied thickness dimension bracket on right
+        svg.appendChild(svgNode('line', { x1: 266, y1: 46, x2: 266, y2: 156, stroke: '#e8f1ec', 'stroke-width': '2' }));
+        svg.appendChild(svgNode('polygon', { points: '266,43 261,53 271,53', fill: '#e8f1ec' }));
+        svg.appendChild(svgNode('polygon', { points: '266,159 261,149 271,149', fill: '#e8f1ec' }));
+        addT(282, 95, '>10 m', '#e8f1ec', 'start', '800');
+        addT(282, 122, '液化層', '#e8f1ec', 'start', '700');
+
+        // Bottom horizontal seismic shear wave (S-wave)
+        svg.appendChild(svgNode('line', { x1: 36, y1: 184, x2: 154, y2: 184, stroke: '#ff7a59', 'stroke-width': '2.6' }));
+        svg.appendChild(svgNode('polygon', { points: '28,184 40,178 40,190', fill: '#ff7a59' }));
+        svg.appendChild(svgNode('polygon', { points: '162,184 150,178 150,190', fill: '#ff7a59' }));
+        addT(176, 191, '強震剪力波', '#ff7a59', 'start', '800');
+
       } else if (kind === 'scour') {
-        svg.appendChild(svgNode('path', { d: 'M 0,60 L 100,60 Q 178,136 256,60 L 380,60 L 380,155 L 0,155 Z', fill: 'rgba(148,171,168,0.14)' }));
-        svg.appendChild(svgNode('path', { d: 'M 0,60 L 100,60 Q 178,136 256,60 L 380,60', fill: 'none', stroke: '#f97316', 'stroke-width': '2.5' }));
-        svg.appendChild(svgNode('rect', { x: 161, y: 14, width: 34, height: 132, fill: '#f4f7f6' }));
-        const t = svgNode('text', { x: 208, y: 110, fill: '#f97316', 'font-size': '21.5', 'font-weight': '700' });
-        t.textContent = '淘刷 1.0–1.5D';
-        svg.appendChild(t);
+        // Water + scoured seabed cross-section
+        svg.appendChild(svgNode('rect', { x: 0, y: 0, width: 420, height: 76, fill: 'rgba(127,209,185,0.06)' }));
+        svg.appendChild(svgNode('path', { d: 'M 0,76 L 76,76 Q 168,184 260,76 L 420,76 L 420,205 L 0,205 Z', fill: 'rgba(148,171,168,0.16)' }));
+        // Original seabed reference dashed line
+        svg.appendChild(svgNode('line', { x1: 0, y1: 76, x2: 420, y2: 76, stroke: '#a6c9bd', 'stroke-width': '1.8', 'stroke-dasharray': '6 4' }));
+        // Scoured seabed profile line
+        svg.appendChild(svgNode('path', { d: 'M 0,76 L 76,76 Q 168,184 260,76 L 420,76', fill: 'none', stroke: '#ff7a59', 'stroke-width': '2.8' }));
+
+        // Strong current streamlines + horseshoe vortex curling into pit
+        svg.appendChild(svgNode('line', { x1: 14, y1: 48, x2: 112, y2: 48, stroke: '#7fd1b9', 'stroke-width': '2.2' }));
+        svg.appendChild(svgNode('polygon', { points: '118,48 107,43 107,53', fill: '#7fd1b9' }));
+        svg.appendChild(svgNode('path', { d: 'M 102,60 C 128,64 134,94 114,104 C 98,110 92,94 106,86', fill: 'none', stroke: '#7fd1b9', 'stroke-width': '2.2' }));
+        svg.appendChild(svgNode('polygon', { points: '111,83 100,83 106,92', fill: '#7fd1b9' }));
+        addT(14, 30, '強流 →', '#7fd1b9', 'start', '800');
+
+        // Monopile foundation with diameter D badge
+        svg.appendChild(svgNode('rect', { x: 146, y: 12, width: 44, height: 182, fill: '#e8f1ec', stroke: '#071311', 'stroke-width': '1.6' }));
+        svg.appendChild(svgNode('rect', { x: 146, y: 12, width: 12, height: 182, fill: 'rgba(7,19,17,0.12)' }));
+        addT(168, 42, 'D', '#071311', 'middle', '900');
+
+        // Displaced rock-armor stones slumped into scour pit
+        [[126,118,6],[138,128,5],[204,126,6],[216,116,5],[228,104,5]].forEach(([rx, ry, rr]) => {
+          svg.appendChild(svgNode('circle', { cx: rx, cy: ry, r: rr, fill: '#94aba8', stroke: '#071311', 'stroke-width': '1.2' }));
+        });
+
+        // Exposed cable exiting J-tube on right side of monopile
+        svg.appendChild(svgNode('path', { d: 'M 190,62 L 198,62 L 198,122 Q 214,132 246,102 L 408,102', fill: 'none', stroke: '#ff7a59', 'stroke-width': '4' }));
+
+        // Scour depth bracket (1.0 - 1.5D)
+        svg.appendChild(svgNode('line', { x1: 266, y1: 78, x2: 266, y2: 148, stroke: '#ff7a59', 'stroke-width': '2' }));
+        svg.appendChild(svgNode('polygon', { points: '266,75 261,85 271,85', fill: '#ff7a59' }));
+        svg.appendChild(svgNode('polygon', { points: '266,151 261,141 271,141', fill: '#ff7a59' }));
+        addT(280, 146, '1.0–1.5D', '#ff7a59', 'start', '800');
+        addT(280, 174, '淘刷坑', '#ff7a59', 'start', '700');
+
       } else {
-        svg.appendChild(svgNode('path', { d: 'M 0,66 Q 60,34 115,76 Q 190,136 265,76 Q 320,34 380,66 L 380,155 L 0,155 Z', fill: 'rgba(45,212,191,0.13)' }));
-        svg.appendChild(svgNode('path', { d: 'M 0,66 Q 60,34 115,76 Q 190,136 265,76 Q 320,34 380,66', fill: 'none', stroke: '#94aba8', 'stroke-width': '2' }));
-        svg.appendChild(svgNode('line', { x1: 18, y1: 76, x2: 362, y2: 76, stroke: '#f97316', 'stroke-width': '4.5', class: 'viv-cable' }));
-        const t = svgNode('text', { x: 190, y: 112, fill: '#f97316', 'font-size': '21.5', 'font-weight': '700', 'text-anchor': 'middle' });
-        t.textContent = 'Free Span 懸空裸露';
-        svg.appendChild(t);
+        // Sandwave migration -> exposed Free Span + VIV
+        svg.appendChild(svgNode('rect', { x: 0, y: 0, width: 420, height: 100, fill: 'rgba(127,209,185,0.06)' }));
+        addT(210, 28, '砂波遷移 ━━▶', '#7fd1b9', 'middle', '800');
+
+        // Ghost dashed prior sandwave (crest originally covering cable)
+        svg.appendChild(svgNode('path', { d: 'M 0,116 Q 68,146 136,96 Q 210,44 284,96 Q 352,146 420,116', fill: 'none', stroke: 'rgba(166,201,189,0.52)', 'stroke-width': '2', 'stroke-dasharray': '6 5' }));
+
+        // Solid migrated sandwave (trough exposing cable in center)
+        svg.appendChild(svgNode('path', { d: 'M 0,74 Q 58,44 112,96 Q 210,164 308,96 Q 362,44 420,74 L 420,205 L 0,205 Z', fill: 'rgba(127,209,185,0.16)' }));
+        svg.appendChild(svgNode('path', { d: 'M 0,74 Q 58,44 112,96 Q 210,164 308,96 Q 362,44 420,74', fill: 'none', stroke: '#7fd1b9', 'stroke-width': '2.4' }));
+
+        // Exposed cable spanning the sandwave trough with VIV oscillation
+        svg.appendChild(svgNode('line', { x1: 12, y1: 96, x2: 408, y2: 96, stroke: '#ff7a59', 'stroke-width': '4.8', class: 'viv-cable' }));
+
+        // Vertical VIV oscillation arrows at mid-span
+        svg.appendChild(svgNode('line', { x1: 210, y1: 68, x2: 210, y2: 124, stroke: '#ff7a59', 'stroke-width': '2.2' }));
+        svg.appendChild(svgNode('polygon', { points: '210,62 204,72 216,72', fill: '#ff7a59' }));
+        svg.appendChild(svgNode('polygon', { points: '210,130 204,120 216,120', fill: '#ff7a59' }));
+        addT(224, 82, 'VIV', '#ff7a59', 'start', '800');
+
+        // Free Span horizontal bracket underneath suspended span
+        svg.appendChild(svgNode('line', { x1: 116, y1: 156, x2: 304, y2: 156, stroke: '#ff7a59', 'stroke-width': '2' }));
+        svg.appendChild(svgNode('polygon', { points: '112,156 122,151 122,161', fill: '#ff7a59' }));
+        svg.appendChild(svgNode('polygon', { points: '308,156 298,151 298,161', fill: '#ff7a59' }));
+        addT(210, 190, 'Free Span 懸空', '#ff7a59', 'middle', '800');
       }
       return svg;
     }
@@ -5391,7 +5517,7 @@ Notes:
     const INSTITUTION_GLOSSARY = [
       ['MODA', '數位發展部', 'Ministry of Digital Affairs, Taiwan'],
       ['OSHA', '勞動部職業安全衛生署', 'Occupational Safety and Health Administration, MOL'],
-      ['CR', '財團法人中國驗船中心', 'CR Classification Society'],
+      ['CR', '財團法人驗船中心', 'CR Classification Society'],
       ['船舶中心', '財團法人船舶暨海洋產業研發中心（SOIC）', 'Ship and Ocean Industries R&D Center'],
       ['MTIC', '臺灣海洋科技產業創新專區', 'Maritime Technology Innovation Center'],
       ['中研院', '中央研究院', 'Academia Sinica'],

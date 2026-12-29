@@ -193,17 +193,17 @@ eyebrow: 09 · EUROPEAN FIELD VISITS & LESSONS LEARNED
 # 歐洲實地訪視紀實：==現場觀察與在地借鏡==
 
 - [photo: ./assets/eu-spain-multiuse.jpg | 複合海洋能與耐蝕實海測試平台 | SPAIN · BiMEP | span-tl]
-- [photo: ./assets/eu-norway-port.jpg | 挪威 Sandnes 港｜離岸基地與高壓岸電 | NORWAY · PORT | span-tm]
+- [photo: ./assets/eu-norway-port.jpg | 挪威 Sandnes 港｜專案動員碼頭與岸電設施 | NORWAY · PORT | span-tm]
 - [photo: ./assets/eu-jicable-cable145kv.jpg | 145 kV 動態海纜實體斷面（雙層鎧裝） | FRANCE · JICABLE '23 | span-portrait]
 - [photo: ./assets/eu-jicable-2023.jpg | 法國里昂 Jicable '23｜浮式風電陣列海纜發表 | FRANCE · JICABLE '23 | span-wide-bar]
 - [takeaway: 01 · 實海場域先行 | 西班牙 BiMEP 預核准併網水域，大幅縮短從模型走向實海驗證之時程與法規成本。]
-- [takeaway: 02 · 港口與岸電群聚 | 挪威 Sandnes 母港緊鄰深水海域，整合高壓岸電、重吊碼頭與船隊，顯著壓低停機。]
+- [takeaway: 02 · 港口與岸電群聚 | 挪威 Sandnes 等港區緊鄰深水海域，整合岸電設施、重吊碼頭與專案動員，顯著壓低停機。]
 - [takeaway: 03 · 動態硬體與國際交流 | 於 Jicable '23 直擊 145 kV 動態海纜雙層鎧裝工藝，並發表浮式陣列海纜研究、回饋規範。]
 
 > 進一步拆解歐洲業界近年的實務做法：他們如何透過商業共治與工程工具化解前述海纜痛點？
 
 Notes:
-這幾張是實際赴西班牙 BiMEP 實海測試場域、挪威 Sandnes 離岸維運港埠，以及法國里昂 Jicable '23 國際電力海纜會議（展場 145 kV 動態海纜雙層鎧裝實體斷面與浮式風電陣列海纜研究發表）的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、維運母港與高壓岸電基礎設施群聚，以及透過動態硬體實證與國際技術交流持續回饋規範。接下來，我們聚焦於歐洲業界在商業維運與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
+這幾張是實際赴西班牙 BiMEP 實海測試場域、挪威 Sandnes 港專案動員碼頭與岸電設施，以及法國里昂 Jicable '23 國際電力海纜會議（展場 145 kV 動態海纜雙層鎧裝實體斷面與浮式風電陣列海纜研究發表）的現場紀錄。歐洲給我們最大的啟發有三點：實海測試場域先行、港埠岸電與重吊動員基礎設施群聚，以及透過動態硬體實證與國際技術交流持續回饋規範。接下來，我們聚焦於歐洲業界在商業維運與工程驗證上已經落地的具體解方，並從臺灣海事視角一起思考可借鏡與須在地化之處。
 
 ---
 
@@ -334,7 +334,7 @@ eyebrow: 16 · TAIWAN MARITIME ECOSYSTEM READINESS
 
 # 本土海事生態系成形：從==重工造船到港廠合一==
 
-- [kpi: 31+ 艘 | 中國驗船中心（CR）入級船隊 [28] | 臺灣本土離岸工作船量能]
+- [kpi: 31+ 艘 | 財團法人驗船中心（CR）入級船隊 [28] | 臺灣本土離岸工作船量能]
 - [kpi: 2027 | 本土高壓海纜量產 [29] | 高雄港廠合一 2025/12 開幕]
 - [kpi: 900 m | 黑潮深海繫泊實測 [10] | 國內浮式平台自主設計並行]
 - [kpi: MV/HV | 災後現場快速診斷 | 本土耐壓與局部放電檢測能量]
@@ -479,7 +479,7 @@ eyebrow: APPENDIX · INSTITUTIONS & ORGANIZATIONS
 
 - [org: MODA | 數位發展部 | Ministry of Digital Affairs, Taiwan]
 - [org: OSHA | 勞動部職業安全衛生署 | Occupational Safety and Health Administration, MOL]
-- [org: CR | 財團法人中國驗船中心 | CR Classification Society]
+- [org: CR | 財團法人驗船中心 | CR Classification Society]
 - [org: 船舶中心（SOIC） | 財團法人船舶暨海洋產業研發中心 | Ship and Ocean Industries R&D Center]
 - [org: MTIC | 臺灣海洋科技產業創新專區 | Maritime Technology Innovation Center]
 - [org: 中研院 / 工研院 | 中央研究院 ／ 工業技術研究院 | Academia Sinica / ITRI]
