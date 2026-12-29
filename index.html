@@ -91,7 +91,9 @@
       background-color: var(--bg-deep);
       color: var(--ink-white);
       font-family: var(--font-display);
-      word-break: keep-all;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       transition: background-color 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.35s ease;
@@ -268,7 +270,7 @@
     /* SLIDE 16: REFERENCES (Clean 2-Column Academic Source Ledger) */
     .references-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px 42px;
       overflow-y: auto;
       padding-right: 6px;
@@ -534,7 +536,7 @@
 
     .field-takeaways-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       padding-top: 18px;
       border-top: 1px solid var(--hairline-strong);
     }
@@ -542,6 +544,7 @@
     .field-takeaway-col {
       padding: 0 24px;
       border-right: 1px solid var(--hairline);
+      min-width: 0;
     }
 
     .field-takeaway-col:first-child { padding-left: 0; }
@@ -1025,7 +1028,7 @@
     /* SLIDE 3: PORTFOLIO-4 (Hairline Architectural 4-Column Grid) */
     .portfolio-4-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       border-top: 1px solid var(--hairline);
       border-bottom: 1px solid var(--hairline);
       height: 100%;
@@ -1038,6 +1041,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
+      min-width: 0;
     }
 
     .portfolio-col:first-child {
@@ -1278,18 +1282,19 @@
     /* SLIDE 5: 2025 INCIDENTS (3 Minimal Typographic Columns + 7-Dot Matrix) */
     .trio-columns {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       height: 100%;
       align-items: stretch;
     }
 
     .trio-col {
-      padding: 20px 36px;
+      padding: 20px 30px;
       border-right: 1px solid var(--hairline);
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 18px;
+      min-width: 0;
     }
 
     .trio-col:first-child {
@@ -1931,14 +1936,15 @@
 
     .kpi-4-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       padding-bottom: 26px;
       border-bottom: 1px solid var(--hairline-strong);
     }
 
     .kpi-4-cell {
-      padding: 0 26px;
+      padding: 0 24px;
       border-right: 1px solid var(--hairline);
+      min-width: 0;
     }
 
     .kpi-4-cell:first-child {
@@ -1972,12 +1978,13 @@
 
     .chain-4-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .chain-col {
-      padding: 0 26px;
+      padding: 0 24px;
       border-right: 1px solid var(--hairline);
+      min-width: 0;
     }
 
     .chain-col:first-child {
@@ -2109,7 +2116,7 @@
 
     .callback-4 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       padding-bottom: 22px;
       border-bottom: 1px solid var(--hairline-strong);
     }
@@ -2124,7 +2131,7 @@
 
     .takehome-lines {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px 48px;
     }
 
@@ -2247,14 +2254,15 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 2px;
+      bottom: 0;
       z-index: 35;
       background: rgba(6, 22, 24, 0.94);
       border-top: 1px solid var(--jade);
       backdrop-filter: blur(14px);
       padding: 20px 48px;
-      transform: translateY(105%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(115%);
+      visibility: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -2263,6 +2271,7 @@
 
     .notes-drawer.is-open {
       transform: translateY(0);
+      visibility: visible;
     }
 
     .notes-drawer-label {
@@ -2642,16 +2651,16 @@ eyebrow: 06 · DEEPWATER DYNAMIC CABLES & FATIGUE
 
 # 邁向浮式與洋流能：動態海纜!!四大疲勞熱點!!
 
-- [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受浮台運動與漂移時最大曲率與應力集中]
-- [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — Lazy-wave 緩衝拱受拉展平時之夾具磨損與滑移]
-- [spot: 03 | 海床觸底點 | Touchdown Point (TDP) — 隨漂移離床遷移、反覆拍擊摩擦海床引發彎曲疲勞]
-- [spot: 04 | 終端與轉換接頭 | Subsea Termination — 海床平鋪段終端之動靜態交界，對水密與張力極為敏感]
-- [drift: ~50 m | 水深僅約 100 m 時，極端颱風繫泊斷裂可致平台瞬時漂移達 50 m（水深 50%），觸底點大幅離床、動態海纜曲率與張力過載瀕臨扯斷！]
+- [spot: 01 | 頂部懸掛與防彎曲加強件 | Hang-off & Bend Stiffener — 承受平台運動最大曲率；深水場址更疊加懸吊自重高張力]
+- [spot: 02 | 浮力模組接合處 | Buoyancy Module Clamps — 緩衝拱受拉展平或受強流渦激振動（VIV）引發磨損滑移]
+- [spot: 03 | 海床觸底點 | Touchdown Point (TDP) — 隨漂移離床遷移、反覆拍擊海床引發彎曲疲勞與護套磨耗]
+- [spot: 04 | 終端與轉換接頭 | Subsea Termination — 海床平鋪段終端之動靜態交界，對水密與軸向張力高度敏感]
+- [drift: ~50 m | 淺水浮式（~100 m）對「漂移／水深比」最敏感（例：50 m 達水深一半）；深水洋流（數百至 1,000 m）則疊加海纜自重張力、大尺度漂移與黑潮 VIV 疲勞。]
 
-> 僅 100 m 水深卻須面對 50 m 極端漂移——動態海纜承受 20–30 年循環荷載，須採繫泊與海纜耦合設計。
+> 無論西岸淺水浮式（~100 m）或東岸深海洋流（近千米），四大熱點皆須「繫泊—平台—海纜」耦合設計。
 
 Notes:
-邁向浮式風電與黑潮洋流能時，海纜由海床靜態埋設轉為水體懸浮的 Lazy-wave 動態構型，承受 20–30 年循環彎曲、拉張與扭轉。左側 1:1 等比例示意圖顯示：在約 100 公尺水深、海纜總長約 200 餘公尺（其中約 100 公尺平鋪於海床）的情境下，即便浮台俯仰角維持在 15 度以內的穩定範圍，極端颱風若引發迎風側繫泊線斷裂，平台仍可能順波流瞬時漂移達約 50 公尺——相當於水深的一半。此時海床觸底點（TDP）被迫大幅離床遷移，Lazy-wave 緩衝拱劇烈展平，頂部防彎曲加強件與觸底區曲率與張力暴增，因此必須採「繫泊—浮台—海纜」全耦合設計。
+邁向浮式風電與黑潮洋流能時，海纜由海床靜態埋設轉為水體懸浮的 Lazy-wave 動態構型，承受 20–30 年循環彎曲、拉張與扭轉。左側是一張 1:1 比例的概念示意圖，而非特定單一數值模擬結果：以西岸浮式風電常見的約 100 公尺水深為例，假設極端颱風導致繫泊失效、平台漂移約 50 公尺時，我們可以直觀看到海纜最終受拉構型——緩衝拱劇烈展平、觸底點離床遷移、頂端曲率與張力逼近設計極限。而對於投入花東數百至近千米深水黑潮洋流的團隊，雖然漂移佔水深比例較小，但會面臨更高懸吊自重張力、更大絕對漂移範圍與長跨距黑潮渦激振動（VIV）高週疲勞，這四大熱點與耦合設計原則完全同樣關鍵。
 
 ---
 
@@ -3820,6 +3829,7 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
             const cite = pm[3];
             const emW = estimateEmWidth(openP + inner + closeP);
             if (emW <= 17.5) {
+              parent.appendChild(document.createElement('wbr'));
               const s = document.createElement('span');
               s.className = 'paren-keep';
               s.appendChild(document.createTextNode(openP));
@@ -4269,13 +4279,13 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         const isThumb = stage.classList.contains('thumb-stage-mini');
         const modes = ['auto', 'break', 'normal'];
         let modeIdx = 0;
-        const simToggle = el('button', 'orbital-pan-btn', '海況模擬：自動循環演示（點擊切換）');
+        const simToggle = el('button', 'orbital-pan-btn', '構型示意：自動演示（點擊切換）');
         simToggle.type = 'button';
 
         const { head, hero, foot } = buildSlideShell(slide, simToggle);
         const split = el('div', 'hotspots-split');
 
-        // True 1:1 Scale (2.0 px = 1 m): 100 m water depth = 200 px, 100 m flat seabed = 200 px, +50 m drift = +100 px
+        // Conceptual 1:1 Scale Example (2.0 px = 1 m): ~100 m water depth, illustrative ~50 m drift final configuration
         const PX_PER_M = 2.0;
         const Y_SURF = 112;
         const Y_BED = 312;
@@ -4289,13 +4299,10 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         const svgBox = el('div', 'lazywave-svg-stage');
         const hudBar = el('div', 'lazywave-hud');
         const hudMetrics = el('div', 'lazywave-hud-metrics');
-        const mDepth = el('span');
-        mDepth.append(document.createTextNode('水深 '), el('strong', '', '100 m'));
-        const mDrift = el('span');
-        const hudDriftVal = el('strong', 'hl-jade', '+0.0 m');
-        mDrift.append(document.createTextNode('平台漂移 '), hudDriftVal);
-        hudMetrics.append(mDepth, mDrift);
-        const hudStatus = el('span', 'lazywave-hud-badge', 'Lazy-Wave 安全裕度');
+        const mCtx = el('span');
+        mCtx.append(document.createTextNode('概念示意｜例：'), el('strong', '', '水深 ~100 m'), document.createTextNode(' · '), el('strong', '', '假設漂移 ~50 m'));
+        hudMetrics.append(mCtx);
+        const hudStatus = el('span', 'lazywave-hud-badge', '正常 Lazy-Wave 構型');
         hudBar.append(hudMetrics, hudStatus);
         svgBox.appendChild(hudBar);
 
@@ -4375,22 +4382,14 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         rulerG.append(rT1, rT2);
         svg.appendChild(rulerG);
 
-        // Seabed Stratum (-100 m)
+        // Seabed Stratum (-100 m conceptual reference; no instantaneous seabed laydown counter)
         svg.append(
           svgNode('rect', { x: 64, y: Y_BED, width: 676, height: 64, fill: `url(#${uid}-sp)` }),
           svgNode('line', { x1: 64, y1: Y_BED, x2: 740, y2: Y_BED, stroke: 'rgba(232,241,236,0.55)', 'stroke-width': '2' })
         );
-        const bedNote = svgNode('text', { x: 734, y: 368, 'text-anchor': 'end', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13', fill: '#a6c9bd' });
-        bedNote.textContent = '海床 Seabed (-100 m) · 1:1 等比例尺';
+        const bedNote = svgNode('text', { x: 734, y: 366, 'text-anchor': 'end', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13', fill: '#a6c9bd' });
+        bedNote.textContent = '海床 Seabed（示意案例：水深 ~100 m，1:1 比例）';
         svg.appendChild(bedNote);
-
-        // Live Seabed Flat-Laydown Dimension Bracket (100 m at rest -> peels dynamically during drift)
-        const bedDimL = svgNode('line', { x1: X_TERM, y1: 327, x2: X_TERM, y2: 342, stroke: '#7fd1b9', 'stroke-width': '1.4' });
-        const bedDimR = svgNode('line', { x1: X_TDP_EQ, y1: 327, x2: X_TDP_EQ, y2: 342, stroke: '#7fd1b9', 'stroke-width': '1.4' });
-        const bedDimLine = svgNode('line', { x1: X_TERM, y1: 335, x2: X_TDP_EQ, y2: 335, stroke: '#7fd1b9', 'stroke-width': '1.6' });
-        const bedDimLbl = svgNode('text', { x: (X_TERM + X_TDP_EQ) * 0.5, y: 358, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13', 'font-weight': '700', fill: '#7fd1b9' });
-        bedDimLbl.textContent = '海床平鋪段 100 m';
-        svg.append(bedDimL, bedDimR, bedDimLine, bedDimLbl);
 
         // Ghost Reference Platform Outline at 0 m
         const ghostPlatform = svgNode('g', { opacity: '0', transform: `translate(${X_EQ}, ${Y_SURF})` });
@@ -4403,14 +4402,14 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         ghostPlatform.appendChild(ghostLbl);
         svg.appendChild(ghostPlatform);
 
-        // Top Live 50 m Drift Dimension Bar
+        // Top Conceptual Example Dimension Bar (No instantaneous ticking numbers)
         const dimAnchorL = svgNode('line', { x1: X_EQ, y1: 14, x2: X_EQ, y2: 32, stroke: '#a6c9bd', 'stroke-width': '1.4' });
         const dimAnchorR = svgNode('line', { x1: X_EQ, y1: 14, x2: X_EQ, y2: 32, stroke: '#ff7a59', 'stroke-width': '1.6' });
         const dimSpan = svgNode('line', { x1: X_EQ, y1: 23, x2: X_EQ, y2: 23, stroke: '#ff7a59', 'stroke-width': '2.4' });
         const dimArrow = svgNode('polygon', { points: `${X_EQ},23 ${X_EQ - 9},18 ${X_EQ - 9},28`, fill: '#ff7a59', opacity: '0' });
         const dimPill = svgNode('rect', { x: 184, y: 7, width: 282, height: 32, rx: 3, fill: '#0b2421', stroke: '#7fd1b9', 'stroke-width': '1.3' });
         const dimLabel = svgNode('text', { x: 325, y: 28, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-size': '13.5', 'font-weight': '700', fill: '#7fd1b9' });
-        dimLabel.textContent = '正常繫泊｜偏移 < 4 m（水深 100 m）';
+        dimLabel.textContent = '正常繫泊構型（概念示意）';
         svg.append(dimAnchorL, dimAnchorR, dimSpan, dimArrow, dimPill, dimLabel);
 
         // Windward Upstream Mooring Line (Anchor at x=376)
@@ -4451,13 +4450,13 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         // Subsea Termination Joint (04)
         svg.appendChild(svgNode('rect', { x: X_TERM - 17, y: Y_BED - 10, width: 34, height: 20, rx: 2, fill: '#a6c9bd', stroke: '#071311', 'stroke-width': '1.4' }));
 
-        // Tension & Curvature Alert Callout
+        // Conceptual Final-Configuration Callout
         const tensionAlert = svgNode('g', { opacity: '0' });
-        tensionAlert.appendChild(svgNode('rect', { x: 82, y: 128, width: 282, height: 50, rx: 4, fill: 'rgba(7,19,17,0.94)', stroke: '#ff7a59', 'stroke-width': '1.5' }));
-        const ta1 = svgNode('text', { x: 223, y: 149, 'text-anchor': 'middle', 'font-size': '14', 'font-weight': '800', fill: '#ff7a59' });
-        ta1.textContent = '▲ 緩衝拱劇烈拉伸・觸底點離床遷移！';
-        const ta2 = svgNode('text', { x: 223, y: 168, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '600', fill: '#e8f1ec' });
-        ta2.textContent = '50 m 漂移 (=50% 水深) → 頂端曲率與張力暴增';
+        tensionAlert.appendChild(svgNode('rect', { x: 82, y: 128, width: 286, height: 50, rx: 4, fill: 'rgba(7,19,17,0.94)', stroke: '#ff7a59', 'stroke-width': '1.5' }));
+        const ta1 = svgNode('text', { x: 225, y: 149, 'text-anchor': 'middle', 'font-size': '14', 'font-weight': '800', fill: '#ff7a59' });
+        ta1.textContent = '▲ 例：漂移 ~50 m 最終構型示意';
+        const ta2 = svgNode('text', { x: 225, y: 168, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '600', fill: '#e8f1ec' });
+        ta2.textContent = '緩衝拱展平・觸底點遷移・曲率逼近設計極限';
         tensionAlert.append(ta1, ta2);
         svg.appendChild(tensionAlert);
 
@@ -4558,15 +4557,15 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
             cycleT = 0;
             simToggle.style.borderColor = 'var(--jade)';
             simToggle.style.color = 'var(--jade)';
-            simToggle.textContent = '海況模擬：自動循環演示（點擊切換）';
+            simToggle.textContent = '構型示意：自動演示（點擊切換）';
           } else if (m === 'break') {
             simToggle.style.borderColor = 'var(--coral)';
             simToggle.style.color = 'var(--coral)';
-            simToggle.textContent = '海況模擬：鎖定斷纜 +50 m（點擊切換）';
+            simToggle.textContent = '定格：~50 m 最終構型（點擊切換）';
           } else {
             simToggle.style.borderColor = 'var(--jade)';
             simToggle.style.color = 'var(--jade)';
-            simToggle.textContent = '海況模擬：鎖定正常海況（點擊切換）';
+            simToggle.textContent = '定格：正常構型（點擊切換）';
           }
           if (reducedMotion || globe.isPaused) updatePlatformSim(0);
         });
@@ -4650,7 +4649,6 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
           platformGroup.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${pitchDeg.toFixed(2)})`);
 
           const liveOffsetPx = Math.max(0, px - X_EQ);
-          const liveDriftM = liveOffsetPx / PX_PER_M;
           driftCorridor.setAttribute('width', liveOffsetPx.toFixed(1));
           ghostPlatform.setAttribute('opacity', Math.min(0.85, driftFrac * 1.4).toFixed(2));
 
@@ -4664,26 +4662,24 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
           const isCrit = driftFrac > 0.55;
           dimPill.setAttribute('stroke', broken || isCrit ? '#ff7a59' : '#7fd1b9');
           dimLabel.setAttribute('fill', broken || isCrit ? '#ff7a59' : '#7fd1b9');
-          if (driftFrac > 0.85) {
-            dimLabel.textContent = `瞬時漂移 +${liveDriftM.toFixed(0)} m（達 100 m 水深 50%！）`;
+          if (driftFrac > 0.80) {
+            dimLabel.textContent = '例：漂移 ~50 m 最終構型示意';
           } else if (broken) {
-            dimLabel.textContent = `繫泊斷裂漂移中：+${liveDriftM.toFixed(1)} m / 100 m`;
+            dimLabel.textContent = '繫泊失效後構型演變示意';
           } else if (targetStorm > 0.45) {
-            dimLabel.textContent = '極端颱風湧浪衝擊｜迎風側繫泊過載';
+            dimLabel.textContent = '極端海況荷載示意｜迎風側繫泊受拉';
           } else {
-            dimLabel.textContent = `正常繫泊｜偏移 ${liveDriftM.toFixed(1)} m（水深 100 m）`;
+            dimLabel.textContent = '正常繫泊構型（概念示意）';
           }
 
-          hudDriftVal.textContent = `+${liveDriftM.toFixed(1)} m`;
-          hudDriftVal.className = isCrit || broken ? 'hl-coral' : 'hl-jade';
-          if (driftFrac > 0.8) {
-            hudStatus.textContent = '▲ 曲率過載 · 高張力風險';
+          if (driftFrac > 0.80) {
+            hudStatus.textContent = '例：~50 m 最終構型示意';
             hudStatus.className = 'lazywave-hud-badge is-alert';
           } else if (broken) {
-            hudStatus.textContent = '✕ 繫泊斷裂 · 失控漂移';
+            hudStatus.textContent = '繫泊失效 → 構型過渡';
             hudStatus.className = 'lazywave-hud-badge is-alert';
           } else {
-            hudStatus.textContent = 'Lazy-Wave 安全裕度';
+            hudStatus.textContent = '正常 Lazy-Wave 構型';
             hudStatus.className = 'lazywave-hud-badge';
           }
           timelineFill.setAttribute('fill', broken ? '#ff7a59' : '#7fd1b9');
@@ -4723,19 +4719,6 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
           const archX = 376 + driftFrac * 40;
           const archY = 224 + oscArchY + driftFrac * 14 - vib;
           const tdpX = X_TDP_EQ - 5 * Math.sin(waveT * 2.15 - 1.8) - driftFrac * 62;
-          const seabedM = Math.max(0, (tdpX - X_TERM) / PX_PER_M);
-
-          bedDimR.setAttribute('x1', tdpX.toFixed(1));
-          bedDimR.setAttribute('x2', tdpX.toFixed(1));
-          bedDimLine.setAttribute('x2', tdpX.toFixed(1));
-          bedDimLbl.setAttribute('x', ((X_TERM + tdpX) * 0.5).toFixed(1));
-          bedDimLbl.textContent = driftFrac > 0.15
-            ? `海床平鋪段 ${seabedM.toFixed(0)} m（已離床 ${(100 - seabedM).toFixed(0)} m）`
-            : '海床平鋪段 100 m';
-          const bedCol = driftFrac > 0.5 ? '#ffb48a' : '#7fd1b9';
-          bedDimR.setAttribute('stroke', bedCol);
-          bedDimLine.setAttribute('stroke', bedCol);
-          bedDimLbl.setAttribute('fill', bedCol);
 
           const cab = buildLazyCable(hangX, hangY, sagX, sagY, archX, archY, tdpX, driftFrac);
           cablePath.setAttribute('d', cab.d);
@@ -4812,7 +4795,7 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
         if (drift) {
           const db = el('div', 'drift-50m-banner');
           const mCol = el('div', 'drift-50m-metric');
-          mCol.append(makeCountableEl('div', 'drift-50m-num', drift.parts[0]), el('div', 'drift-50m-ratio', 'vs. 100 m 水深'));
+          mCol.append(makeCountableEl('div', 'drift-50m-num', drift.parts[0]), el('div', 'drift-50m-ratio', '例：~100 m 水深'));
           db.append(mCol, el('div', 'drift-50m-txt', drift.parts[1]));
           right.appendChild(db);
         }
