@@ -397,7 +397,7 @@ globe: 120.8, 23.65, 4.10, 0.72, 0.50, 0.56, normal
 eyebrow: 19 · TAKE-HOME MESSAGES
 speaker: 楊舜涵 Shun-Han Yang 副教授
 affiliation: 國立臺灣大學 工程科學及海洋工程學系 船舶與海洋結構實驗室（NTU ESOE SMSLab）
-contact: <hedyshyang@ntu.edu.tw> ｜ smslab.esoe.ntu.edu.tw
+contact: hedyshyang@ntu.edu.tw ｜ smslab.esoe.ntu.edu.tw
 
 # 國際標準來到臺灣，須經==在地極端環境驗證==
 
@@ -425,12 +425,12 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
 
 1. **CommonWealth Magazine (Dec 2026)** — Taipower 2025 Electricity Mix (13.1% RE): [Can Taiwan Bring Back Nuclear Power?](https://english.cw.com.tw/article/article.action?id=5164)
 2. **SEMI (Oct 2026)** — Executive Yuan 2025 RE Share (13.1%): [Making Renewable Energy Available](https://www.semi.org/en/blogs/making-renewable-energy-available-and-making-better-use-of-it-the-next-step-for-surplus-re-in-taiwan)
-3. **REN21 (2025)** — Global Renewable Electricity Share (>30%): [GSR 2025 Figure 17](https://www.ren21.net/gsr-2025/figures/figure_17/)
+3. **Ember (Apr 2025)** — Global Renewable Electricity Share (32% / >30%): [Global Electricity Review 2025](https://ember-energy.org/latest-insights/global-electricity-review-2025/)
 4. **IRENA (Mar 2026)** — Global Renewable Capacity Statistics: [Renewable Capacity Highlights 2026 (PDF)](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_capacity_highlights_2026.pdf)
 5. **Riviera Maritime Media (Jul 2026)** — Taiwan 4.9 GW / 508 Turbines: [Taiwan sets out ambitious goals for more offshore wind](https://www.rivieramm.com/news-content-hub/taiwan-sets-out-ambitious-goals-for-more-offshore-wind-89484)
 6. **MOEA (Sep 2026)** — 2035 (18.3–19.9 GW) & 2039 (24.7–27.9 GW) Roadmap: [Taiwan Unveils Medium- and Long-Term Offshore Wind Power Promotion Plan](https://www.moea.gov.tw/MNS/english/news/News.aspx?kind=6&menu_id=176&news_id=123961)
 7. **CTCI Foundation (2022)** — Taiwan ~23 GW Shallow-Water Potential: [能源轉型強化穩定供電之策略研析 (PDF)](https://www.ctci.org.tw/media/9536/2022-14-%E8%83%BD%E6%BA%90%E8%BD%89%E5%9E%8B%E5%BC%B7%E5%8C%96%E7%A9%A9%E5%AE%9A%E4%BE%9B%E9%9B%BB%E4%B9%8B%E7%AD%96%E7%95%A5%E7%A0%94%E6%9E%90.pdf)
-8. **NDC / MOEA (2022)** — 2050 Net-Zero 40–55 GW Target: [12 Key Strategies – Wind/Solar PV (PDF)](https://ncsd.ndc.gov.tw/_ofu/Download/01_Wind+Solar+PV+(draft).pdf)
+8. **NDC / MOEA (2022)** — 2050 Net-Zero 40–55 GW Target: [12 Key Strategies – Wind/Solar PV (PDF)](https://ncsd.ndc.gov.tw/_ofu/Download/01_Wind+Solar+PV+%28draft%29.pdf)
 9. **NTU RSPRC** — ITRI/MOEA Ocean Energy Potentials (4.0 GW Kuroshio, 2.4 GW Wave, 2.8 GW OTEC): [前瞻能源的後起之秀](https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1729062655570)
 10. **NSYSU (2016)** — 900 m Kuroshio Deep-Sea Mooring & 50 kW Sea Trial: [黑潮發電測試成功獨步全球](https://news.nsysu.edu.tw/p/404-1120-155711.php?Lang=zh-tw)
 11. **NCKU (Dec 2024)** — WaveArm Breakwater Wave Energy Converter: [成功大學研發首座國產岸基式擺臂波浪發電機組](https://web.ncku.edu.tw/p/406-1000-276240,r3636.php?Lang=zh-tw)
@@ -446,17 +446,17 @@ eyebrow: 20 · REFERENCES & PRIMARY SOURCES
 21. **DNV (Ed. Dec 2025)** — Current Subsea Cable Standard: [DNV-ST-0359](https://www.dnv.com/energy/standards-guidelines/dnv-st-0359-subsea-power-cables-for-wind-power-plants/)
 22. **Dinmohammadi et al. (2019)** — 30% Internal vs. 70% External Failure Modes: [Predicting Damage and Life Expectancy](https://www.researchgate.net/publication/332864867_Predicting_Damage_and_Life_Expectancy_of_Subsea_Power_Cables_in_Offshore_Renewable_Energy_Applications)
 23. **EMEC** — PFOW Subsea Cable Monitoring Coverage (30%): [PFOW Sub-sea Cable Lifecycle Study (PDF)](https://www.emec.org.uk/?wpfb_dl=232)
-24. **MDPI *JMSE* (May 2025)** — Taiwan Waters Annual (1.09–1.97 m) & Winter (1.47–2.61 m) Hₛ: [Analysis of Wind–Wave Relationship in Taiwan Waters](https://www.mdpi.com/2077-1312/13/6/1047)
+24. **MDPI JMSE (May 2025)** — Taiwan Waters Annual (1.09–1.97 m) & Winter (1.47–2.61 m) Hₛ: [Analysis of Wind–Wave Relationship in Taiwan Waters](https://www.mdpi.com/2077-1312/13/6/1047)
 25. **OSHA, Ministry of Labor (2019)** — Offshore Wind Safety Guidelines (>15 m/s, <100 m): [離岸風電海域作業安全指引 (PDF)](https://www.osha.gov.tw/media/rvtje3ep/108-01-09_%E9%9B%A2%E5%B2%B8%E9%A2%A8%E9%9B%BB%E6%B5%B7%E5%9F%9F%E4%BD%9C%E6%A5%AD%E5%AE%89%E5%85%A8%E6%8C%87%E5%BC%95.pdf?mediaDL=true)
 26. **JMST (2019)** — Changbin >10 m Liquefiable Soil Layer: [Seabed Soil Liquefaction Potential of Changbin OWF (PDF)](https://jmstt.ntou.edu.tw/cgi/viewcontent.cgi?article=1111&context=journal)
-27. **MDPI *Energies* (2021)** — Changhua Offshore Soil Liquefaction Evaluation: [Hybrid Method to Evaluate Soil Liquefaction](https://www.mdpi.com/1996-1073/14/7/1853)
+27. **MDPI Energies (2021)** — Changhua Offshore Soil Liquefaction Evaluation: [Hybrid Method to Evaluate Soil Liquefaction](https://www.mdpi.com/1996-1073/14/7/1853)
 28. **MOTC Institute of Transportation (2024)** — AIS Tracking of CR-Classed Wind Workboats (31 vessels): [智慧航安與海氣象資訊應用探討 (PDF)](https://www.iot.gov.tw/uploads/asset/data/6650311c0857774b9c3b76cf/B1130160.pdf)
 29. **Economic Daily News (Dec 2025)** — Walsin-NKT Kaohsiung Port Subsea Cable Factory: [華新攜手丹麥 NKT 打造海底電纜廠](https://money.udn.com/money/story/10871/9186827)
 30. **NTU Institutional Repository (Jun 2025)** — TaidaFloat 29% Mooring Radius Reduction: [偏軸型半潛浮式風機繫泊系統設計與最佳化](https://tdr.lib.ntu.edu.tw/handle/123456789/97415)
 31. **Wealth Magazine (Jun 2026)** — DFO Penghu-4 EPC & DeepOcean 6-Year Charter: [東方風能跨足海纜、油氣開發](https://www.wealth.com.tw/articles/8a8870b8-4581-4366-b494-455997cea78b)
 32. **UAnalyze (Nov 2026)** — *Orient Adventurer* Firm Charter Through End-2027 + 4-Year Options: [東方風能(7786) 赴歐接案](https://uanalyze.com.tw/articles/8911259755)
 33. **NKT / PRSI Pool** — Subsea Power Cable Repair Service Agreement: [NKT wins service agreement with PRSI Pool](https://www.nkt.com/news-press-releases/nkt-wins-service-agreement-with-norway-based-pipeline-repair-and-subsea-intervention-prsi-pool)
-34. **Prysmian & N-Sea** — 7-Year Rapid-Response Modular Repair Framework: [Prysmian to enhance security of submarine cables with rapid response](https://www.prysmian.com/en/press-releases/prysmian-to-enhance-the-security-of-submarine-cables-with-rapid-response-provision-for-maintenance-and-repair-services)
+34. **Prysmian & N-Sea** — 7-Year Rapid-Response Modular Repair Framework: [Prysmian to enhance security of submarine cables with rapid response](https://www.prysmian.com/en/media/press-releases/prysmian-to-enhance-the-security-of-submarine-cables-with-rapid-response-provision-for-maintenance-and-repair-services)
 35. **PFISTERER / TenneT / Power CSL** — SMART Joint Universal Subsea Cable Repair (110–220 kV): [Universal plug-in repair solution for subsea cables up to 170 kV](https://www.pfisterer.com/en/news-press/pfisterer-revolutionizes-offshore-repair-of-subsea-cables-up-to-170-kv-universal-plug-in-repair-solution)
 36. **Elia, Energinet, 50Hertz & TenneT (Apr 2026)** — North Sea Offshore Cable Cooperation MoU: [Five European TSOs investigate cooperation on offshore cable infrastructure](https://www.elia.be/en/news/press-releases/2026/04/22/five-european-tsos-investigate-cooperation-on-offshore-cable-infrastructure-in-the-north-sea)
 37. **Marlinks** — Continuous Fiber-Optic Depth-of-Burial (DoB) & Free-Span Monitoring: [Marlinks Subsea Cable Monitoring](https://marlinks.com)
